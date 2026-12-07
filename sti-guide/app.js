@@ -83,7 +83,7 @@ const DATA = [
     pregnancy:[
       {drug:"Benzathine Penicillin G", dose:"2.4 million units IM × 1 dose", note:"Desensitize if penicillin-allergic — no alternatives in pregnancy"},
     ],
-    notes:"Jarisch-Herxheimer reaction common in first 24h — fever, chills, myalgia. Treat partners exposed within 90 days. Follow-up RPR at 6 and 12 months. SUPPLY ALERT (CDC updated Sep 2026): Bicillin L-A shortage remains active; anticipated recovery Q4 2027. Prioritize benzathine penicillin G for pregnant patients and follow current CDC/FDA availability guidance; notify CDC at stdshortages@cdc.gov of low jurisdictional inventory."
+    notes:"Jarisch-Herxheimer reaction common in first 24h — fever, chills, myalgia. Treat partners exposed within 90 days. Follow-up RPR at 6 and 12 months. SUPPLY ALERT (Apr 2026): Bicillin L-A shortage — next shipment not expected until Oct 2026, recovery Q4 2027. Authorized import alternatives: Lentocilin (Mar 2026) or Extencillin. Prioritize remaining Bicillin L-A for pregnant patients. Jurisdiction-level guidance via CDC at stdshortages@cdc.gov."
   },
   {
     cat:"Syphilis", name:"Syphilis — Late Latent (>1 year or unknown duration) / Tertiary (non-neurosyphilis)",
@@ -96,7 +96,7 @@ const DATA = [
     pregnancy:[
       {drug:"Benzathine Penicillin G", dose:"2.4 million units IM weekly × 3 doses", note:"Desensitize if allergic"},
     ],
-    notes:"CSF exam recommended if neurologic symptoms or treatment failure; apply current CDC guidance for patients with HIV. SUPPLY ALERT (CDC updated Sep 2026): Bicillin L-A shortage remains active with anticipated recovery Q4 2027; prioritize stock for pregnant patients and consult current CDC/FDA availability guidance."
+    notes:"CSF exam recommended if neurological symptoms, treatment failure, or HIV with late syphilis. SUPPLY ALERT (Apr 2026): Bicillin L-A shortage — 3-dose course requires 7.2 million units total; prioritize stock for pregnant patients. Authorized import alternatives: Lentocilin or Extencillin (contact stdshortages@cdc.gov for access)."
   },
   {
     cat:"Syphilis", name:"Neurosyphilis / Ocular / Otosyphilis",
@@ -299,69 +299,19 @@ const DATA = [
   {
     cat:"Prevention", name:"Doxy-PEP (STI Post-Exposure Prophylaxis)",
     recommended:[
-      {drug:"Doxycycline", dose:"200 mg PO once, as soon as possible and within 72 hours after oral, vaginal, or anal sex", note:"Max 200 mg per 24 hours. Take with water; remain upright for 30 minutes. Separate from dairy, antacids, iron, calcium, magnesium, or sodium bicarbonate by at least 2 hours."},
+      {drug:"Doxycycline", dose:"200 mg PO once, as soon as possible and within 72 hours of condomless sex", note:"Max 1 dose per 24-hour period. Take with food to reduce GI upset."},
     ],
     alternative:[],
-    notes:"CDC recommends counseling and offering doxy-PEP through shared decision-making to gay, bisexual, and other MSM and transgender women with syphilis, chlamydia, or gonorrhea diagnosed in the prior 12 months, regardless of HIV or PrEP status. Test at anatomic sites of exposure and for syphilis at baseline and every 3–6 months; reassess ongoing need every 3–6 months. Evidence is insufficient for CDC to recommend doxy-PEP in other populations. Discuss adverse effects, drug interactions, and antimicrobial-resistance uncertainty. Source: CDC Clinical Guidelines, 2024 (MMWR 73[RR-2]:1–8)."
+    notes:"Indicated for MSM and transgender women who are HIV-positive or on PrEP AND had ≥1 bacterial STI (chlamydia, gonorrhea, or syphilis) in the past 12 months. Reduces chlamydia by ~88%, gonorrhea by ~55%, syphilis by ~79% (DoxyPEP and DOXYVAC trials). NOT recommended for cisgender women (insufficient efficacy data as of 2023). STI testing at baseline and every 3–6 months during use. Concern for antimicrobial resistance with widespread use. Source: CDC 2023 interim guidance (MMWR 2023;72:1077–1082)."
   },
 ];
 
-const CATEGORY_GROUPS = [
-  { id:"", label:"All" },
-  { id:"Chlamydia", label:"Chlamydia", cats:["Chlamydia"] },
-  { id:"Gonorrhea", label:"Gonorrhea", cats:["Gonorrhea"] },
-  { id:"Syphilis", label:"Syphilis", cats:["Syphilis"] },
-  { id:"HSV", label:"HSV", cats:["Herpes (HSV)"] },
-  { id:"Vaginitis", label:"Vaginitis", cats:["Trichomoniasis","Bacterial Vaginosis","Vulvovaginal Candidiasis"] },
-  { id:"Upper tract", label:"PID & epididymitis", cats:["Pelvic Inflammatory Disease","Epididymitis"] },
-  { id:"Other", label:"Other infections", cats:["Ectoparasites","Chancroid","Mpox"] },
-  { id:"Prevention", label:"Prevention", cats:["Prevention"] },
-];
-
-const els = {
-  search: document.getElementById("search"),
-  catSelect: document.getElementById("cat-select"),
-  categoryRail: document.getElementById("category-rail"),
-  resultCount: document.getElementById("result-count"),
-  filterSummary: document.getElementById("active-filter-summary"),
-  clearFilters: document.getElementById("clear-filters"),
-  copyResults: document.getElementById("copy-results"),
-  root: document.getElementById("list-root"),
-  treatmentPanel: document.getElementById("treatment-panel"),
-  hivPanel: document.getElementById("hiv-panel"),
-  modeTreatment: document.getElementById("mode-treatment"),
-  modeHiv: document.getElementById("mode-hiv"),
-};
-
+const CATS = [...new Set(DATA.map(d => d.cat))];
 let activeSearch = "";
-let activeCat = "";
-let activeMode = "treatment";
-let openCard = "";
+let activeCat = null;
 let currentItems = [];
 
-function esc(value) {
-  return String(value || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-}
-
-function slug(value) {
-  return value.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/(^-|-$)/g,"");
-}
-
-function selectedCategory() {
-  return CATEGORY_GROUPS.find(group => group.id === activeCat) || CATEGORY_GROUPS[0];
-}
-
-function sourceLabel(d) {
-  if (d.name.includes("Doxy-PEP")) return "CDC 2024";
-  if ((d.notes || "").includes("CDC updated Sep 2026")) return "CDC update 2026";
-  return "CDC 2021 base";
-}
-
-function noteTone(notes) {
-  return /SUPPLY ALERT|contraindicat|hospitalize|treatment failure|medical emergency/i.test(notes || "") ? " warning" : "";
-}
-
-function buildCopyText(d, includeSource = true) {
+function buildCopyText(d) {
   const lines = [d.name, ''];
   function section(regs, label) {
     if (!regs || regs.length === 0) return;
@@ -376,43 +326,13 @@ function buildCopyText(d, includeSource = true) {
   section(d.alternative, 'Alternative');
   section(d.pregnancy, 'In Pregnancy');
   if (d.notes) lines.push('Notes: ' + d.notes, '');
-  if (includeSource) lines.push('Source: CDC STI Treatment Guidelines (noahpac.com/sti-guide/)');
+  lines.push('Source: CDC STI Treatment Guidelines (noahpac.com/sti-guide/)');
   return lines.join('\n').trim();
-}
-
-function buildFilteredCopyText() {
-  const context = [];
-  if (activeCat) context.push(`Category: ${selectedCategory().label}`);
-  if (activeSearch) context.push(`Search: ${activeSearch}`);
-  return [
-    'STI Treatment Guide',
-    context.join(' · '),
-    `${currentItems.length} ${currentItems.length === 1 ? 'regimen' : 'regimens'}`,
-    '',
-    currentItems.map(item => buildCopyText(item, false)).join('\n\n────────\n\n'),
-    '',
-    'Source: CDC STI Treatment Guidelines base with selected updates (noahpac.com/sti-guide/)',
-  ].filter((line, index) => line || index > 2).join('\n').trim();
-}
-
-function copyText(text, button, restingLabel) {
-  navigator.clipboard.writeText(text).then(() => {
-    button.textContent = 'Copied';
-    button.classList.add('copied');
-    setTimeout(() => {
-      button.textContent = restingLabel;
-      button.classList.remove('copied');
-    }, 1500);
-  }).catch(() => {
-    button.textContent = 'Copy failed';
-    setTimeout(() => { button.textContent = restingLabel; }, 1500);
-  });
 }
 
 function filterData() {
   let items = DATA;
-  const category = selectedCategory();
-  if (category.cats) items = items.filter(d => category.cats.includes(d.cat));
+  if (activeCat) items = items.filter(d => d.cat === activeCat);
   if (activeSearch) {
     const q = activeSearch.toLowerCase();
     items = items.filter(d =>
@@ -435,169 +355,72 @@ function regRows(regs, label, cls) {
       <div class="reg-label${lcls}">${label}</div>
       ${regs.map(r => `
         <div class="reg-row${lcls}">
-          <span class="reg-drug">${esc(r.drug)}</span>
-          ${r.dose ? `<span class="reg-dose">${esc(r.dose)}</span>` : ""}
-          ${r.note ? `<span class="reg-note">${esc(r.note)}</span>` : ""}
+          <span class="reg-drug">${r.drug}</span>
+          ${r.dose ? `<span class="reg-dose">${r.dose}</span>` : ""}
+          ${r.note ? `<span class="reg-note">${r.note}</span>` : ""}
         </div>
       `).join("")}
     </div>`;
 }
 
-function updateUrl() {
-  const params = new URLSearchParams();
-  if (activeMode === "hiv") params.set("mode", "hiv");
-  if (activeSearch) params.set("q", activeSearch);
-  if (activeCat) params.set("cat", activeCat);
-  if (openCard && !activeSearch) params.set("open", openCard);
-  const next = `${location.pathname}${params.size ? `?${params}` : ""}`;
-  history.replaceState(null, "", next);
-}
-
-function setMode(mode, update = true) {
-  activeMode = mode === "hiv" ? "hiv" : "treatment";
-  const treatmentActive = activeMode === "treatment";
-  els.treatmentPanel.hidden = !treatmentActive;
-  els.hivPanel.hidden = treatmentActive;
-  els.modeTreatment.classList.toggle("active", treatmentActive);
-  els.modeHiv.classList.toggle("active", !treatmentActive);
-  els.modeTreatment.setAttribute("aria-selected", String(treatmentActive));
-  els.modeHiv.setAttribute("aria-selected", String(!treatmentActive));
-  els.modeTreatment.tabIndex = treatmentActive ? 0 : -1;
-  els.modeHiv.tabIndex = treatmentActive ? -1 : 0;
-  if (update) updateUrl();
-}
-
-function updateControls() {
-  els.catSelect.value = activeCat;
-  els.categoryRail.querySelectorAll("button").forEach(button => {
-    const selected = button.dataset.category === activeCat;
-    button.classList.toggle("active", selected);
-    button.setAttribute("aria-pressed", String(selected));
-  });
-  const filters = [];
-  if (activeCat) filters.push(selectedCategory().label);
-  if (activeSearch) filters.push(`Search: “${activeSearch}”`);
-  els.resultCount.textContent = `${currentItems.length} ${currentItems.length === 1 ? "regimen" : "regimens"}`;
-  els.filterSummary.textContent = filters.join(" · ");
-  els.clearFilters.hidden = !filters.length;
-}
-
 function render() {
   currentItems = filterData();
+  const root = document.getElementById("list-root");
+
+  document.querySelectorAll(".cat-tab").forEach(t => {
+    t.classList.toggle("active", t.dataset.cat === (activeCat||""));
+  });
+
   if (currentItems.length === 0) {
-    updateControls();
-    els.root.innerHTML = `<div class="empty">No regimens match the current search and category. <button class="secondary-action" type="button" data-clear>Clear filters</button></div>`;
-    updateUrl();
+    root.innerHTML = `<div class="empty">No results for "${activeSearch}"</div>`;
     return;
   }
 
-  els.root.innerHTML = currentItems.map((d, i) => {
-    const id = slug(d.name);
-    const expanded = Boolean(activeSearch) || openCard === id;
-    const primary = d.recommended && d.recommended[0];
-    return `
-    <article class="guide-card" id="${id}">
+  root.innerHTML = currentItems.map((d, i) => `
+    <div class="guide-card">
       <div class="card-top">
-        <button class="card-toggle" type="button" aria-expanded="${expanded}" aria-controls="${id}-body" data-card="${id}">
-          <span>
-            <span class="guide-cat">${esc(d.cat)}</span>
-            <span class="guide-name">${esc(d.name)}</span>
-            <span class="card-badges">
-              ${d.pregnancy && d.pregnancy.length ? `<span class="card-badge preg">Pregnancy guidance</span>` : ""}
-              <span class="card-badge source">${sourceLabel(d)}</span>
-            </span>
-          </span>
-          ${primary ? `<span class="card-summary"><strong>${esc(primary.drug)}</strong><span>${esc(primary.dose)}</span></span>` : ""}
-        </button>
-        <button class="copy-btn" type="button" data-idx="${i}" aria-label="Copy ${esc(d.name)} regimen" title="Copy regimen">⧉</button>
+        <div class="card-top-text">
+          <div class="guide-cat">${d.cat}</div>
+          <div class="guide-name">${d.name}</div>
+        </div>
+        <button class="copy-btn" data-idx="${i}" aria-label="Copy regimen to clipboard">Copy</button>
       </div>
-      <div class="card-body" id="${id}-body" ${expanded ? "" : "hidden"}>
-        ${regRows(d.recommended, "Preferred regimen", "fl")}
-        ${regRows(d.alternative, "Alternatives")}
-        ${regRows(d.pregnancy, "Pregnancy", "preg")}
-        ${d.notes ? `<div class="guide-notes${noteTone(d.notes)}"><span class="guide-notes__label">Follow-up, partners, and cautions</span>${esc(d.notes)}</div>` : ""}
-      </div>
-    </article>`;
-  }).join("");
-  updateControls();
-  updateUrl();
+      ${regRows(d.recommended, "Recommended", "fl")}
+      ${regRows(d.alternative, "Alternative")}
+      ${regRows(d.pregnancy,   "In Pregnancy", "preg")}
+      ${d.notes ? `<div class="guide-notes">${d.notes}</div>` : ""}
+    </div>
+  `).join("");
 }
 
-els.catSelect.innerHTML = CATEGORY_GROUPS.map(group => `<option value="${esc(group.id)}">${esc(group.label)}</option>`).join("");
-els.categoryRail.innerHTML = CATEGORY_GROUPS.map(group => `<button class="category-chip" type="button" data-category="${esc(group.id)}" aria-pressed="false">${esc(group.label)}</button>`).join("");
-
-els.catSelect.addEventListener("change", () => {
-  activeCat = els.catSelect.value;
-  render();
+// Build category tabs
+const tabEl = document.getElementById("cat-tabs");
+tabEl.innerHTML = `<button class="cat-tab active" data-cat="">All</button>` +
+  CATS.map(c => `<button class="cat-tab" data-cat="${c}">${c}</button>`).join("");
+tabEl.querySelectorAll(".cat-tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeCat = btn.dataset.cat || null;
+    render();
+  });
 });
 
-els.categoryRail.addEventListener("click", event => {
-  const button = event.target.closest("button[data-category]");
-  if (!button) return;
-  activeCat = button.dataset.category;
-  render();
-});
-
-els.search.addEventListener("input", e => {
+document.getElementById("search").addEventListener("input", e => {
   activeSearch = e.target.value;
-  openCard = "";
   render();
 });
 
-els.clearFilters.addEventListener("click", () => {
-  activeSearch = "";
-  activeCat = "";
-  openCard = "";
-  els.search.value = "";
-  render();
-  els.search.focus();
-});
+render();
 
-els.copyResults.addEventListener("click", () => copyText(buildFilteredCopyText(), els.copyResults, 'Copy results'));
-els.modeTreatment.addEventListener("click", () => setMode("treatment"));
-els.modeHiv.addEventListener("click", () => setMode("hiv"));
-
-document.querySelector(".guide-mode").addEventListener("keydown", event => {
-  if (!["ArrowLeft","ArrowRight","Home","End"].includes(event.key)) return;
-  event.preventDefault();
-  const next = event.key === "Home" || event.key === "ArrowLeft" ? els.modeTreatment : els.modeHiv;
-  next.click();
-  next.focus();
-});
-
-els.root.addEventListener("click", e => {
-  const clear = e.target.closest("[data-clear]");
-  if (clear) {
-    els.clearFilters.click();
-    return;
-  }
-  const toggle = e.target.closest(".card-toggle");
-  if (toggle) {
-    const body = document.getElementById(toggle.getAttribute("aria-controls"));
-    const expanded = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!expanded));
-    body.hidden = expanded;
-    openCard = expanded ? "" : toggle.dataset.card;
-    updateUrl();
-    return;
-  }
+document.getElementById("list-root").addEventListener("click", e => {
   const btn = e.target.closest(".copy-btn");
   if (!btn) return;
   const d = currentItems[parseInt(btn.dataset.idx, 10)];
   navigator.clipboard.writeText(buildCopyText(d)).then(() => {
-    btn.textContent = "✓";
+    btn.textContent = "✓ Copied";
     btn.classList.add("copied");
-    setTimeout(() => { btn.textContent = "⧉"; btn.classList.remove("copied"); }, 1500);
+    setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("copied"); }, 1500);
   }).catch(() => {
-    btn.textContent = "!";
-    setTimeout(() => { btn.textContent = "⧉"; }, 1500);
+    btn.textContent = "Failed";
+    setTimeout(() => { btn.textContent = "Copy"; }, 1500);
   });
 });
-
-const initial = new URLSearchParams(location.search);
-activeSearch = initial.get("q") || "";
-activeCat = CATEGORY_GROUPS.some(group => group.id === initial.get("cat")) ? initial.get("cat") : "";
-openCard = initial.get("open") || "";
-els.search.value = activeSearch;
-setMode(initial.get("mode") === "hiv" ? "hiv" : "treatment", false);
-render();

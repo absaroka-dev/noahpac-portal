@@ -1,7 +1,6 @@
 // Facility list is loaded at runtime from the antibiogram manifest.
 
 let FACILITY_SUSC = {};
-const STALE_DAYS = 60;
 
 // Each facility's antibiogram is extracted from a different PDF, so the same
 // organism appears under many spellings ("E. coli" / "Escherichia coli",
@@ -57,28 +56,6 @@ function periodEndDate(period) {
     return new Date(year, qEndMonth, qEndDay);
   }
   return null;
-}
-
-function updateStaleWarning() {
-  const facility = FACILITY_SUSC[selectedFacility];
-  let warning = document.getElementById('stale-warning');
-
-  if (!facility?.isStale) {
-    warning?.remove();
-    return;
-  }
-
-  if (!warning) {
-    warning = document.createElement('div');
-    warning.className = 'state warn stale-warn';
-    warning.id = 'stale-warning';
-    document.getElementById('result-area').before(warning);
-  }
-
-  warning.textContent =
-    `⚠ Antibiogram data may be outdated (${facility.name}). ` +
-    `The data is more than ${STALE_DAYS} days past its stated period — ` +
-    `verify current resistance rates with your pharmacy or infection control team.`;
 }
 
 const ABX_NAME = {
@@ -221,21 +198,7 @@ const SITES = [
 
 let selectedSite     = SITES[0].id;
 let selectedOrg      = null;
-let selectedFacility = 'trinity';
-const initialParams = new URLSearchParams(location.search);
-if (SITES.some(site => site.id === initialParams.get('site'))) selectedSite = initialParams.get('site');
-const initialSite = SITES.find(site => site.id === selectedSite);
-if (initialSite.orgs.includes(initialParams.get('organism'))) selectedOrg = initialParams.get('organism');
-if (initialParams.get('facility')) selectedFacility = initialParams.get('facility');
-
-function syncUrl({replace = true} = {}) {
-  const url = new URL(location.href);
-  url.searchParams.set('site', selectedSite);
-  url.searchParams.set('facility', selectedFacility);
-  if (selectedOrg) url.searchParams.set('organism', selectedOrg);
-  else url.searchParams.delete('organism');
-  history[replace ? 'replaceState' : 'pushState']({}, '', `${url.pathname}${url.search}${url.hash}`);
-}
+let selectedFacility = 'sanford_bismarck';
 
 function resistCell(val) {
   if (val === null || val === undefined) return "";
@@ -261,7 +224,6 @@ function renderOrgs(site) {
     btn.classList.add("active");
     selectedOrg = btn.dataset.org || null;
     renderResult();
-    syncUrl();
   }));
 }
 
@@ -278,10 +240,10 @@ function renderResult() {
     }
     return `
       <tr>
-        <td class="reg-name" data-label="Regimen">${r.name}</td>
-        <td class="reg-dose" data-label="Typical dose">${r.dose}</td>
-        <td class="susc-col" data-label="Local resistance">${resistVal}</td>
-        <td class="reg-note" data-label="Notes">${r.note}</td>
+        <td class="reg-name">${r.name}</td>
+        <td class="reg-dose">${r.dose}</td>
+        <td class="susc-col">${resistVal}</td>
+        <td class="reg-note">${r.note}</td>
       </tr>`;
   }).join("");
 
@@ -292,7 +254,8 @@ function renderResult() {
 
   document.getElementById("result-area").innerHTML = `
     <div class="result-card">
-      <div class="result-title-row"><div><div class="result-kicker">Current selection</div><div class="result-head">${site.label}</div><div class="susc-note">${suscNote}</div></div><div class="result-actions"><button type="button" data-result-action="copy">Copy summary</button><button type="button" data-result-action="link">Copy link</button></div></div>
+      <div class="result-head">${site.label}</div>
+      <div class="susc-note">${suscNote}</div>
       <div class="tbl-wrap">
         <table class="reg-tbl">
           <thead><tr>
@@ -312,43 +275,6 @@ function renderResult() {
         <span class="susc-na">—</span> not tested / select organism
       </div>
     </div>`;
-
-  document.querySelector('[data-result-action="copy"]').addEventListener('click', copySummary);
-  document.querySelector('[data-result-action="link"]').addEventListener('click', copyViewLink);
-}
-
-function copySummary() {
-  const site = SITES.find(s => s.id === selectedSite);
-  const facility = FACILITY_SUSC[selectedFacility];
-  const lines = [site.label, `Facility: ${facility?.label || selectedFacility}`, `Likely organism: ${selectedOrg || 'Any / unknown'}`, ''];
-  site.regimens.forEach(regimen => {
-    let resistance = '';
-    if (selectedOrg) {
-      const susceptibility = regimen.abx ? getSusc(selectedOrg, regimen.abx) : undefined;
-      const resistanceLabel = typeof susceptibility === 'number'
-        ? `${100 - susceptibility}%`
-        : susceptibility === 'nr'
-          ? 'not recommended (~; no numeric rate reported)'
-          : 'not reported / not tested';
-      resistance = ` — Local resistance: ${resistanceLabel}`;
-    }
-    lines.push(`${regimen.name} — ${regimen.dose}${resistance}${regimen.note ? ` — ${regimen.note}` : ''}`);
-  });
-  lines.push('', 'Verify allergies, renal function, severity, culture data, and current guidance.');
-  navigator.clipboard.writeText(lines.join('\n')).then(() => flashResultButton('copy', 'Copied'));
-}
-
-function copyViewLink() {
-  navigator.clipboard.writeText(location.href).then(() => flashResultButton('link', 'Copied'));
-}
-
-function flashResultButton(action, text) {
-  const button = document.querySelector(`[data-result-action="${action}"]`);
-  if (!button) return;
-  const original = button.textContent;
-  button.textContent = text;
-  button.classList.add('copied');
-  setTimeout(() => { button.textContent = original; button.classList.remove('copied'); }, 1800);
 }
 
 function render() {
@@ -370,7 +296,6 @@ siteSel.addEventListener("change", () => {
   selectedSite = siteSel.value;
   selectedOrg  = null;
   render();
-  syncUrl();
 });
 
 async function loadFacilities() {
@@ -399,6 +324,9 @@ async function loadFacilities() {
   );
 
   const failedIds    = [];
+  const staleFacIds  = [];
+  const STALE_DAYS   = 60;
+
   results.forEach((result, i) => {
     if (result.status !== 'fulfilled') {
       failedIds.push(facilityIds[i]);
@@ -421,14 +349,18 @@ async function loadFacilities() {
         const canon = ORG_CANONICAL[String(org.name).toLowerCase()];
         if (canon) put(canon, org.s);                         // empiric's canonical label
       });
-      const endDate = periodEndDate(f.period);
-      const daysSinceEnd = endDate ? (Date.now() - endDate.getTime()) / 86_400_000 : null;
       FACILITY_SUSC[f.id] = {
         label: `${f.name} — ${f.location} (${f.period})`,
-        name: f.name || f.id,
         data,
-        isStale: daysSinceEnd !== null && daysSinceEnd > STALE_DAYS,
       };
+
+      const endDate = periodEndDate(f.period);
+      if (endDate) {
+        const daysSinceEnd = (Date.now() - endDate.getTime()) / 86_400_000;
+        if (daysSinceEnd > STALE_DAYS) {
+          staleFacIds.push(f.name || f.id);
+        }
+      }
     } catch (e) {
       failedIds.push(facilityIds[i]);
     }
@@ -448,10 +380,20 @@ async function loadFacilities() {
     document.getElementById("result-area").before(warn);
   }
 
+  if (staleFacIds.length) {
+    const staleWarn = document.createElement('div');
+    staleWarn.className = 'state warn stale-warn';
+    staleWarn.id = 'stale-warning';
+    staleWarn.textContent =
+      `⚠ Antibiogram data may be outdated (${staleFacIds.join(', ')}). ` +
+      `The data is more than ${STALE_DAYS} days past its stated period — ` +
+      `verify current resistance rates with your pharmacy or infection control team.`;
+    document.getElementById("result-area").before(staleWarn);
+  }
+
   if (!FACILITY_SUSC[selectedFacility]) {
     selectedFacility = Object.keys(FACILITY_SUSC)[0];
   }
-  syncUrl();
 
   const facSel = document.getElementById("fac-sel");
   // "5th Medical Group" (Minot AFB) pinned to the top of empiric's own dropdown —
@@ -470,12 +412,9 @@ async function loadFacilities() {
   });
   facSel.addEventListener("change", () => {
     selectedFacility = facSel.value;
-    updateStaleWarning();
     render();
-    syncUrl();
   });
 
-  updateStaleWarning();
   render();
 }
 

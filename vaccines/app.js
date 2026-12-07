@@ -5,8 +5,7 @@
    ACOG source added 2026-06-27: RSV maternal vaccine (Abrysvo), Tdap 27-32wk optimal,
    HPV deferred in pregnancy.
    2026-06-30: RSV real-world effectiveness added (JAMA Pediatr 2026, PMID 41428480) — 64%
-   maternal vaccine vs ARI, 70% vs hospitalization; nirsevimab 81% vs hospitalization.
-   2026-10-10: COVID-19 logic updated for 2026–27 CDC and 2026 AAP guidance. */
+   maternal vaccine vs ARI, 70% vs hospitalization; nirsevimab 81% vs hospitalization. */
 
 function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
@@ -75,16 +74,10 @@ const VACCINES = [
   },
   {
     id:"covid", name:"COVID-19", abbr:"COVID",
-    routine:{min:9999,max:9998},
-    doses:"Current-season dose(s)", freq:"2026–27 formulation",
-    detail:"CDC 2026–27: recommended for adults 18+ and for children 6 months–17 years with moderate or severe immunocompromise; use shared clinical decision-making for other children. Product and dose count depend on age, immune status, and vaccination history.",
+    routine:{min:6,max:99*12},
+    doses:"Annual updated dose", freq:"annually (≥6 months)",
+    detail:"Annual updated COVID-19 vaccine recommended for everyone 6 months and older. Immunocompromised individuals may require additional doses per current CDC guidance.",
     requires:[], sexSpecific:null, conditionExtra:[],
-    aap:{
-      detail:"AAP 2026: universally recommended for children 6–23 months; risk-based for ages 2–17 years and also recommended for those who desire protection. Product and dose count depend on age, immune status, and vaccination history.",
-    },
-    acog:{
-      detail:"CDC 2026–27 recommends a current-season COVID-19 vaccine for adults 18+. Pregnancy increases the risk of severe COVID-19; select product and timing using current CDC and obstetric guidance.",
-    },
   },
   {
     id:"flu", name:"Influenza", abbr:"Flu",
@@ -173,11 +166,16 @@ const VACCINES = [
   },
   {
     id:"menb", name:"Meningococcal B", abbr:"MenB",
-    routine:{min:16*12,max:23*12},
+    routine:{min:16*12,max:18*12},
     doses:"2–3 doses", freq:"16–23 yr (shared decision)",
     detail:"Shared clinical decision-making for ages 16–23 (preferred 16–18). Recommended for high-risk patients (asplenia, complement deficiency) at any age ≥10.",
     requires:[], sexSpecific:null,
     conditionExtra:[{conds:["asplenia","immunocompromised"], note:"Recommended regardless of age — asplenia or complement deficiency"}],
+    aap:{
+      routineMax:23*12,
+      freq:"16–23 yr (AAP: recommended at each preventive visit)",
+      detail:"AAP recommends MenB vaccine for all adolescents aged 16–23 years at routine preventive care visits, not limited to shared clinical decision-making. 2–3 doses depending on brand: Bexsero 2 doses ≥1 month apart; Trumenba 2 doses ≥6 months apart (or 3-dose accelerated schedule). Also recommended for high-risk patients (asplenia, complement deficiency) at any age ≥10.",
+    },
   },
   {
     id:"menabcwy", name:"Meningococcal ABCWY (Penbraya)", abbr:"MenABCWY",
@@ -258,24 +256,8 @@ const els = {
   sexSeg: document.getElementById('sexSeg'),
   results: document.getElementById('results'),
   flagGrid: document.getElementById('flagGrid'),
-  flagCount: document.getElementById('flagCount'),
   copyBar: document.getElementById('copyBar'),
   copyBtn: document.getElementById('copyBtn'),
-  printBtn: document.getElementById('printBtn'),
-  patientSummary: document.getElementById('patientSummary'),
-  sourceContext: document.getElementById('sourceContext'),
-  printAge: document.getElementById('printAge'),
-  printSex: document.getElementById('printSex'),
-  printSource: document.getElementById('printSource'),
-  printScope: document.getElementById('printScope'),
-  printConditions: document.getElementById('printConditions'),
-  printGenerated: document.getElementById('printGenerated'),
-};
-
-const SOURCE_CONTEXT = {
-  acip: "ACIP selected — CDC/ACIP recommendations are used as the baseline schedule.",
-  aap: "AAP selected — pediatric differences are applied for COVID-19, influenza, and HPV guidance.",
-  acog: "ACOG selected — pregnancy-specific guidance is applied when pregnancy is selected; other recommendations retain the ACIP base.",
 };
 
 function flags(){
@@ -289,40 +271,11 @@ function getAgeMonths(){
   return state.unit === "yr" ? v * 12 : v;
 }
 
-function syncPressed(container, activeButton) {
-  container.querySelectorAll('button').forEach(button => {
-    button.setAttribute('aria-pressed', String(button === activeButton));
-  });
-}
-
-function updateProfileSummary(f) {
-  const selected = Object.entries(f).filter(([, value]) => value).map(([key]) => CONDITION_LABELS[key] || key);
-  const age = state.unit === "yr"
-    ? `${Math.round(state.ageMonths / 12)}-year-old`
-    : `${state.ageMonths}-month-old`;
-  const source = state.source.toUpperCase();
-  const catchup = state.showCatchup ? "catch-up included" : "routine schedule";
-  const conditions = selected.length ? selected.join(", ") : "no special conditions";
-  els.patientSummary.textContent = `${age} ${state.sex} · ${source} · ${catchup} · ${conditions}`;
-  els.printAge.textContent = state.unit === "yr"
-    ? `${Math.round(state.ageMonths / 12)} years`
-    : `${state.ageMonths} months`;
-  els.printSex.textContent = state.sex.charAt(0).toUpperCase() + state.sex.slice(1);
-  els.printSource.textContent = source === "ACIP" ? "CDC / ACIP" : `${source} with ACIP base`;
-  els.printScope.textContent = state.showCatchup ? "Routine and catch-up guidance" : "Routine guidance";
-  els.printConditions.textContent = selected.length ? selected.join(", ") : "None selected";
-  els.printGenerated.textContent = new Date().toLocaleDateString('en-US', {year:'numeric', month:'long', day:'numeric'});
-  els.flagCount.textContent = selected.length ? `${selected.length} selected` : "None selected";
-  els.flagCount.classList.toggle('has-selection', selected.length > 0);
-}
-
 function render(){
   const ageM = getAgeMonths();
   const ageY = ageM / 12;
   const f = flags();
   state.ageMonths = ageM;
-  els.sourceContext.textContent = SOURCE_CONTEXT[state.source];
-  updateProfileSummary(f);
 
   /* hide sex-specific flags */
   document.querySelectorAll('.flag-grid label[data-only]').forEach(l => {
@@ -340,29 +293,10 @@ function render(){
 
     let shown = false;
 
-    /* COVID guidance differs materially by source and pediatric age. */
-    if (v.id === "covid") {
-      const pediatric = ageM >= 6 && ageM < 18*12;
-      const highRiskChild = f.immunocompromised;
-      if (state.source === "aap" && ageM >= 6 && ageM <= 23) {
-        routine.push({v, note:"AAP universal recommendation"});
-      } else if (state.source === "aap" && pediatric) {
-        sharedDecision.push({v, note:highRiskChild ? "AAP risk-based recommendation" : "AAP: recommended when protection is desired"});
-      } else if (pediatric && highRiskChild) {
-        condDriven.push({v, note:"CDC: moderate or severe immunocompromise"});
-      } else if (pediatric) {
-        sharedDecision.push({v, note:"CDC shared clinical decision-making"});
-      } else if (ageM >= 18*12) {
-        routine.push({v, note:"CDC 2026–27 adult recommendation"});
-      }
-      if (ageM >= 6) added.add(v.id);
-      continue;
-    }
-
     /* Routine age range */
     if (ageM >= v.routine.min && ageM <= v.routine.max) {
-      /* MenB: shared decision for healthy patients ages 16–23. */
-      if (v.id === "menb" && ageM >= 16*12 && ageM <= 23*12 && !f.asplenia && !f.immunocompromised) {
+      /* MenB: shared decision under ACIP; routine under AAP */
+      if (v.id === "menb" && ageM >= 16*12 && ageM <= 23*12 && !f.asplenia && !f.immunocompromised && state.source === "acip") {
         sharedDecision.push({v, note:null});
       } else {
         routine.push({v, note:null});
@@ -421,39 +355,33 @@ function render(){
   }
 
   const recRow = (v, note, condNote, type) => {
-    const chipClass = type === "cond" ? "chip cond" : type === "catchup" ? "chip catchup" : type === "shared" ? "chip shared" : "chip";
-    const chipLabel = type === "cond" ? "Condition-specific" : type === "catchup" ? "Catch-up" : type === "shared" ? "Shared decision" : "Routine for age";
-    const reasons = [note, condNote ? `Also indicated: ${condNote}` : null].filter(Boolean);
-    const reasonText = reasons.length ? `<p class="reason">${reasons.map(esc).join(" · ")}</p>` : "";
-    return `<article class="rec" data-type="${esc(type)}">
-      <div class="rec-header">
-        <div class="rec-identity">
-          <h3 class="rec-name">${esc(v.name)}</h3>
-          <span class="${chipClass}">${chipLabel}</span>
-        </div>
-        <div class="timing"><span class="timing-label">Timing</span><span class="freq">${esc(v.freq)}</span></div>
+    const chipClass = type === "cond" ? "chip cond" : type === "catchup" ? "chip catchup" : "chip";
+    const chipLabel = type === "cond" ? "COND" : type === "catchup" ? "CATCH-UP" : "DUE";
+    const condText = condNote ? `<div class="cond-note">Also indicated: ${esc(condNote)}</div>` : "";
+    const noteText = note ? `<div class="cond-note">${esc(note)}</div>` : "";
+    return `<div class="rec">
+      <div class="rec-title">${esc(v.name)}
+        <span class="${chipClass}">${chipLabel}</span>
+        <span class="freq">${esc(v.freq)}</span>
       </div>
-      ${reasonText}
-      <p class="rec-detail"><span class="rec-detail-label">Clinical guidance</span><span class="rec-detail-text">${esc(v.detail)}</span></p>
-    </article>`;
+      <div class="rec-detail">${esc(v.detail)}</div>
+      ${noteText}${condText}
+    </div>`;
   };
 
   let html = "";
 
   const routineLabel = state.showCatchup ? "Routine / Catch-up" : "Routine";
-  html += `<div class="group-head"><h2 class="group-name">${routineLabel}</h2><span class="group-count" aria-label="${routine.length} recommendations">${routine.length}</span></div>`;
-  html += `<p class="group-description">Recommendations based on age${state.showCatchup ? " and the selected catch-up settings" : ""}.</p>`;
+  html += `<div class="group-head"><span class="group-name">${routineLabel}</span><span class="group-count">${routine.length}</span></div>`;
   html += routine.length ? routine.map(({v,note,condNote}) => recRow(v, note, condNote, note && note.includes("catch") ? "catchup" : "routine")).join("") :
-    `<div class="empty">No routine vaccine guidance appears for this age with the current inputs.</div>`;
+    `<div class="empty">No routine vaccines due at this age with the current inputs.</div>`;
 
   if (condDriven.length) {
-    html += `<div class="group-head"><h2 class="group-name">Condition-specific</h2><span class="group-count" aria-label="${condDriven.length} recommendations">${condDriven.length}</span></div>`;
-    html += `<p class="group-description">Additional guidance triggered by the selected health, pregnancy, or exposure factors.</p>`;
+    html += `<div class="group-head"><span class="group-name">Due — Condition-specific</span><span class="group-count">${condDriven.length}</span></div>`;
     html += condDriven.map(({v,note}) => recRow(v, note, null, "cond")).join("");
   }
   if (sharedDecision.length) {
-    html += `<div class="group-head"><h2 class="group-name">Shared clinical decision</h2><span class="group-count" aria-label="${sharedDecision.length} recommendations">${sharedDecision.length}</span></div>`;
-    html += `<p class="group-description">Consider individual risk, preferences, prior vaccination, and current guidance.</p>`;
+    html += `<div class="group-head"><span class="group-name">Shared Clinical Decision</span><span class="group-count">${sharedDecision.length}</span></div>`;
     html += sharedDecision.map(({v,note}) => recRow(v, note, null, "shared")).join("");
   }
 
@@ -482,15 +410,16 @@ function buildText(){
   if (state.showCatchup) lines.push("Includes: catch-up recommendations");
   lines.push(`Generated: ${today}`, "");
 
+  const allVax = [...els.results.querySelectorAll('.rec')];
   let section = "";
   for (const node of els.results.children) {
     if (node.classList.contains('group-head')) {
       section = node.querySelector('.group-name')?.textContent || "";
       lines.push(`── ${section} ──`, "");
     } else if (node.classList.contains('rec')) {
-      const title = node.querySelector('.rec-name')?.textContent?.trim() || "";
+      const title = node.querySelector('.rec-title')?.childNodes[0]?.textContent?.trim() || "";
       const freq = node.querySelector('.freq')?.textContent?.trim() || "";
-      const detail = node.querySelector('.rec-detail-text')?.textContent?.trim() || "";
+      const detail = node.querySelector('.rec-detail')?.textContent?.trim() || "";
       lines.push(`• ${title}${freq ? `  ·  ${freq}` : ""}`);
       if (detail) lines.push(`  ${detail}`);
       lines.push("");
@@ -517,7 +446,6 @@ els.sexSeg.addEventListener('click', e => {
   const b = e.target.closest('button'); if(!b) return;
   els.sexSeg.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
   b.classList.add('active');
-  syncPressed(els.sexSeg, b);
   state.sex = b.dataset.sex;
   if (state.sex==="male"){ const p=document.getElementById('f_pregnant'); if(p) p.checked=false; }
   render();
@@ -527,26 +455,20 @@ els.sourceSeg.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   els.sourceSeg.querySelectorAll('button').forEach(x => x.classList.remove('active'));
   b.classList.add('active');
-  syncPressed(els.sourceSeg, b);
   state.source = b.dataset.source;
   render();
 });
 els.catchupBtn.addEventListener('click', () => {
   state.showCatchup = !state.showCatchup;
   els.catchupBtn.classList.toggle('active', state.showCatchup);
-  els.catchupBtn.setAttribute('aria-pressed', String(state.showCatchup));
   render();
 });
 els.copyBtn.addEventListener('click', () => {
   navigator.clipboard.writeText(buildText()).then(() => {
     els.copyBtn.classList.add('copied');
-    els.copyBtn.textContent = 'Copied';
-    setTimeout(() => { els.copyBtn.classList.remove('copied'); els.copyBtn.textContent='Copy'; }, 2000);
+    els.copyBtn.textContent = '✓ Copied';
+    setTimeout(() => { els.copyBtn.classList.remove('copied'); els.copyBtn.innerHTML='&#x2398; Copy schedule'; }, 2000);
   });
 });
-els.printBtn.addEventListener('click', () => window.print());
-
-els.unitYr.addEventListener('click', () => syncPressed(els.unitYr.parentElement, els.unitYr));
-els.unitMo.addEventListener('click', () => syncPressed(els.unitMo.parentElement, els.unitMo));
 
 render();

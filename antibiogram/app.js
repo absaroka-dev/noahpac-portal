@@ -45,31 +45,35 @@ const FACILITIES = [
     "id": "trinity",
     "name": "Trinity Hospital",
     "location": "Minot, ND",
-    "period": "2026",
-    "sourceNote": "Trinity Hospitals Microbiology & Pharmacy Departments 2026 Antibiogram (data period: Jan 1 \u2013 Dec 31, 2025) \u00b7 % susceptible, 1st isolate/patient/year",
+    "period": "2023",
+    "sourceNote": "ND HHS Archive \u00b7 Trinity Hospital Antibiogram 2023 (data period: Jan 1 \u2013 Dec 31, 2022) \u00b7 % susceptible, 1st isolate/patient/year \u00b7 hhs.nd.gov/\u2026/2023-TrinityHealth-archive.pdf",
     "organisms": [
       {
         "name": "Staph aureus (MSSA)",
         "gram": "positive",
-        "isolates": 477,
+        "isolates": 483,
         "s": {
-          "pen": 38,
-          "amp": 0,
+          "pen": "nr",
           "oxa": 100,
-          "ams": 99,
-          "ptz": 96,
-          "cfz": 100,
-          "cro": 100,
-          "mem": 100,
+          "ams": 100,
+          "ptz": "nr",
+          "cfz": "nr",
+          "cfx": "nr",
+          "cxm": "nr",
+          "cro": "nr",
+          "caz": "nr",
+          "fep": "nr",
+          "mem": "nr",
           "gen": 99,
-          "cip": 87,
-          "lvx": 89,
-          "sxt": 100,
+          "tob": "nr",
+          "cip": 89,
+          "lvx": 90,
           "van": 100,
-          "tet": 93,
+          "tet": 94,
           "cli": 81,
-          "azi": 70,
-          "rif": 99,
+          "azi": 69,
+          "sxt": 100,
+          "rif": 100,
           "dap": 100,
           "lzd": 100,
           "nit": 100
@@ -78,51 +82,49 @@ const FACILITIES = [
       {
         "name": "Staph aureus (MRSA)",
         "gram": "positive",
-        "isolates": 175,
+        "isolates": 162,
         "s": {
-          "pen": 0,
-          "amp": 0,
           "oxa": 0,
           "ams": 0,
-          "cfz": 0,
-          "cro": 0,
-          "mem": 0,
-          "gen": 97,
-          "cip": 39,
-          "lvx": 47,
-          "sxt": 100,
+          "mem": 98,
+          "gen": "nr",
+          "cip": 32,
+          "lvx": 35,
           "van": 100,
-          "tet": 87,
+          "tet": 96,
           "cli": 80,
-          "azi": 14,
+          "sxt": 98,
           "rif": 99,
           "dap": 99,
           "lzd": 100,
-          "nit": 95
+          "nit": 93
         }
       },
       {
         "name": "Staph aureus (All strains)",
         "gram": "positive",
-        "isolates": 652,
+        "isolates": 645,
         "s": {
-          "pen": 28,
-          "amp": 0,
-          "oxa": 73,
-          "ams": 72,
-          "ptz": 96,
-          "cfz": 73,
-          "cro": 73,
-          "mem": 74,
-          "gen": 98,
-          "cip": 74,
-          "lvx": 78,
-          "sxt": 100,
+          "amp": "nr",
+          "oxa": 75,
+          "ams": 75,
+          "ptz": "nr",
+          "cfz": "nr",
+          "cfx": "nr",
+          "cxm": "nr",
+          "cro": "nr",
+          "caz": "nr",
+          "fep": "nr",
+          "mem": 98,
+          "gen": "nr",
+          "cip": 75,
+          "lvx": 76,
           "van": 100,
-          "tet": 92,
+          "tet": 95,
           "cli": 81,
-          "azi": 55,
-          "rif": 99,
+          "azi": 56,
+          "sxt": 99,
+          "rif": 100,
           "dap": 100,
           "lzd": 100,
           "nit": 98
@@ -131,347 +133,248 @@ const FACILITIES = [
       {
         "name": "Staph, Coagulase Neg",
         "gram": "positive",
-        "isolates": 257,
+        "isolates": 280,
         "s": {
-          "pen": 17,
-          "amp": 0,
-          "oxa": 42,
-          "ams": 42,
-          "ptz": 100,
-          "cfz": 42,
-          "cro": 42,
-          "mem": 54,
-          "gen": 93,
-          "cip": 77,
-          "lvx": 78,
-          "sxt": 76,
+          "oxa": 50,
+          "ams": 50,
+          "mem": 96,
+          "gen": "nr",
+          "cip": 85,
+          "lvx": 85,
           "van": 100,
           "tet": 87,
-          "cli": 55,
-          "azi": 55,
-          "rif": 98,
+          "cli": 64,
+          "azi": 42,
+          "sxt": 83,
+          "rif": 99,
           "dap": 100,
           "lzd": 100,
-          "nit": 99
+          "nit": 100
         }
       },
       {
-        "name": "Strep Pneumoniae",
+        "name": "Streptococcus pneumoniae",
         "gram": "positive",
-        "isolates": 36,
+        "isolates": 39,
         "s": {
-          "pen": 100,
+          "pen": 93,
+          "amp": "nr",
           "cro": 100,
-          "fep": 100,
-          "mem": 91,
-          "lvx": 100,
-          "sxt": 91,
+          "fep": "nr",
+          "mem": 89,
+          "lvx": 97,
           "van": 100,
-          "tet": 100,
-          "cli": 100,
-          "azi": 100,
-          "rif": 78
+          "tet": 76,
+          "cli": 86,
+          "azi": 75,
+          "sxt": 79
         }
       },
       {
         "name": "Enterococcus faecalis",
         "gram": "positive",
-        "isolates": 365,
-        "note": "For serious Enterococcus infections (e.g., septicemia, endocarditis), ID consult is advised and combination therapy may be needed.",
+        "isolates": 353,
         "s": {
-          "pen": 100,
           "amp": 100,
-          "cip": 78,
-          "lvx": 88,
+          "cip": 84,
+          "lvx": 89,
           "van": 100,
-          "tet": 26,
-          "rif": 45,
+          "tet": 31,
+          "sxt": 50,
+          "rif": 100,
           "dap": 100,
-          "lzd": 99,
           "nit": 100
         }
       },
       {
         "name": "Enterococcus faecium",
         "gram": "positive",
-        "isolates": 43,
-        "note": "For serious Enterococcus infections (e.g., septicemia, endocarditis), ID consult is advised and combination therapy may be needed.",
+        "isolates": 45,
         "s": {
-          "pen": 23,
-          "amp": 23,
-          "cip": 16,
-          "lvx": 14,
-          "van": 49,
-          "tet": 23,
-          "rif": 9,
-          "dap": 100,
-          "lzd": 98,
-          "nit": 68
+          "amp": 33,
+          "cip": 20,
+          "lvx": 36,
+          "van": 67,
+          "tet": 64,
+          "rif": 100,
+          "dap": 98,
+          "nit": 83
         }
       },
       {
-        "name": "H. Influenzae",
+        "name": "E. coli",
         "gram": "negative",
-        "isolates": 30,
-        "note": "80% are Beta lactamase Negative",
-        "s": {}
-      },
-      {
-        "name": "Acinetobacter baumannii",
-        "gram": "negative",
-        "isolates": 14,
-        "note": "Data from isolate totals <30 may be statistically unreliable.",
-        "s": {
-          "ams": 79,
-          "cro": 100,
-          "caz": 93,
-          "fep": 93,
-          "mem": 93,
-          "gen": 100,
-          "tob": 93,
-          "sxt": 79
-        }
-      },
-      {
-        "name": "Citrobacter freundii",
-        "gram": "negative",
-        "isolates": 58,
-        "s": {
-          "amp": 0,
-          "ams": 0,
-          "ptz": 97,
-          "cfz": 0,
-          "cro": 79,
-          "caz": 81,
-          "fep": 100,
-          "mem": 100,
-          "gen": 100,
-          "tob": 98,
-          "cip": 95,
-          "lvx": 97,
-          "sxt": 95,
-          "nit": 96
-        }
-      },
-      {
-        "name": "Enterobacter cloacae",
-        "gram": "negative",
-        "isolates": 100,
-        "s": {
-          "amp": 0,
-          "ams": 0,
-          "ptz": 87,
-          "cfz": 0,
-          "cro": 67,
-          "caz": 83,
-          "fep": 96,
-          "mem": 100,
-          "gen": 99,
-          "tob": 99,
-          "cip": 99,
-          "lvx": 99,
-          "sxt": 93,
-          "nit": 26
-        }
-      },
-      {
-        "name": "Escherichia coli",
-        "gram": "negative",
-        "isolates": 2420,
+        "isolates": 2424,
         "s": {
           "amp": 64,
-          "ams": 70,
-          "ptz": 99,
-          "cfz": 88,
-          "cro": 93,
-          "caz": 95,
-          "fep": 94,
+          "ams": 68,
+          "ptz": 100,
+          "cfz": 93,
+          "cfx": 97,
+          "cxm": 93,
+          "cro": 95,
+          "caz": 96,
+          "fep": 96,
           "mem": 100,
           "gen": 94,
-          "tob": 95,
-          "cip": 84,
-          "lvx": 87,
+          "tob": 97,
+          "cip": "nr",
+          "lvx": "nr",
           "sxt": 84,
           "nit": 98
         }
       },
       {
-        "name": "Klebsiella aerogenes",
+        "name": "Klebsiella pneumoniae",
         "gram": "negative",
-        "isolates": 57,
+        "isolates": 421,
         "s": {
-          "amp": 0,
-          "ams": 0,
-          "ptz": 88,
-          "cfz": 0,
-          "cro": 82,
-          "caz": 79,
-          "fep": 96,
+          "ptz": 98,
+          "cfz": 97,
+          "cfx": 96,
+          "cxm": 94,
+          "cro": 97,
+          "caz": 98,
+          "fep": 98,
           "mem": 100,
-          "gen": 100,
-          "tob": 100,
-          "cip": 100,
-          "lvx": 100,
-          "sxt": 100,
-          "nit": 19
+          "gen": 99,
+          "tob": 99,
+          "sxt": 94,
+          "nit": 48
         }
       },
       {
         "name": "Klebsiella oxytoca",
         "gram": "negative",
-        "isolates": 122,
+        "isolates": 133,
         "s": {
-          "amp": 0,
-          "ams": 69,
+          "ams": 72,
           "ptz": 97,
-          "cfz": 41,
-          "cro": 93,
-          "caz": 96,
-          "fep": 93,
+          "cfz": 19,
+          "cfx": 94,
+          "cxm": 89,
+          "cro": 95,
+          "caz": 97,
+          "fep": 96,
           "mem": 100,
-          "gen": 98,
+          "gen": 96,
           "tob": 98,
-          "cip": 95,
-          "lvx": 99,
-          "sxt": 87,
-          "nit": 81
-        }
-      },
-      {
-        "name": "Klebsiella pneumoniae",
-        "gram": "negative",
-        "isolates": 358,
-        "s": {
-          "amp": 0,
-          "ams": 87,
-          "ptz": 97,
-          "cfz": 90,
-          "cro": 92,
-          "caz": 94,
-          "fep": 92,
-          "mem": 100,
-          "gen": 98,
-          "tob": 96,
-          "cip": 91,
-          "lvx": 96,
-          "sxt": 90,
-          "nit": 43
-        }
-      },
-      {
-        "name": "Morganella morganii",
-        "gram": "negative",
-        "isolates": 22,
-        "note": "Data from isolate totals <30 may be statistically unreliable.",
-        "s": {
-          "amp": 0,
-          "ams": 5,
-          "ptz": 95,
-          "cfz": 0,
-          "cro": 73,
-          "caz": null,
-          "fep": 100,
-          "mem": 100,
-          "gen": 91,
-          "tob": 95,
-          "cip": 77,
-          "lvx": 77,
-          "sxt": 64,
-          "nit": 0
+          "sxt": 97,
+          "nit": 93
         }
       },
       {
         "name": "Proteus mirabilis",
         "gram": "negative",
-        "isolates": 215,
+        "isolates": 166,
         "s": {
-          "amp": 86,
-          "ams": 96,
-          "ptz": 100,
-          "cfz": 93,
-          "cro": 97,
-          "caz": 100,
-          "fep": 97,
-          "mem": 100,
-          "gen": 97,
-          "tob": 97,
-          "cip": 83,
-          "lvx": 85,
-          "sxt": 87,
-          "nit": 0
+          "amp": 89,
+          "ptz": 95,
+          "cfz": 100,
+          "cfx": 93,
+          "cxm": 99,
+          "cro": 99,
+          "caz": 98,
+          "fep": 100,
+          "mem": 99,
+          "gen": 95,
+          "sxt": 86
         }
       },
       {
-        "name": "Pseudomonas aeruginosa",
+        "name": "Enterobacter cloacae",
         "gram": "negative",
-        "isolates": 213,
-        "note": "For Pseudomonas aeruginosa infections, primary therapy should consist of piperacillin/tazobactam, cefepime, ceftazidime, or meropenem.",
+        "isolates": 137,
         "s": {
-          "ptz": 90,
-          "cro": 0,
-          "caz": 88,
-          "fep": 89,
-          "mem": 93,
-          "gen": 89,
-          "tob": 97,
-          "cip": 85,
-          "lvx": 80
-        }
-      },
-      {
-        "name": "Providencia spp.",
-        "gram": "negative",
-        "isolates": 16,
-        "note": "Data from isolate totals <30 may be statistically unreliable.",
-        "s": {
-          "amp": 0,
-          "ams": 50,
-          "ptz": 88,
-          "cfz": 0,
-          "cro": 94,
-          "caz": null,
+          "ptz": 85,
+          "cro": 69,
+          "caz": 79,
           "fep": 94,
           "mem": 100,
-          "gen": 94,
-          "tob": 94,
-          "cip": 75,
-          "lvx": 88,
-          "sxt": 94,
-          "nit": 0
+          "gen": 99,
+          "tob": 99,
+          "sxt": 96,
+          "nit": 26
+        }
+      },
+      {
+        "name": "Klebsiella aerogenes",
+        "gram": "negative",
+        "isolates": 63,
+        "note": "formerly Enterobacter",
+        "s": {
+          "ptz": 90,
+          "cxm": 84,
+          "cro": 83,
+          "caz": 98,
+          "fep": 100,
+          "mem": 100,
+          "gen": 100,
+          "sxt": 98,
+          "nit": 24
         }
       },
       {
         "name": "Serratia marcescens",
         "gram": "negative",
-        "isolates": 20,
-        "note": "Data from isolate totals <30 may be statistically unreliable.",
+        "isolates": 28,
         "s": {
-          "amp": 0,
-          "ams": 0,
-          "ptz": 65,
-          "cfz": 0,
-          "cro": 45,
-          "caz": 30,
+          "ptz": 89,
+          "cxm": 93,
+          "cro": 93,
+          "caz": 96,
           "fep": 100,
           "mem": 100,
           "gen": 100,
-          "tob": 100,
-          "cip": 85,
-          "lvx": 85,
-          "sxt": 95,
-          "nit": 0
+          "sxt": 100
+        }
+      },
+      {
+        "name": "Citrobacter freundii",
+        "gram": "negative",
+        "isolates": 35,
+        "s": {
+          "ptz": 89,
+          "cfx": 80,
+          "cxm": 80,
+          "cro": 100,
+          "caz": 100,
+          "fep": 97,
+          "mem": 97,
+          "sxt": 89,
+          "nit": 96
+        }
+      },
+      {
+        "name": "Pseudomonas aeruginosa",
+        "gram": "negative",
+        "isolates": 192,
+        "s": {
+          "ptz": 96,
+          "caz": 96,
+          "fep": 96,
+          "mem": 98,
+          "gen": 87,
+          "tob": 99
         }
       },
       {
         "name": "Stenotrophomonas maltophilia",
         "gram": "negative",
-        "isolates": 17,
-        "note": "If Stenotrophomonas maltophilia is isolated and the patient is allergic to sulfa, call the microbiology department for susceptibility to other antibiotics. ID Consult is advised. Data from isolate totals <30 may be statistically unreliable.",
+        "isolates": 24,
         "s": {
           "sxt": 100
         }
+      },
+      {
+        "name": "H. influenzae",
+        "gram": "negative",
+        "isolates": 22,
+        "note": "68% beta-lactamase neg",
+        "s": {}
       }
-    ]
+    ],
+    "sourceUrl": "https://www.hhs.nd.gov/sites/default/files/documents/DOH%20Legacy/Antimicrobial/2023-TrinityHealth-archive.pdf"
   },
   {
     "id": "sanford_bismarck",
@@ -3672,18 +3575,8 @@ const FACILITIES = [
 ];
 
 // ── State ──────────────────────────────────────────────────────────────────
-let activeFacilityId = "trinity";
+let activeFacilityId = "sanford_bismarck";
 let activeGram       = "positive";
-const initialParams = new URLSearchParams(location.search);
-if (FACILITIES.some(facility => facility.id === initialParams.get('facility'))) activeFacilityId = initialParams.get('facility');
-if (['positive', 'negative'].includes(initialParams.get('gram'))) activeGram = initialParams.get('gram');
-
-function syncUrl() {
-  const url = new URL(location.href);
-  url.searchParams.set('facility', activeFacilityId);
-  url.searchParams.set('gram', activeGram);
-  history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
-}
 
 function getFacility() {
   return FACILITIES.find(f => f.id === activeFacilityId);
@@ -3715,7 +3608,6 @@ function render() {
   const facility = getFacility();
   const orgs     = facility.organisms.filter(o => o.gram === activeGram);
   const abxIds   = getAbxForOrgs(orgs);
-  syncUrl();
 
   // Update header eyebrow
   document.getElementById("eyebrow").textContent =
@@ -3724,7 +3616,6 @@ function render() {
   // Update footer source note
   const srcEl = document.getElementById("source-note");
   if (srcEl) srcEl.textContent = facility.sourceNote;
-  document.getElementById('result-summary').textContent = `${orgs.length} organism${orgs.length === 1 ? '' : 's'} · ${abxIds.length} agents · ${facility.period}`;
 
   const head = document.getElementById("thead");
   const body = document.getElementById("tbody");
@@ -3768,40 +3659,96 @@ function buildFacilitySelect() {
 // ── Gram tabs ──────────────────────────────────────────────────────────────
 document.querySelectorAll(".gram-tab").forEach(btn => {
   btn.addEventListener("click", () => {
-    activateGram(btn.dataset.gram);
-  });
-});
-
-function activateGram(gram, {focus = false} = {}) {
-  if (!['positive', 'negative'].includes(gram)) return;
-  activeGram = gram;
-  document.querySelectorAll('.gram-tab').forEach(button => {
-    const active = button.dataset.gram === activeGram;
-    button.classList.toggle('active', active);
-    button.setAttribute('aria-selected', String(active));
-    button.tabIndex = active ? 0 : -1;
-    if (active && focus) button.focus();
-  });
-  render();
-}
-
-document.querySelector('.gram-tabs').addEventListener('keydown', event => {
-  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-  event.preventDefault();
-  const tabs = [...document.querySelectorAll('.gram-tab')];
-  const current = tabs.indexOf(document.activeElement);
-  const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : event.key === 'ArrowRight' ? (current + 1) % tabs.length : (current - 1 + tabs.length) % tabs.length;
-  activateGram(tabs[next].dataset.gram, {focus:true});
-});
-
-document.getElementById('copy-link').addEventListener('click', () => {
-  navigator.clipboard.writeText(location.href).then(() => {
-    const button = document.getElementById('copy-link');
-    button.textContent = 'Copied';
-    button.classList.add('copied');
-    setTimeout(() => { button.textContent = 'Copy view link'; button.classList.remove('copied'); }, 1800);
+    document.querySelectorAll(".gram-tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeGram = btn.dataset.gram;
+    render();
   });
 });
 
 buildFacilitySelect();
-activateGram(activeGram);
+render();
+
+// ── PDF Import ─────────────────────────────────────────────────────────────
+(function () {
+  const toggle  = document.getElementById("import-toggle");
+  const body    = document.getElementById("import-body");
+  const chevron = document.querySelector(".import-chevron");
+  const btn     = document.getElementById("import-submit");
+  const status  = document.getElementById("import-status");
+  const log     = document.getElementById("import-log");
+
+  toggle.addEventListener("click", () => {
+    const open = !body.hidden;
+    body.hidden = open;
+    toggle.setAttribute("aria-expanded", String(!open));
+    chevron.textContent = open ? "▾" : "▴";
+  });
+  toggle.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") toggle.click(); });
+
+  function setStatus(msg, type) {
+    status.textContent = msg;
+    status.className = "import-status" + (type ? " import-status-" + type : "");
+  }
+
+  btn.addEventListener("click", async () => {
+    const url    = document.getElementById("imp-url").value.trim();
+    const name   = document.getElementById("imp-name").value.trim();
+    const loc    = document.getElementById("imp-loc").value.trim();
+    const period = document.getElementById("imp-period").value.trim();
+
+    if (!url) { setStatus("Paste a PDF URL first.", "err"); return; }
+    if (!url.toLowerCase().endsWith(".pdf")) {
+      setStatus("URL must point to a .pdf file.", "err"); return;
+    }
+
+    btn.disabled = true;
+    log.hidden = true;
+    setStatus("Downloading and extracting… this takes 20–60 s", "busy");
+
+    try {
+      const resp = await fetch("/antibiogram/api/extract", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url, name, location: loc, period }),
+      });
+      const data = await resp.json();
+
+      if (!resp.ok || data.error) {
+        setStatus("Error: " + (data.error || resp.statusText), "err");
+        btn.disabled = false;
+        return;
+      }
+
+      const fac = data.facility;
+      const s   = data.stats;
+
+      // Guard against duplicate IDs
+      if (FACILITIES.find(f => f.id === fac.id)) {
+        fac.id += "_" + Date.now().toString(36);
+      }
+
+      FACILITIES.push(fac);
+      activeFacilityId = fac.id;
+      buildFacilitySelect();
+      render();
+
+      setStatus(
+        `Added "${fac.name}" — ${s.organisms} organism(s) · ${s.gram_positive} gram+ · ${s.gram_negative} gram−`,
+        "ok"
+      );
+
+      // Show log
+      log.textContent = `Facility ID : ${fac.id}\nPages processed: ${s.pages}\nOrganisms found: ${s.organisms}\nSource note: ${fac.sourceNote}`;
+      log.hidden = false;
+
+      // Scroll to new tab
+      document.getElementById("facility-select").scrollIntoView({ behavior: "smooth", block: "start" });
+
+    } catch (err) {
+      setStatus("Network error: " + err.message, "err");
+    }
+
+    btn.disabled = false;
+  });
+})();

@@ -1,85 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Search FDA structured drug labels, boxed warnings, precautions, interactions, and recent recalls.">
-  <title>FDA Label Search — Noah PA-C</title>
-  <script src="/assets/app-shell.js"></script>
-  <link rel="stylesheet" href="/assets/fonts.css">
-  <link rel="stylesheet" href="/shared.css">
-  <link rel="stylesheet" href="style.css?v=5">
+<meta charset="UTF-8">
+    <link rel="stylesheet" href="/assets/fonts.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drug Reference</title><link rel="stylesheet" href="/shared.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
-<body class="clinical-app reference-app drug-reference-app">
-<a class="skip-link" href="#main-content">Skip to drug search</a>
-
-<header class="app-header app-header--unified">
-  <div class="app-header__inner">
-    <div class="app-header__bar">
-      <a class="app-brand" href="/" target="_top" aria-label="Noah PA-C Clinical Tools home">
-        <span class="app-brand__mark" aria-hidden="true">PA</span>
-        <span class="app-brand__copy">
-          <span class="app-brand__name">Noah PA-C</span>
-          <span class="app-brand__product">Clinical Tools</span>
-        </span>
-      </a>
-      <div class="app-header__actions">
-        <span class="review-status">Live FDA data</span>
-        <label class="theme-field">
-          <span class="theme-field__label">Theme</span>
-          <select class="theme-select" data-theme-select aria-label="Color theme">
-            <option value="system">System</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
-          </select>
-        </label>
-      </div>
-    </div>
-    <div class="app-header__title">
-      <p class="app-header__eyebrow">FDA medication data</p>
-      <h1>FDA Label Search</h1>
-      <p class="app-header__lede">Review current FDA structured label sections, boxed warnings, and recent recall notices by generic drug name.</p>
-    </div>
+<body>
+<header class="app-header">
+  <div class="header-inner">
+    <div class="eyebrow">openFDA Drug Label API</div>
+    <h1>Drug Reference</h1>
+    <a href="/" class="back" target="_top">← noahpac</a>
   </div>
 </header>
 
-<main class="reference-workspace reference-workspace--narrow" id="main-content">
-  <section class="reference-search-panel" aria-labelledby="drug-search-title">
-    <div class="reference-search-panel__header">
-      <div>
-        <h2 class="reference-search-panel__title" id="drug-search-title">Search FDA labels</h2>
-        <p class="reference-search-panel__description">Generic names usually return the most reliable match. Label wording is displayed as supplied by openFDA.</p>
-      </div>
+<div class="content">
+  <div class="panel search-panel">
+    <div class="search-row">
+      <input type="search" id="q" autocomplete="off" spellcheck="false" maxlength="100"
+             placeholder="Generic or brand name — e.g. metformin, warfarin, lisinopril">
+      <button class="search-btn" id="searchBtn">Search</button>
     </div>
-    <form class="reference-search-row" id="drugSearchForm" role="search">
-      <div class="reference-search-field">
-        <label for="q">Generic or brand name</label>
-        <div class="reference-search-control">
-          <input type="search" id="q" autocomplete="off" spellcheck="false" maxlength="100"
-                 placeholder="e.g. metformin, warfarin, lisinopril">
-        </div>
-      </div>
-      <button class="reference-search-button search-btn" id="searchBtn" type="submit">Search</button>
-      <button class="reference-clear-button" id="clearSearch" type="button" hidden>Clear</button>
-    </form>
-    <p class="reference-search-help">Need the exact name? Use <a href="/lookup/">Code &amp; Terminology Lookup</a>, then choose <strong>FDA label</strong>.</p>
-  </section>
-
-  <div class="reference-results content" id="content" aria-busy="false">
-    <div class="reference-status state" role="status">Enter a drug name to retrieve FDA label data and recent recalls.</div>
+    <div class="hint">Use <a href="/lookup/">Code &amp; Drug Lookup</a> to find exact names, then click <strong>Drug label →</strong></div>
   </div>
-</main>
-
-<footer class="app-footer">
-  <div class="app-footer__source">
-    <div class="clinical-caution">
-      <strong>Not a prescribing reference.</strong> openFDA aggregates submitted labeling and recall records, and FDA advises against relying on this dataset alone for medical-care decisions. Content may differ by manufacturer, formulation, or package; verify the specific product label.
-    </div>
-    <p class="source-note">Source: U.S. Food and Drug Administration <a href="https://open.fda.gov/apis/drug/label/understanding-the-api-results/" target="_blank" rel="noopener">openFDA drug-label API</a>. Not medical advice.</p>
+  <div id="content">
+    <div class="state">Enter a drug name above to pull FDA structured label data and recent recalls</div>
   </div>
-  <p class="app-footer__meta">© <span data-current-year></span> Noah PA-C</p>
-</footer>
-
-<script src="app.js?v=4"></script>
+</div>
+<script src="app.js?v=2"></script>
 </body>
 </html>

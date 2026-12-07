@@ -4,44 +4,20 @@
 <meta charset="UTF-8">
     <link rel="stylesheet" href="/assets/fonts.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Antibiotic Allergy — Noah PA-C</title>
-<script src="/assets/app-shell.js"></script><link rel="stylesheet" href="/shared.css">
-<link rel="stylesheet" href="style.css?v=3">
+<title>Antibiotic Allergy</title><link rel="stylesheet" href="/shared.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
-<body class="clinical-app legacy-app decision-app allergy-app">
-<a class="skip-link" href="#main-content">Skip to Antibiotic Allergy</a>
-<header class="app-header app-header--unified">
-  <div class="app-header__inner">
-    <div class="app-header__bar">
-      <a class="app-brand" href="/" target="_top" aria-label="Noah PA-C Clinical Tools home">
-        <span class="app-brand__mark" aria-hidden="true">PA</span>
-        <span class="app-brand__copy"><span class="app-brand__name">Noah PA-C</span><span class="app-brand__product">Clinical Tools</span></span>
-      </a>
-      <div class="app-header__actions">
-        <label class="theme-field"><span class="theme-field__label">Theme</span><select class="theme-select" data-theme-select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-      </div>
-    </div>
-    <div class="app-header__title">
-      <p class="app-header__eyebrow">Antimicrobial stewardship</p>
-      <h1>Antibiotic Allergy</h1>
-      <p class="app-header__lede">Compare a reported antibiotic allergy with a proposed therapy and review expected cross-reactivity.</p>
-    </div>
+<body>
+<header class="app-header">
+  <div class="header-inner">
+    <div class="eyebrow">Antimicrobial Stewardship · Allergy</div>
+    <h1>Antibiotic Allergy</h1>
+    <a href="/" class="back" target="_top">← noahpac</a>
+    <div class="update-cadence">↻ Reviewed quarterly</div>
   </div>
 </header>
 
-<nav class="tool-family-nav" aria-label="Antimicrobial stewardship tools">
-  <div class="tool-family-nav__inner">
-    <span class="tool-family-nav__identity"><strong>Antimicrobial stewardship</strong><span>Guidance · local susceptibility · allergy evidence</span></span>
-    <div class="tool-family-nav__links">
-      <a href="/abx/" data-short-label="Guidelines">Guideline regimens</a>
-      <a href="/empiric/" data-short-label="Empiric">Empiric + susceptibility</a>
-      <a href="/antibiogram/" data-short-label="Antibiogram">Local antibiograms</a>
-      <a href="/allergy/" aria-current="page" data-short-label="Allergy">Allergy cross-reactivity</a>
-    </div>
-  </div>
-</nav>
-
-<div class="page-body legacy-main" id="main-content" role="main" tabindex="-1">
+<div class="page-body">
 
   <div class="criteria-col">
 
@@ -65,10 +41,6 @@
         </div>
       </div>
       <select id="seg-proposed" class="site-select"></select>
-    </div>
-
-    <div class="clinical-caution reaction-limitation" role="note">
-      <strong>Reaction phenotype is not assessed.</strong> Before acting on the pairwise estimate, confirm the reported reaction, timing, severity, treatment required, and tolerance of related antibiotics. Severe delayed reactions such as SJS/TEN, DRESS, AGEP, hemolytic anemia, or organ injury require a different avoidance strategy and specialist guidance.
     </div>
 
     <div class="criterion ref-card-inner">
@@ -107,20 +79,18 @@
 
   <div class="result-col">
     <div class="result-panel" id="result-area"></div>
-    <div class="result-actions"><button id="copyAllergyResult" type="button">Copy assessment</button><button id="resetAllergy" type="button">Reset</button></div>
   </div>
 
 </div>
 
-<footer class="app-footer legacy-footer">
+<footer>
   <p class="last-checked"></p>
   <p class="page-footer">
     Based on Blumenthal et al. (NEJM 2019), Romano et al., and IDSA/AAAAI guidance. Cross-reactivity estimates are population-level; individual risk depends on reaction type, severity, and time since reaction. <strong>Not medical advice.</strong>
   </p>
-  <p class="app-footer__meta">© <span data-current-year></span> Noah PA-C</p>
 </footer>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=2"></script>
 <script src="/assets/last-checked.js" defer></script>
 </body>
 </html>

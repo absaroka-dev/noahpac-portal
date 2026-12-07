@@ -1,5 +1,5 @@
 /**
- * Code & Terminology Lookup Tool – Playwright regression tests.
+ * Code & Drug Lookup Tool – Playwright regression tests.
  *
  * Covers the shared.css failure resilience requirement: lookup/style.css
  * defines its own fallback :root tokens so the page must remain fully usable
@@ -11,7 +11,7 @@ import { test, expect } from '@playwright/test';
 
 const LOOKUP_URL = '/lookup/';
 
-test.describe('Code & Terminology Lookup – shared.css failure resilience', () => {
+test.describe('Code & Drug Lookup – shared.css failure resilience', () => {
 
   // ── shared.css failure resilience ─────────────────────────────────────────
   //
@@ -32,9 +32,8 @@ test.describe('Code & Terminology Lookup – shared.css failure resilience', () 
     await expect(page.locator('#q')).toBeVisible();
     await expect(page.locator('#q')).toBeEnabled();
 
-    // Tab pills (ICD-10 / HCPCS Level II / RxTerms / LOINC) must render
+    // Tab pills (ICD-10 / RxTerms / LOINC) must render
     await expect(page.locator('#tabs')).toBeVisible();
-    await expect(page.getByRole('tab')).toHaveCount(4);
   });
 
 });

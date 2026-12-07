@@ -62,6 +62,12 @@ SEARCHES = [
     },
 
     # ── Sepsis / Critical Care ──────────────────────────────────────────────
+    {
+        'id':      'ssc',
+        'name':    'Surviving Sepsis Campaign',
+        'query':   '"Surviving Sepsis Campaign" AND (guideline OR recommendation OR update)[ti]',
+        'reldate': 400,
+    },
 
     # ── Pulmonary / Respiratory ─────────────────────────────────────────────
     {
@@ -179,8 +185,6 @@ SEARCHES = [
         'reldate': 730,
     },
 ]
-for search in SEARCHES:
-    search.update(source_id='pubmed', claim_id='abx-regimens')
 
 
 def main() -> int:

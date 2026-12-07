@@ -377,14 +377,15 @@ test.describe('Vaccines page – dark mode token checks', () => {
     ).toBe(true);
   });
 
-  test('--teal-soft uses the vaccines dark-mode override', async ({ page }) => {
+  test('--teal-soft has a dark value in dark mode on vaccines page', async ({ page }) => {
     await page.goto('/vaccines/');
     await page.waitForLoadState('domcontentloaded');
 
-    // vaccines/style.css keeps its warmer light teal but supplies a dark teal
-    // counterpart so condition notes and future teal surfaces remain legible.
+    // vaccines/style.css scopes --teal-soft:#E0F7FA inside @media(prefers-color-scheme:light)
+    // and provides --teal-soft:#072a30 in its dark-mode block, so dark mode gets the
+    // correct dark palette value rather than the bright light-mode cyan.
     const tealSoft = await getCssProp(page, '--teal-soft');
-    expect(tealSoft.toLowerCase(), '--teal-soft should use the vaccines dark override').toBe('#072a30');
+    expect(tealSoft.toLowerCase(), '--teal-soft should be dark in dark mode on vaccines page').toBe('#072a30');
   });
 });
 

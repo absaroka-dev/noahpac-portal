@@ -4,33 +4,20 @@
 <meta charset="UTF-8">
     <link rel="stylesheet" href="/assets/fonts.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anticoagulation Reversal — Noah PA-C</title>
-<script src="/assets/app-shell.js"></script><link rel="stylesheet" href="/shared.css">
+<title>Anticoagulation Reversal</title><link rel="stylesheet" href="/shared.css">
 <link rel="stylesheet" href="style.css?v=1">
-<link rel="stylesheet" href="/assets/acute-reference.css?v=1">
 </head>
-<body class="clinical-app legacy-app reference-app acute-reference anticoag-app">
-<a class="skip-link" href="#main-content">Skip to Anticoagulation Reversal</a>
-<header class="app-header app-header--unified">
-  <div class="app-header__inner">
-    <div class="app-header__bar">
-      <a class="app-brand" href="/" target="_top" aria-label="Noah PA-C Clinical Tools home">
-        <span class="app-brand__mark" aria-hidden="true">PA</span>
-        <span class="app-brand__copy"><span class="app-brand__name">Noah PA-C</span><span class="app-brand__product">Clinical Tools</span></span>
-      </a>
-      <div class="app-header__actions">
-        <label class="theme-field"><span class="theme-field__label">Theme</span><select class="theme-select" data-theme-select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-      </div>
-    </div>
-    <div class="app-header__title">
-      <p class="app-header__eyebrow">Urgent medication reference</p>
-      <h1>Anticoagulation Reversal</h1>
-      <p class="app-header__lede">Rapid reversal, bleeding-severity, and periprocedural bridging guidance.</p>
-    </div>
+<body>
+<header class="app-header">
+  <div class="header-inner">
+    <div class="eyebrow">Anticoagulant &amp; Antiplatelet Reversal · Periprocedural Bridging</div>
+    <h1>Anticoagulation Reversal</h1>
+    <a href="/" class="back" target="_top">← noahpac</a>
+    <div class="update-cadence">↻ Reviewed quarterly</div>
   </div>
 </header>
 
-<div class="wrap legacy-main" id="main-content" role="main" tabindex="-1">
+<div class="wrap">
 
   <div class="alert-box alert-urgent">
     <strong>Life-threatening bleeding:</strong> Do not wait for labs to start reversal in a hemodynamically unstable patient. Give reversal agent, activate massive transfusion protocol if indicated, and pursue source control (endoscopy, surgery, IR) in parallel. Hematology consult for complex or refractory cases.
@@ -76,16 +63,16 @@
       <div class="dose-card">
         <div class="dose-route">Aspirin</div>
         <div class="dose-product">COX-1 inhibitor (irreversible)</div>
-        <div class="dose-amount">Supportive care; specialist-guided hemostasis</div>
-        <div class="dose-repeat">No specific reversal agent. Platelet transfusion is not routine for spontaneous intracranial hemorrhage and may be harmful when no emergency neurosurgery is planned. Consider DDAVP or platelets only for selected critical bleeding/procedural situations under local neurology, neurosurgery, hematology, or transfusion guidance</div>
+        <div class="dose-amount">Platelet transfusion (1 unit)</div>
+        <div class="dose-repeat">Reserve for life-threatening bleeding or neurosurgical emergency. Consider DDAVP (desmopressin) 0.3 mcg/kg IV to improve platelet function. No specific reversal agent</div>
         <div class="dose-badge dose-warn">No specific agent</div>
       </div>
 
       <div class="dose-card">
         <div class="dose-route">P2Y12 inhibitors</div>
         <div class="dose-product">Clopidogrel, ticagrelor, prasugrel</div>
-        <div class="dose-amount">Supportive care; specialist-guided hemostasis</div>
-        <div class="dose-repeat">No specific reversal agent. Platelet transfusion is not routinely beneficial and is particularly unreliable soon after ticagrelor because circulating drug inhibits transfused platelets. Use only for selected critical bleeding/procedural situations under local specialist guidance</div>
+        <div class="dose-amount">Platelet transfusion</div>
+        <div class="dose-repeat">Ticagrelor's active drug and metabolite remain in plasma and can inhibit transfused platelets too — timing/effectiveness is less reliable than for clopidogrel/prasugrel. No specific reversal agent</div>
         <div class="dose-badge dose-warn">No specific agent</div>
       </div>
 
@@ -134,12 +121,12 @@
         <div class="legal-body">Most non-valvular AFib (CHA₂DS₂-VASc without prior stroke/TIA), provoked VTE &gt;3 months prior. <strong>No bridging</strong> — hold anticoagulant per timing below, resume post-procedure once hemostasis is adequate. The BRIDGE trial showed bridging increases bleeding without reducing thromboembolic events in this group.</div>
       </div>
       <div class="legal-item">
-        <div class="legal-head">Selected very-high-risk patients</div>
-        <div class="legal-body">CHEST 2022 generally suggests against routine heparin bridging, including for atrial fibrillation and mechanical valves. For an older-generation mechanical valve, mechanical mitral valve with stroke risk factors, thromboembolism within 3 months, or prior perioperative stroke, obtain anticoagulation/cardiology input and individualize bridging against procedural bleeding risk. <strong>Do not bridge DOACs routinely.</strong></div>
+        <div class="legal-head">High thromboembolic risk</div>
+        <div class="legal-body">Mechanical mitral valve, any mechanical valve + prior stroke/TIA, VTE within 3 months, CHA₂DS₂-VASc with recent stroke. <strong>Bridge with therapeutic-dose LMWH or UFH</strong> while warfarin is held. DOACs generally still do not require bridging due to short half-life.</div>
       </div>
       <div class="legal-item">
         <div class="legal-head">Warfarin hold timing</div>
-        <div class="legal-body">A 5-day interruption is common, but timing and resumption depend on indication, target INR, procedure bleeding risk, and local protocol. Check INR before the procedure when appropriate; CHEST suggests against routine preoperative vitamin K solely for an INR &gt;1.5 one to two days before surgery.</div>
+        <div class="legal-body">Stop 5 days prior to procedure. Check INR the day before (or day of) — give small dose of oral Vitamin K if still elevated. Resume within 24h post-procedure if hemostasis is adequate.</div>
       </div>
       <div class="legal-item">
         <div class="legal-head">DOAC hold timing (apixaban/rivaroxaban)</div>
@@ -173,16 +160,14 @@
 
 </div>
 
-<footer class="app-footer legacy-footer">
+<footer>
   <p class="last-checked"></p>
   <p class="page-footer">
-    Based on ACC/AHA guidance, the 2022 CHEST perioperative antithrombotic guideline, ASRA consensus, and FDA safety/product information. FDA reported that U.S. commercial Andexxa sales ended December 22, 2025 after determining its risks outweighed its benefits. Reversal decisions should account for bleeding severity, last dose, renal function, local protocols, and specialist input. <strong>Not medical advice.</strong>
+    Based on ACC/AHA, CHEST antithrombotic guidelines, ASRA periprocedural consensus, and FDA product labeling for idarucizumab. Andexanet alfa US withdrawal per The Medical Letter (Jan 2026) and Frol et al., CNS Drugs (Jun 2026). Reversal decisions should account for bleeding severity, local protocols, and hematology input. <strong>Not medical advice.</strong>
   </p>
-  <p class="app-footer__meta">© <span data-current-year></span> Noah PA-C</p>
 </footer>
 
 <script src="app.js?v=1"></script>
-<script src="/assets/acute-reference.js?v=1"></script>
 <script src="/assets/last-checked.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,1 @@
+.github/workflows/site-health.yml was absent from replit-backup-2026-12-06 (deleted relative to origin/main).

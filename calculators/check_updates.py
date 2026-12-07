@@ -37,18 +37,6 @@ SEARCHES = [
         'reldate': 400,
     },
     {
-        'id':      'aha_prevent_risk',
-        'name':    'AHA PREVENT Cardiovascular Risk Equations',
-        'query':   '(PREVENT[tiab] AND (cardiovascular[tiab] OR ASCVD[tiab])) AND (equation[tiab] OR guideline[pt] OR update[ti] OR validation[ti])',
-        'reldate': 400,
-    },
-    {
-        'id':      'aha_hypertension',
-        'name':    'AHA/ACC Blood Pressure Classification and Orthostatic Guidance',
-        'query':   '("American Heart Association" OR "American College of Cardiology") AND (hypertension OR "orthostatic hypotension") AND (guideline[pt] OR update[ti] OR statement[pt])',
-        'reldate': 400,
-    },
-    {
         'id':      'acc_aha_afib',
         'name':    'ACC/AHA/ESC Atrial Fibrillation Guidelines (CHA₂DS₂-VASc)',
         'query':   '("American College of Cardiology" OR "American Heart Association" OR "European Society of Cardiology") AND "atrial fibrillation" AND (guideline[pt] OR update[ti] OR statement[pt])',
@@ -98,46 +86,8 @@ SEARCHES = [
     # ── Renal ────────────────────────────────────────────────────────────────
     {
         'id':      'kdigo_ckd',
-        'name':    'KDIGO CKD Guidelines (eGFR / CKD-EPI / KFRE / CrCl)',
-        'query':   '("Kidney Disease: Improving Global Outcomes" OR "Kidney Failure Risk Equation") AND ("chronic kidney disease" OR eGFR OR "glomerular filtration" OR "creatinine clearance" OR KFRE) AND (guideline[pt] OR update[ti] OR validation[ti])',
-        'reldate': 400,
-    },
-
-    # ── Electrocardiography / metabolic ─────────────────────────────────────
-    {
-        'id':      'qtc_correction',
-        'name':    'QT/QTc Measurement and Correction Guidance',
-        'query':   '(QTc OR "corrected QT" OR Fridericia OR Bazett) AND (guideline[pt] OR update[ti] OR statement[pt] OR consensus[ti])',
-        'reldate': 400,
-    },
-    {
-        'id':      'hyperglycemic_crisis',
-        'name':    'Adult DKA / HHS Consensus Guidance',
-        'query':   '("diabetic ketoacidosis" OR "hyperosmolar hyperglycemic state" OR "hyperglycemic crisis") AND (consensus[ti] OR guideline[pt] OR update[ti])',
-        'reldate': 400,
-    },
-    {
-        'id':      'a1c_eag_conversion',
-        'name':    'A1C and Estimated Average Glucose Relationship',
-        'query':   '(A1C OR HbA1c) AND ("estimated average glucose" OR eAG) AND (guideline[pt] OR consensus[ti] OR update[ti] OR validation[ti])',
-        'reldate': 730,
-    },
-    {
-        'id':      'uspstf_lung_screening',
-        'name':    'USPSTF Lung Cancer Screening and Smoking Exposure',
-        'query':   '"US Preventive Services Task Force" AND "lung cancer screening" AND (recommendation OR update OR guideline)',
-        'reldate': 400,
-    },
-    {
-        'id':      'adult_anthropometrics',
-        'name':    'Adult BMI, BSA, and Dosing Weight Guidance',
-        'query':   '("body mass index" OR "body surface area" OR "ideal body weight" OR "adjusted body weight") AND (guideline[pt] OR consensus[ti] OR update[ti] OR validation[ti])',
-        'reldate': 730,
-    },
-    {
-        'id':      'asthma_control_test',
-        'name':    'Asthma Control Test Validation and Interpretation',
-        'query':   '("Asthma Control Test" OR "ACT score") AND (validation[ti] OR guideline[pt] OR statement[pt] OR update[ti])',
+        'name':    'KDIGO CKD Guidelines (eGFR / CKD-EPI / CrCl)',
+        'query':   '"Kidney Disease: Improving Global Outcomes" AND ("chronic kidney disease" OR eGFR OR "glomerular filtration" OR "creatinine clearance") AND (guideline[pt] OR update[ti])',
         'reldate': 400,
     },
 
@@ -146,12 +96,6 @@ SEARCHES = [
         'id':      'aasld_meld',
         'name':    'AASLD Liver Disease / MELD Guidelines',
         'query':   '"American Association for the Study of Liver Diseases" AND ("MELD" OR "liver transplantation" OR "end-stage liver disease" OR cirrhosis) AND (guideline[pt] OR update[ti] OR statement[pt])',
-        'reldate': 400,
-    },
-    {
-        'id':      'aasld_fib4',
-        'name':    'AASLD Noninvasive Fibrosis Assessment (FIB-4)',
-        'query':   '("American Association for the Study of Liver Diseases" OR AASLD) AND (FIB-4 OR "noninvasive liver" OR fibrosis) AND (guideline[pt] OR guidance[ti] OR update[ti] OR statement[pt])',
         'reldate': 400,
     },
 
@@ -166,12 +110,6 @@ SEARCHES = [
         'id':      'uspstf_anxiety',
         'name':    'USPSTF Anxiety Screening Guidelines (GAD-7)',
         'query':   '"US Preventive Services Task Force" AND (anxiety OR "anxiety disorder") AND (screening OR guideline OR recommendation)',
-        'reldate': 400,
-    },
-    {
-        'id':      'alcohol_drug_screening',
-        'name':    'Primary-care Alcohol and Drug-use Screening Guidance',
-        'query':   '(AUDIT-C OR "single question" OR "drug use screening") AND (primary care OR USPSTF OR validation) AND (guideline OR recommendation OR screening)',
         'reldate': 400,
     },
 
@@ -211,22 +149,6 @@ SEARCHES = [
         'reldate': 400,
     },
 ]
-
-SEARCH_CLAIMS = {
-    'aha_prevent_risk': 'calculators-outpatient-prevention',
-    'aha_hypertension': 'calculators-outpatient-prevention',
-    'a1c_eag_conversion': 'calculators-outpatient-prevention',
-    'uspstf_lung_screening': 'calculators-outpatient-prevention',
-    'adult_anthropometrics': 'calculators-outpatient-prevention',
-    'asthma_control_test': 'calculators-screening',
-    'uspstf_depression': 'calculators-screening',
-    'uspstf_anxiety': 'calculators-screening',
-    'alcohol_drug_screening': 'calculators-screening',
-    'kdigo_ckd': 'calculators-ckd-liver',
-    'aasld_fib4': 'calculators-ckd-liver',
-}
-for search in SEARCHES:
-    search.update(source_id='pubmed', claim_id=SEARCH_CLAIMS.get(search['id'], 'calculators-equations'))
 
 
 def main() -> int:

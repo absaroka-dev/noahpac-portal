@@ -46,7 +46,7 @@ USER_AGENT    = 'noahpac-vaccines-monitor/1.0'
 ALERT_TITLE   = 'ACIP/AAP/ACOG Vaccine Schedule Update'
 CDC_SCHED_URL = 'https://www.cdc.gov/vaccines/schedules/'
 AAP_SCHED_URL = 'https://www.aap.org/en/patient-care/immunizations/immunization-schedule-and-resources/'
-ACOG_IMMU_URL = 'https://www.acog.org/womens-health/infographics/maternal-immunization-schedule'
+ACOG_IMMU_URL = 'https://www.acog.org/womens-health/immunization-for-women'
 
 SEARCHES = [
     # ── ACIP / CDC ──
@@ -121,7 +121,7 @@ PAGE_SOURCES = [
     },
     {
         'id':   'acog_page_date',
-        'name': 'ACOG Maternal Immunization Schedule',
+        'name': 'ACOG Immunization for Women page',
         'url':  ACOG_IMMU_URL,
         'date_patterns': [
             r'(?:updated?|reviewed?|published?)[:\s]+([A-Za-z]+\s+\d{1,2},?\s+\d{4})',
@@ -146,7 +146,6 @@ def main() -> int:
 
     page_changed = False
     page_notes: list[str] = []
-    page_findings: list[dict] = []
     page_errors: list[str] = []
 
     for page_cfg in PAGE_SOURCES:
@@ -163,15 +162,6 @@ def main() -> int:
             page_changed = True
             note = f"{page_cfg['name']} date → {current}"
             page_notes.append(note)
-            page_findings.append({
-                'detail': f"{page_cfg['name']} date changed: {known!r} → {current!r}",
-                'url': page_cfg['url'],
-                'source_id': {
-                    'cdc_page_date': 'cdc_vaccines',
-                    'aap_page_date': 'aap_vaccines',
-                }.get(page_cfg['id']),
-                'diff_hunks': result.get('diff_hunks', []),
-            })
             print(f"  Date changed: {known!r} → {current!r}")
         state[page_cfg['id']] = current
 
@@ -222,7 +212,7 @@ def main() -> int:
 
     print(message)
     pw.push_notify(user, token, ALERT_TITLE, message, APP_URL, APP_NAME)
-    findings = page_findings
+    findings = [{'detail': n} for n in page_notes]
     findings.extend({'detail': f'Page check error: {e}'} for e in page_errors)
     findings.extend(
         {'search': name, 'title': m['title'], 'pmid': m['pmid'],

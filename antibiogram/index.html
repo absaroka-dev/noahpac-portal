@@ -4,52 +4,23 @@
 <meta charset="UTF-8">
     <link rel="stylesheet" href="/assets/fonts.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ND Antibiogram — Noah PA-C</title>
-<script src="/assets/app-shell.js"></script><link rel="stylesheet" href="/shared.css">
-<link rel="stylesheet" href="style.css?v=5">
+<title>ND Antibiogram</title><link rel="stylesheet" href="/shared.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
-<body class="clinical-app legacy-app table-app antibiogram-app">
+<body>
 
-<a class="skip-link" href="#main-content">Skip to ND Antibiogram</a>
-<header class="app-header app-header--unified">
-  <div class="app-header__inner">
-    <div class="app-header__bar">
-      <a class="app-brand" href="/" target="_top" aria-label="Noah PA-C Clinical Tools home">
-        <span class="app-brand__mark" aria-hidden="true">PA</span>
-        <span class="app-brand__copy"><span class="app-brand__name">Noah PA-C</span><span class="app-brand__product">Clinical Tools</span></span>
-      </a>
-      <div class="app-header__actions">
-        <label class="theme-field"><span class="theme-field__label">Theme</span><select class="theme-select" data-theme-select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-      </div>
-    </div>
-    <div class="app-header__title">
-      <p class="app-header__eyebrow" id="eyebrow">Local susceptibility data</p>
-      <h1>ND Antibiogram</h1>
-      <p class="app-header__lede">Compare organism susceptibility across North Dakota facilities and reporting periods.</p>
-    </div>
+<header class="app-header">
+  <div class="header-inner">
+    <div id="eyebrow" class="eyebrow">Trinity Hospital · Minot, ND · CY 2022</div>
+    <h1>ND Antibiogram</h1>
+    <a href="/" class="back" target="_top">← noahpac</a>
+    <div class="update-cadence">↻ Reviewed quarterly</div>
   </div>
 </header>
 
-<nav class="tool-family-nav" aria-label="Antimicrobial stewardship tools">
-  <div class="tool-family-nav__inner">
-    <span class="tool-family-nav__identity"><strong>Antimicrobial stewardship</strong><span>Guidance · local susceptibility · allergy evidence</span></span>
-    <div class="tool-family-nav__links">
-      <a href="/abx/" data-short-label="Guidelines">Guideline regimens</a>
-      <a href="/empiric/" data-short-label="Empiric">Empiric + susceptibility</a>
-      <a href="/antibiogram/" aria-current="page" data-short-label="Antibiogram">Local antibiograms</a>
-      <a href="/allergy/" data-short-label="Allergy">Allergy cross-reactivity</a>
-    </div>
-  </div>
-</nav>
+<div class="wrap">
 
-<div class="wrap legacy-main" id="main-content" role="main" tabindex="-1">
-
-  <section class="antibiogram-controls" aria-labelledby="antibiogram-controls-title">
-    <div><h2 id="antibiogram-controls-title">Choose a local dataset</h2><p>Values are percent susceptible. Select a facility and organism group before comparing agents.</p></div>
-    <label for="facility-select">Facility and reporting period</label>
-    <select id="facility-select" class="fac-select"></select>
-    <div class="antibiogram-context"><span id="result-summary" role="status"></span><button class="reference-clear-button" id="copy-link" type="button">Copy view link</button></div>
-  </section>
+  <select id="facility-select" class="fac-select" aria-label="Select facility"></select>
 
   <div class="gram-tabs" role="tablist" aria-label="Gram stain filter">
     <button class="gram-tab active" data-gram="positive" role="tab" aria-selected="true">Gram-positive</button>
@@ -73,21 +44,52 @@
 
 </div>
 
-<footer class="app-footer legacy-footer">
-  <p class="last-checked"></p>
-  <div class="antibiogram-footer__notes">
-    <p id="source-note"></p>
-    <p>
-      <strong>Source:</strong> <a href="https://www.hhs.nd.gov/health/diseases-conditions-and-immunization/antibiotic-resistance-and-antimicrobial-stewardship/antibiograms" target="_blank" rel="noopener">ND HHS Antibiogram Archive</a>.
-      CFZ-U = cefazolin with urine-only breakpoints.
-      Gentamicin for staphylococci (synergy only); Enterococcus gentamicin = high-level aminoglycoside synergy.
-      AmpC-producing organisms (Enterobacter, Klebsiella aerogenes, Citrobacter, Serratia): ~ for cephalosporins reflects inducible resistance risk.
-      <strong>Not medical advice.</strong> Individualize therapy with culture results and clinical judgment.
-    </p>
+<section class="import-panel" id="import-panel">
+  <div class="import-header" id="import-toggle" role="button" tabindex="0" aria-expanded="false">
+    <span class="import-icon">＋</span>
+    <span>Import facility from PDF URL</span>
+    <span class="import-chevron">▾</span>
   </div>
-  <p class="app-footer__meta">© <span data-current-year></span> Noah PA-C</p>
+  <div class="import-body" id="import-body" hidden>
+    <p class="import-hint">Paste a direct link to an antibiogram PDF (e.g. from the ND HHS archive). The PDF will be processed by Claude AI and added as a selectable facility tab for this session.</p>
+    <div class="import-fields">
+      <div class="import-field import-field-wide">
+        <label class="import-label" for="imp-url">PDF URL <span class="import-req">*</span></label>
+        <input class="import-input" id="imp-url" type="url" placeholder="https://www.hhs.nd.gov/sites/…/2025-facility-antibiogram.pdf" autocomplete="off">
+      </div>
+      <div class="import-field">
+        <label class="import-label" for="imp-name">Facility name <span class="import-opt">(optional)</span></label>
+        <input class="import-input" id="imp-name" type="text" placeholder="Auto-detected from PDF">
+      </div>
+      <div class="import-field">
+        <label class="import-label" for="imp-loc">Location <span class="import-opt">(optional)</span></label>
+        <input class="import-input" id="imp-loc" type="text" placeholder="City, ND">
+      </div>
+      <div class="import-field">
+        <label class="import-label" for="imp-period">Year / period <span class="import-opt">(optional)</span></label>
+        <input class="import-input" id="imp-period" type="text" placeholder="2025">
+      </div>
+    </div>
+    <div class="import-actions">
+      <button class="import-btn" id="import-submit">Extract &amp; add facility</button>
+      <span class="import-status" id="import-status"></span>
+    </div>
+    <pre class="import-log" id="import-log" hidden></pre>
+  </div>
+</section>
+
+<footer>
+  <p class="last-checked"></p>
+  <p id="source-note"></p>
+  <p>
+    Source: <a href="https://www.hhs.nd.gov/health/diseases-conditions-and-immunization/antibiotic-resistance-and-antimicrobial-stewardship/antibiograms" target="_blank" rel="noopener">ND HHS Antibiogram Archive</a>.
+    CFZ-U = cefazolin with urine-only breakpoints.
+    Gentamicin for staphylococci (synergy only); Enterococcus gentamicin = high-level aminoglycoside synergy.
+    AmpC-producing organisms (Enterobacter, Klebsiella aerogenes, Citrobacter, Serratia): ~ for cephalosporins reflects inducible resistance risk.
+    <strong>Not medical advice.</strong> Individualize therapy with culture results and clinical judgment.
+  </p>
 </footer>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=2"></script>
 <script src="/assets/last-checked.js" defer></script>
 </body>
 </html>

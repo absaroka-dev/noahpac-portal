@@ -41,7 +41,7 @@ SEARCHES = [
     {
         'id':      'mme_conversion',
         'name':    'Opioid MME Conversion Factors',
-        'query':   '(("morphine milligram equivalent"[ti] OR MME[ti] OR equianalgesic[ti] OR "opioid conversion"[ti] OR "dose conversion"[ti]) AND (conversion[tiab] OR factor[tiab] OR ratio[tiab] OR equianalgesic[tiab])) AND (guideline[pt] OR recommendation[tiab] OR update[tiab] OR CDC[tiab])',
+        'query':   '("morphine milligram equivalent" OR "MME" OR "equianalgesic") AND (opioid OR analgesic) AND (conversion OR factor OR ratio) AND (guideline OR recommendation OR update)[ti]',
         'reldate': 400,
     },
     {
@@ -133,12 +133,7 @@ def main() -> int:
     pw.push_notify(user, token, ALERT_TITLE, message, APP_URL, APP_NAME)
     report_findings = []
     if page_changed:
-        report_findings.append({
-            'detail': f"CDC page date changed: {known_version!r} → {page_result['value']!r}",
-            'url': CDC_OPIOID_URL,
-            'source_id': 'cdc_opioid_2022',
-            'diff_hunks': page_result.get('diff_hunks', []),
-        })
+        report_findings.append({'detail': f"CDC page date changed: {known_version!r} → {page_result['value']!r}"})
     if page_error:
         report_findings.append({'detail': f'Page check error: {page_error}'})
     report_findings.extend(

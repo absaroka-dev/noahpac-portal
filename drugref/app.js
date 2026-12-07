@@ -17,22 +17,8 @@ const LABEL_SECTIONS = [
 
 const TRUNC = 600;
 const fullTexts = new Map();
-const queryInput = document.getElementById('q');
-const clearSearch = document.getElementById('clearSearch');
 
-function syncSearchState(q, {replace = false} = {}) {
-  clearSearch.hidden = !q;
-  const url = new URL(location.href);
-  if (q) url.searchParams.set('q', q);
-  else url.searchParams.delete('q');
-  history[replace ? 'replaceState' : 'pushState']({}, '', `${url.pathname}${url.search}${url.hash}`);
-}
-
-function setContent(html){
-  const content = document.getElementById('content');
-  content.innerHTML = html;
-  content.setAttribute('aria-busy', 'false');
-}
+function setContent(html){document.getElementById('content').innerHTML = html;}
 
 function spin(on){
   document.getElementById('content').innerHTML = on
@@ -42,9 +28,7 @@ function spin(on){
 
 async function search(q) {
   if (!q.trim()) return;
-  const content = document.getElementById('content');
-  content.setAttribute('aria-busy', 'true');
-  content.innerHTML = '<div class="reference-status state" role="status"><div><span class="spinner" aria-hidden="true"></span>Loading FDA label data…</div></div>';
+  document.getElementById('content').innerHTML = '<div class="state"><div class="spinner"></div>Loading FDA label data…</div>';
   try {
     const [labelRes, recallRes] = await Promise.allSettled([
       fetch(`https://api.fda.gov/drug/label.json?search=openfda.generic_name:"${encodeURIComponent(q)}"&limit=1`).then(r=>r.json()),
@@ -55,13 +39,13 @@ async function search(q) {
     const recallData = recallRes.status === 'fulfilled' ? recallRes.value : null;
 
     if (!labelData || labelData.error || !labelData.results?.length) {
-      setContent(`<div class="err" role="alert">No FDA label found for "<strong>${esc(q)}</strong>". Try a generic name (e.g. metformin, lisinopril).</div>`);
+      setContent(`<div class="err">No FDA label found for "<strong>${esc(q)}</strong>". Try a generic name (e.g. metformin, lisinopril).</div>`);
       return;
     }
 
     renderDrug(labelData.results[0], recallData?.results || [], q);
   } catch(e) {
-    setContent(`<div class="err" role="alert">Network error: ${esc(e.message)}</div>`);
+    setContent(`<div class="err">Network error: ${esc(e.message)}</div>`);
   }
 }
 
@@ -77,25 +61,22 @@ function renderDrug(label, recalls, q) {
   const title = genericNames[0] || q;
 
   // Drug header
-  let html = `<section class="drug-header-card" aria-labelledby="drug-result-title">
-    <div class="drug-header-card__title-row">
-      <div><p class="drug-result-eyebrow">FDA label match</p><h2 class="drug-title" id="drug-result-title">${esc(title)}</h2></div>
-      <button class="result-link-button" type="button" data-action="copy-link">Copy link</button>
-    </div>
+  let html = `<div class="drug-header-card">
+    <div class="drug-title">${esc(title)}</div>
     <div class="drug-meta">
       ${routes.map(r=>`<span class="meta-pill route">${esc(r)}</span>`).join('')}
       ${brandNames.slice(0,6).map(b=>`<span class="meta-pill brand">${esc(b)}</span>`).join('')}
       ${genericNames.slice(1,4).map(g=>`<span class="meta-pill">${esc(g)}</span>`).join('')}
     </div>
-  </section>`;
+  </div>`;
 
   // Boxed warning
   if (label.boxed_warning) {
     const text = clean(Array.isArray(label.boxed_warning) ? label.boxed_warning.join('\n\n') : label.boxed_warning);
-    html += `<section class="boxed-warning" aria-labelledby="boxed-warning-title">
-      <div class="boxed-warning-label" id="boxed-warning-title">Boxed Warning (Black Box)</div>
+    html += `<div class="boxed-warning">
+      <div class="boxed-warning-label">Boxed Warning (Black Box)</div>
       <div class="boxed-warning-text">${esc(text)}</div>
-    </section>`;
+    </div>`;
   }
 
   // Label sections
@@ -111,20 +92,20 @@ function renderDrug(label, recalls, q) {
     const display = truncated ? text.slice(0, TRUNC) + '…' : text;
     if (truncated) fullTexts.set(id, text);
 
-    html += `<section class="label-section">
-      <button class="label-head" type="button" aria-expanded="false" aria-controls="${esc(id)}" data-sec="${esc(id)}">
+    html += `<div class="label-section">
+      <div class="label-head" aria-expanded="false" data-sec="${esc(id)}">
         <span class="label-title">${esc(sec.label)}</span>
-        <span class="label-chevron" aria-hidden="true">▾</span>
-      </button>
-      <div class="label-body" id="${esc(id)}" hidden>
+        <span class="label-chevron">▾</span>
+      </div>
+      <div class="label-body" id="${esc(id)}">
         <div class="label-text" id="${esc(id)}-text">${esc(display)}</div>
         ${truncated ? `<button class="show-more" data-sec="${esc(id)}">Show full section</button>` : ''}
       </div>
-    </section>`;
+    </div>`;
   }
 
   // Recalls
-  html += `<section class="recalls-section" aria-labelledby="recalls-title"><h2 class="recalls-head" id="recalls-title">Recent Recalls</h2>`;
+  html += `<div class="recalls-section"><div class="recalls-head">Recent Recalls</div>`;
   if (!recalls.length) {
     html += `<div class="no-recalls">No recent recalls found for this drug</div>`;
   } else {
@@ -144,22 +125,13 @@ function renderDrug(label, recalls, q) {
       </div>`;
     }
   }
-  html += `</section>`;
+  html += `</div>`;
 
   setContent(html);
 }
 
 // Accordion toggle
 document.getElementById('content').addEventListener('click', e => {
-  const linkButton = e.target.closest('[data-action="copy-link"]');
-  if (linkButton) {
-    navigator.clipboard.writeText(location.href).then(() => {
-      linkButton.textContent = 'Copied';
-      linkButton.classList.add('copied');
-      setTimeout(() => { linkButton.textContent = 'Copy link'; linkButton.classList.remove('copied'); }, 1800);
-    });
-    return;
-  }
   const head = e.target.closest('.label-head');
   if (head) {
     const secId = head.dataset.sec;
@@ -167,7 +139,6 @@ document.getElementById('content').addEventListener('click', e => {
     const open = head.getAttribute('aria-expanded') === 'true';
     head.setAttribute('aria-expanded', String(!open));
     body.classList.toggle('open', !open);
-    body.hidden = open;
     return;
   }
   const btn = e.target.closest('.show-more');
@@ -181,35 +152,17 @@ document.getElementById('content').addEventListener('click', e => {
   }
 });
 
-// Search submission
-document.getElementById('drugSearchForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const q = queryInput.value.trim();
-  if (!q) return;
-  syncSearchState(q);
-  search(q);
+// Search button / enter
+document.getElementById('searchBtn').addEventListener('click', () => {
+  search(document.getElementById('q').value.trim());
 });
-
-queryInput.addEventListener('input', () => { clearSearch.hidden = !queryInput.value.trim(); });
-clearSearch.addEventListener('click', () => {
-  queryInput.value = '';
-  syncSearchState('');
-  setContent('<div class="reference-status state" role="status">Enter a drug name to retrieve FDA label data and recent recalls.</div>');
-  queryInput.focus();
-});
-
-window.addEventListener('popstate', () => {
-  const q = new URLSearchParams(location.search).get('q') || '';
-  queryInput.value = q;
-  clearSearch.hidden = !q;
-  if (q) search(q);
-  else setContent('<div class="reference-status state" role="status">Enter a drug name to retrieve FDA label data and recent recalls.</div>');
+document.getElementById('q').addEventListener('keydown', e => {
+  if (e.key === 'Enter') search(document.getElementById('q').value.trim());
 });
 
 // Deep-link: ?q=
 const urlQ = new URLSearchParams(location.search).get('q');
 if (urlQ) {
-  queryInput.value = urlQ;
-  syncSearchState(urlQ, {replace:true});
+  document.getElementById('q').value = urlQ;
   search(urlQ);
 }

@@ -4,150 +4,86 @@
 <meta charset="UTF-8">
     <link rel="stylesheet" href="/assets/fonts.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vaccine Schedule Guidance — Noah PA-C</title>
-<script src="/assets/app-shell.js"></script><link rel="stylesheet" href="/shared.css">
-<link rel="stylesheet" href="style.css?v=7">
+<title>Vaccines Due</title><link rel="stylesheet" href="/shared.css">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
-<body class="clinical-app legacy-app decision-app vaccines-app">
+<body>
 
-<a class="skip-link" href="#main-content">Skip to vaccine schedule guidance</a>
-<header class="app-header app-header--unified">
-  <div class="app-header__inner">
-    <div class="app-header__bar">
-      <a class="app-brand" href="/" target="_top" aria-label="Noah PA-C Clinical Tools home">
-        <span class="app-brand__mark" aria-hidden="true">PA</span>
-        <span class="app-brand__copy"><span class="app-brand__name">Noah PA-C</span><span class="app-brand__product">Clinical Tools</span></span>
-      </a>
-      <div class="app-header__actions">
-        <label class="theme-field"><span class="theme-field__label">Theme</span><select class="theme-select" data-theme-select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-      </div>
-    </div>
-    <div class="app-header__title">
-      <p class="app-header__eyebrow">Immunization workflow</p>
-      <h1>Vaccine Schedule Guidance</h1>
-      <p class="app-header__lede">Age- and risk-based ACIP, AAP, and ACOG immunization guidance with optional catch-up recommendations.</p>
-      <span class="review-status is-pending" data-cadence="References reviewed quarterly"><span class="review-status__dot" aria-hidden="true"></span><span>References reviewed quarterly · checking status</span></span>
-    </div>
+<header>
+  <div class="header-inner">
+    <div class="eyebrow">ACIP / AAP / ACOG Immunization Schedule · Patient Screener</div>
+    <h1>Vaccines Due</h1>
+    <a href="/" class="back" target="_top">← noahpac</a>
+    <div class="update-cadence">↻ Reviewed quarterly</div>
   </div>
 </header>
 
-<div class="wrap legacy-main" id="main-content" role="main" tabindex="-1">
-  <section class="panel" aria-labelledby="patient-profile-title">
-    <div class="panel-heading">
-      <div>
-        <p class="panel-kicker">Step 1</p>
-        <h2 id="patient-profile-title">Patient profile</h2>
-      </div>
-      <p>Start with age and sex, then add only the guidance options that apply.</p>
-    </div>
-    <div class="input-row input-row--primary">
+<div class="wrap">
+  <div class="panel">
+    <div class="input-row">
       <div class="input-group">
         <label class="field-label" for="age">Patient age</label>
         <div class="age-input-row">
           <input type="number" id="age" min="0" max="999" value="2" inputmode="numeric">
-          <div class="unit-toggle" role="group" aria-label="Age unit">
-            <button id="unitYr" class="active" type="button" aria-pressed="true">Years</button>
-            <button id="unitMo" type="button" aria-pressed="false">Months</button>
+          <div class="unit-toggle">
+            <button id="unitYr" class="active">yr</button>
+            <button id="unitMo">mo</button>
           </div>
         </div>
       </div>
       <div class="input-group">
         <span class="field-label">Sex</span>
         <div class="seg" id="sexSeg" role="group" aria-label="Patient sex">
-          <button data-sex="female" class="active" type="button" aria-pressed="true">Female</button>
-          <button data-sex="male" type="button" aria-pressed="false">Male</button>
+          <button data-sex="female" class="active">Female</button>
+          <button data-sex="male">Male</button>
         </div>
       </div>
-    </div>
-    <div class="guidance-divider" aria-hidden="true"></div>
-    <div class="guidance-heading">
-      <p class="panel-kicker">Step 2</p>
-      <h3>Additional guidance</h3>
-    </div>
-    <div class="input-row input-row--guidance">
       <div class="input-group">
         <span class="field-label">Schedule source</span>
         <div class="seg" id="sourceSeg" role="group" aria-label="Schedule source">
-          <button data-source="acip" class="active" type="button" aria-pressed="true">ACIP</button>
-          <button data-source="aap" type="button" aria-pressed="false">AAP</button>
-          <button data-source="acog" type="button" aria-pressed="false">ACOG</button>
+          <button data-source="acip" class="active">ACIP</button>
+          <button data-source="aap">AAP</button>
+          <button data-source="acog">ACOG</button>
         </div>
-        <p class="source-context" id="sourceContext" aria-live="polite"></p>
       </div>
       <div class="input-group">
-        <span class="field-label">Catch-up guidance</span>
+        <span class="field-label">Catch-up recs</span>
         <div class="seg" id="catchupSeg" role="group" aria-label="Include catch-up recommendations">
-          <button id="catchupBtn" type="button" aria-pressed="false">Include catch-up</button>
+          <button id="catchupBtn">Include catch-up</button>
         </div>
       </div>
     </div>
     <details class="flags">
-      <summary><span>Special conditions</span><span class="flag-count" id="flagCount">None selected</span></summary>
+      <summary>Special conditions</summary>
       <div class="flag-grid" id="flagGrid">
-        <fieldset class="flag-group">
-          <legend>Immune status</legend>
-          <label><input type="checkbox" id="f_immunocompromised"> <span>Immunocompromised <small>Transplant, biologics, or high-dose steroids</small></span></label>
-          <label><input type="checkbox" id="f_hiv"> <span>HIV positive</span></label>
-          <label><input type="checkbox" id="f_asplenia"> <span>Asplenia or functional asplenia <small>Including sickle cell disease</small></span></label>
-        </fieldset>
-        <fieldset class="flag-group">
-          <legend>Chronic conditions</legend>
-          <label><input type="checkbox" id="f_liverDz"> <span>Chronic liver disease <small>Including HBV/HCV carrier</small></span></label>
-          <label><input type="checkbox" id="f_ckd"> <span>Chronic kidney disease, ESRD, or dialysis</span></label>
-          <label><input type="checkbox" id="f_diabetes"> <span>Diabetes mellitus</span></label>
-          <label><input type="checkbox" id="f_heartDz"> <span>Chronic heart disease <small>Including CHF; not hypertension alone</small></span></label>
-          <label><input type="checkbox" id="f_lungDz"> <span>Chronic lung disease <small>COPD or asthma other than mild intermittent</small></span></label>
-        </fieldset>
-        <fieldset class="flag-group">
-          <legend>Pregnancy and exposure</legend>
-          <label data-only="female"><input type="checkbox" id="f_pregnant"> <span>Currently pregnant</span></label>
-          <label data-only="male"><input type="checkbox" id="f_msm"> <span>MSM</span></label>
-          <label><input type="checkbox" id="f_hcw"> <span>Healthcare worker</span></label>
-          <label><input type="checkbox" id="f_noRecords"> <span>No vaccination records <small>Assume unvaccinated</small></span></label>
-        </fieldset>
+        <label data-only="female"><input type="checkbox" id="f_pregnant"> Currently pregnant</label>
+        <label><input type="checkbox" id="f_immunocompromised"> Immunocompromised (transplant, biologics, high-dose steroids)</label>
+        <label><input type="checkbox" id="f_hiv"> HIV positive</label>
+        <label><input type="checkbox" id="f_asplenia"> Asplenia / functional asplenia (incl. sickle cell)</label>
+        <label><input type="checkbox" id="f_liverDz"> Chronic liver disease (incl. HBV/HCV carrier)</label>
+        <label><input type="checkbox" id="f_ckd"> Chronic kidney disease / ESRD / dialysis</label>
+        <label><input type="checkbox" id="f_diabetes"> Diabetes mellitus</label>
+        <label><input type="checkbox" id="f_heartDz"> Chronic heart disease (incl. CHF; not HTN alone)</label>
+        <label><input type="checkbox" id="f_lungDz"> Chronic lung disease (COPD, asthma — not mild intermittent)</label>
+        <label><input type="checkbox" id="f_hcw"> Healthcare worker</label>
+        <label data-only="male"><input type="checkbox" id="f_msm"> MSM</label>
+        <label><input type="checkbox" id="f_noRecords"> No vaccination records / assume unvaccinated</label>
       </div>
     </details>
-  </section>
-
-  <section class="print-report" aria-label="Printable vaccine guidance summary">
-    <div class="print-report__heading">
-      <div>
-        <p class="print-report__brand">Noah PA-C Clinical Tools</p>
-        <h1>Vaccine Guidance Summary</h1>
-      </div>
-      <p class="print-report__date"><span>Generated</span><strong id="printGenerated"></strong></p>
-    </div>
-    <dl class="print-profile">
-      <div><dt>Age</dt><dd id="printAge"></dd></div>
-      <div><dt>Sex</dt><dd id="printSex"></dd></div>
-      <div><dt>Schedule source</dt><dd id="printSource"></dd></div>
-      <div><dt>Guidance scope</dt><dd id="printScope"></dd></div>
-      <div class="print-profile__conditions"><dt>Selected conditions</dt><dd id="printConditions"></dd></div>
-    </dl>
-    <p class="print-report__notice">Age- and risk-based guidance only. Confirm vaccine history, dose count, minimum intervals, products, and contraindications before administration.</p>
-  </section>
-
-  <div class="result-toolbar" id="copyBar" hidden>
-    <div class="patient-summary">
-      <p class="panel-kicker">Current profile</p>
-      <p id="patientSummary"></p>
-      <p class="summary-caution">Age- and risk-based guidance only; confirm documented vaccine history, intervals, and contraindications.</p>
-    </div>
-    <div class="result-actions" aria-label="Schedule actions">
-      <button class="secondary-btn" id="copyBtn" type="button">Copy</button>
-      <button class="secondary-btn" id="printBtn" type="button">Print</button>
-    </div>
   </div>
-  <div class="results" id="results" aria-live="polite" aria-relevant="additions text"></div>
+
+  <div class="copy-bar" id="copyBar" hidden>
+    <button class="copy-btn" id="copyBtn">&#x2398; Copy schedule</button>
+  </div>
+  <div class="results" id="results"></div>
 </div>
 
-<footer class="app-footer legacy-footer">
+<footer>
   <p class="last-checked"></p>
-  <p><strong>Not medical advice.</strong> Summarizes CDC/ACIP, AAP, and ACOG recommendations; verify the current schedule, product, dose count, intervals, prior vaccination history, and contraindications. COVID-19 recommendations reflect 2026–27 CDC guidance and the 2026 AAP schedule, which differ for children. AAP differences also include HPV from age 9 and pediatric COVID-19 recommendations; ACOG guidance includes maternal RSV vaccine, Tdap each pregnancy, and pregnancy-specific vaccine considerations.</p>
-  <p class="app-footer__meta">© <span data-current-year></span> Noah PA-C</p>
+  <p><strong>Not medical advice.</strong> Summarizes ACIP, AAP, and ACOG immunization recommendations; verify with current schedules and individualize based on prior vaccination history, contraindications, and clinical judgment. Data reflects 2026 ACIP schedule including ACIP 2025 updates (clesrovimab/Enwina, Penbraya MenABCWY, JYNNEOS mpox, influenza 2025–26). AAP differences: HPV from age 9, LAIV preferred ages 2–8, MenB routine for all adolescents 16–23. ACOG differences: RSV maternal vaccine (Abrysvo at 32–36 weeks), Tdap optimal timing 27–32 weeks, HPV deferred during pregnancy, IIV strongly recommended over LAIV in pregnancy.</p>
 </footer>
 
-<script src="app.js?v=7"></script>
+<script src="app.js?v=3"></script>
 <script src="/assets/last-checked.js" defer></script>
 </body>
 </html>

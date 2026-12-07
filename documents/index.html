@@ -3,362 +3,120 @@
 <head>
 <meta charset="UTF-8">
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/shared.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Clinical Documents — Noah PA-C</title>
-<script src="/assets/app-shell.js"></script>
-<link rel="stylesheet" href="/index.css">
-<link rel="stylesheet" href="style.css?v=12">
-<script src="/lib/lucide.min.js"></script>
+<title>Clinical Documents</title><link rel="stylesheet" href="/shared.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
-<body class="clinical-app legacy-app documents-app">
-<a class="skip-link" href="#document-library">Skip to Clinical Documents</a>
-<header class="app-header app-header--unified">
-  <div class="app-header__inner">
-    <div class="app-header__bar">
-      <a class="app-brand" href="/" target="_top" aria-label="Noah PA-C Clinical Tools home">
-        <span class="app-brand__mark" aria-hidden="true">PA</span>
-        <span class="app-brand__copy"><span class="app-brand__name">Noah PA-C</span><span class="app-brand__product">Clinical Tools</span></span>
-      </a>
-      <div class="app-header__actions">
-        <label class="theme-field"><span class="theme-field__label">Theme</span><select class="theme-select" data-theme-select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-      </div>
-    </div>
-    <div class="app-header__title">
-      <p class="app-header__eyebrow">Patient education library</p>
-      <h1>Clinical Documents</h1>
-      <p class="app-header__lede">Patient education, exercise handouts, and printable screening tools organized for quick access during clinic visits.</p>
-    </div>
+<body>
+<header class="app-header">
+  <div class="header-inner">
+    <div class="eyebrow">Quick Access · Print in Clinic</div>
+    <h1>Clinical Documents</h1>
+    <a href="/" class="back" target="_top">← noahpac</a>
   </div>
 </header>
 
-<div class="page-wrap document-workspace">
-  <section class="document-search" aria-label="Find a clinical document">
-    <label for="doc-search"><span class="legacy-search-label">Find a document or screening tool</span><span class="search-wrap"><span class="search-icon-wrap"><i data-lucide="search" class="icon-search"></i></span><input id="doc-search" type="search" placeholder="Search by diagnosis or tool name…" autocomplete="off"></span></label>
-    <div class="document-search__status"><span id="doc-count" aria-live="polite"></span><button class="app-clear-button" id="doc-clear" type="button" hidden>Clear search</button></div>
-  </section>
+<div class="wrap">
 
-  <div class="mobile-collection-field">
-    <label for="collection-select">Browse collection</label>
-    <select id="collection-select" aria-label="Browse document collection"></select>
+  <div class="doc-search-wrap">
+    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" id="doc-search" placeholder="Search by diagnosis or tool name…" autocomplete="off">
   </div>
 
-  <main class="document-browser" id="document-library" tabindex="-1">
-    <nav class="document-categories" id="document-categories" aria-label="Document collections"></nav>
-    <section class="document-library" aria-labelledby="library-title">
-      <header class="library-header">
-        <div><p class="library-eyebrow">Document library</p><h2 id="library-title">Quick access</h2><p id="library-description">Commonly used resources, favorites, and recently opened documents.</p></div>
-      </header>
-      <div id="quick-access" class="quick-access"></div>
-      <div id="search-results" class="search-results" hidden></div>
-      <nav id="subcategory-nav" class="subcategory-nav" aria-label="Musculoskeletal body regions" hidden></nav>
-      <div id="catalog-content" hidden>
-    <a class="provider-resource" id="rx3-provider-link" href="https://rx3.usuhs.edu/" target="_blank" rel="noopener" hidden>
-      <span class="provider-resource__icon"><i data-lucide="shield-plus" aria-hidden="true"></i></span>
-      <span><strong>Military MSK Decision Support — Rx3</strong><small>USU provider decision guides for shoulder, ankle, hip, low-back, and knee pain</small></span>
-      <i data-lucide="external-link" aria-hidden="true"></i>
-    </a>
-    <div id="tools-grid">
+  <!-- Home Exercise Programs -->
+  <section class="card">
+    <div class="card-title">Home Exercise Programs</div>
 
-    <div class="category-col">
-      <h2 class="cat-heading">Medication Education</h2>
-      <ul class="tool-list">
-        <li><a class="tool-row" data-search="glp-1 glp1 receptor agonist patient education semaglutide tirzepatide ozempic wegovy mounjaro zepbound weight diabetes injection" href="pdfs/GLP1%20Patient%20Education.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">GLP-1 Receptor Agonist Patient Education</span>
-        </a></li>
-        <li><a class="tool-row" data-search="ppi proton pump inhibitor long-term use benefits risks omeprazole esomeprazole pantoprazole lansoprazole reflux gerd deprescribing" href="pdfs/PPI_Long-Term_Use_Handout.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Long-Term PPI Use: Benefits &amp; Risks</span>
-        </a></li>
-        <li><a class="tool-row" data-search="ppi proton pump inhibitor quick guide omeprazole esomeprazole pantoprazole lansoprazole reflux gerd patient education" href="pdfs/PPI_Quick_Guide_Handout.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">PPI Quick Guide</span>
-        </a></li>
-      </ul>
-    </div>
-
-    <div class="category-col">
-      <h2 class="cat-heading">Digestive Health</h2>
-      <ul class="tool-list">
-        <li><a class="tool-row" data-search="hemorrhoids piles rectal bleeding anal pain itching constipation fiber sitz bath conservative management patient education digestive health" href="pdfs/hemorrhoids-conservative-management.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Conservative Management of Hemorrhoids</span>
-        </a></li>
-      </ul>
-    </div>
-
-    <div class="category-col">
-      <h2 class="cat-heading">Shoulder</h2>
-      <ul class="tool-list">
-        <li><a class="tool-row" data-search="shoulder general program" href="pdfs/shoulder-general-program.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Shoulder — General Program</span>
-        </a></li>
-        <li><a class="tool-row" data-search="shoulder impingement syndrome" href="pdfs/shoulder-impingement-syndrome.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Shoulder Impingement Syndrome</span>
-        </a></li>
-        <li><a class="tool-row" data-search="shoulder post op post-operative rehabilitation" href="pdfs/post-op-shoulder-rehabilitation.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Post-Op Shoulder Rehabilitation Protocol</span>
-        </a></li>
-        <li><a class="tool-row" data-search="shoulder rotator cuff conditioning aaos orthoinfo" href="https://www.orthoinfo.org/globalassets/pdfs/rotator-cuff-and-shoulder-conditioning-program-2025.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Rotator Cuff &amp; Shoulder Conditioning <span class="ext-badge">OrthoInfo ↗</span></span>
-        </a></li>
-        <li><a class="tool-row" data-search="sick scapula scapular dyskinesis shoulder blade overhead athlete military hprc usu" href="pdfs/sick-scapula-hprc.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">SICK Scapula <span class="ext-badge">HPRC / USU</span></span>
-        </a></li>
-        <li><a class="tool-row" data-search="glenohumeral internal rotation deficit gird shoulder overhead athlete military hprc usu" href="pdfs/gird-hprc.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Glenohumeral Internal Rotation Deficit <span class="ext-badge">HPRC / USU</span></span>
-        </a></li>
-        <li><a class="tool-row" data-search="slap tear superior labrum anterior posterior shoulder military hprc usu" href="pdfs/slap-tears-hprc.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">SLAP Tears <span class="ext-badge">HPRC / USU</span></span>
-        </a></li>
-        <li><a class="tool-row" data-search="glenohumeral acromioclavicular osteoarthritis shoulder oa arthritis military hprc usu" href="pdfs/shoulder-osteoarthritis-hprc.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Glenohumeral &amp; AC Osteoarthritis <span class="ext-badge">HPRC / USU</span></span>
-        </a></li>
-      </ul>
-    </div>
-
-    <div class="category-col">
-      <h2 class="cat-heading">Elbow, Wrist &amp; Hand</h2>
-      <ul class="tool-list">
-        <li><a class="tool-row" data-search="cubital tunnel syndrome elbow ulnar nerve" href="pdfs/cubital-tunnel-syndrome.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Cubital Tunnel Syndrome</span>
-        </a></li>
-        <li><a class="tool-row" data-search="de quervains tenosynovitis wrist thumb military hprc usu" href="pdfs/dequervains-hprc.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">De Quervain's Tenosynovitis <span class="ext-badge">HPRC / USU</span></span>
-        </a></li>
-        <li><a class="tool-row" data-search="wrist tendinopathy" href="pdfs/wrist-tendinopathy.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Wrist Tendinopathy</span>
-        </a></li>
-        <li><a class="tool-row" data-search="carpal tunnel syndrome hand wrist median nerve military hprc usu" href="pdfs/carpal-tunnel-hprc.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Carpal Tunnel Syndrome <span class="ext-badge">HPRC / USU</span></span>
-        </a></li>
-        <li><a class="tool-row" data-search="epicondylitis tennis golfer elbow aaos orthoinfo" href="https://www.orthoinfo.org/globalassets/pdfs/2024-therapeutic-exercise-program-for-lateral-and-medial-epicondylitis.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Epicondylitis — Tennis/Golfer's Elbow <span class="ext-badge">OrthoInfo ↗</span></span>
-        </a></li>
-        <li><a class="tool-row" data-search="radial tunnel syndrome aaos orthoinfo" href="https://www.orthoinfo.org/globalassets/pdfs/2024-therapeutic-exercise-program-for-radial-tunnel-syndrome.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Radial Tunnel Syndrome <span class="ext-badge">OrthoInfo ↗</span></span>
-        </a></li>
-      </ul>
-    </div>
-
-    <div class="category-col">
-      <h2 class="cat-heading">Low Back &amp; Sacroiliac</h2>
-      <ul class="tool-list">
-        <li><a class="tool-row" data-search="low back general program" href="pdfs/low-back-general-program.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Low Back — General Program</span>
-        </a></li>
-        <li><a class="tool-row" data-search="lumbar core strengthening princeton" href="pdfs/lumbar-core-strengthening-princeton.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Lumbar Core Strengthening (Princeton)</span>
-        </a></li>
-        <li><a class="tool-row" data-search="sacroiliac joint pain si joint" href="pdfs/sacroiliac-joint-pain.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Sacroiliac Joint Pain</span>
-        </a></li>
-      </ul>
-    </div>
-
-    <div class="category-col">
-      <h2 class="cat-heading">Hip, Thigh &amp; Knee</h2>
-      <ul class="tool-list">
-        <li><a class="tool-row" data-search="hamstring strain posterior thigh" href="pdfs/hamstring-strain.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Hamstring Strain</span>
-        </a></li>
-        <li><a class="tool-row" data-search="groin pain athlete adductor strain sports medicine hprc military" href="pdfs/groin-pain-athlete-hprc.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Groin Pain in the Athlete <span class="ext-badge">HPRC / USU</span></span>
-        </a></li>
-        <li><a class="tool-row" data-search="hip labral tear femoroacetabular impingement fai hprc military" href="pdfs/hip-labral-fai-hprc.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Hip Labral Tear &amp; Femoroacetabular Impingement <span class="ext-badge">HPRC / USU</span></span>
-        </a></li>
-        <li><a class="tool-row" data-search="greater trochanteric pain syndrome gtps lateral hip gluteal tendinopathy hprc military" href="pdfs/greater-trochanteric-pain-syndrome-hprc.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Greater Trochanteric Pain Syndrome <span class="ext-badge">HPRC / USU</span></span>
-        </a></li>
-        <li><a class="tool-row" data-search="hip conditioning program strengthening exercise aaos orthoinfo" href="https://orthoinfo.aaos.org/globalassets/pdfs/hip-conditioning-program-2026.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Hip Conditioning Program <span class="ext-badge">OrthoInfo ↗</span></span>
-        </a></li>
-        <li><a class="tool-row" data-search="knee general program" href="pdfs/knee-general-program.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Knee — General Program</span>
-        </a></li>
-        <li><a class="tool-row" data-search="patellofemoral pain syndrome knee" href="pdfs/patellofemoral-pain-syndrome.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Patellofemoral Pain Syndrome</span>
-        </a></li>
-        <li><a class="tool-row" data-search="patellar quadriceps tendinopathy tendon knee jumpers knee military hprc usu" href="pdfs/patellar-quadriceps-tendinopathy-hprc.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Patellar &amp; Quadriceps Tendinopathy <span class="ext-badge">HPRC / USU</span></span>
-        </a></li>
-        <li><a class="tool-row" data-search="osgood schlatter disease tibial tubercle knee young athlete military hprc usu" href="pdfs/osgood-schlatter-hprc.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Osgood-Schlatter Disease <span class="ext-badge">HPRC / USU</span></span>
-        </a></li>
-        <li><a class="tool-row" data-search="it band iliotibial band syndrome knee" href="pdfs/it-band-syndrome-knee.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">IT Band Syndrome</span>
-        </a></li>
-      </ul>
-    </div>
-
-    <div class="category-col">
-      <h2 class="cat-heading">Ankle, Foot &amp; Shin</h2>
-      <ul class="tool-list">
-        <li><a class="tool-row" data-search="ankle general program" href="pdfs/ankle-general-program.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Ankle — General Program</span>
-        </a></li>
-        <li><a class="tool-row" data-search="ankle sprain rehab" href="pdfs/ankle-sprain-rehab.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Ankle Sprain Rehab</span>
-        </a></li>
-        <li><a class="tool-row" data-search="achilles tendinopathy tendon rehab eccentric exercise hprc military" href="pdfs/achilles-tendinopathy-hprc.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Achilles Tendinopathy <span class="ext-badge">HPRC / USU</span></span>
-        </a></li>
-        <li><a class="tool-row" data-search="posterior tibial tendinopathy tendon medial ankle flatfoot hprc military" href="pdfs/posterior-tibial-tendinopathy-hprc.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Posterior Tibial Tendinopathy <span class="ext-badge">HPRC / USU</span></span>
-        </a></li>
-        <li><a class="tool-row" data-search="chronic exertional compartment syndrome cecs lower leg running ruck march hprc military" href="pdfs/chronic-exertional-compartment-syndrome-hprc.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Chronic Exertional Compartment Syndrome <span class="ext-badge">HPRC / USU</span></span>
-        </a></li>
-        <li><a class="tool-row" data-search="bone stress injury foot stress fracture running marching hprc military" href="pdfs/bone-stress-injuries-foot-hprc.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Bone Stress Injuries of the Foot <span class="ext-badge">HPRC / USU</span></span>
-        </a></li>
-        <li><a class="tool-row" data-search="foot ankle conditioning program strengthening exercise aaos orthoinfo" href="https://orthoinfo.aaos.org/globalassets/pdfs/foot-and-ankle-conditioning-program---2025.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Foot &amp; Ankle Conditioning Program <span class="ext-badge">OrthoInfo ↗</span></span>
-        </a></li>
-        <li><a class="tool-row" data-search="plantar fasciitis foot heel pain" href="pdfs/plantar-fasciitis-1.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Plantar Fasciitis Overview (OrthoInfo)</span>
-        </a></li>
-        <li><a class="tool-row" data-search="plantar fasciitis foot heel pain" href="pdfs/plantar-fasciitis-2.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Plantar Fasciitis Home Exercise Program (OrthoIndy)</span>
-        </a></li>
-        <li><a class="tool-row" data-search="shin splints medial tibial stress syndrome mtss" href="pdfs/shin-splints-mtss.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Shin Splints (MTSS)</span>
-        </a></li>
-      </ul>
-    </div>
-
-    <div class="category-col">
-      <h2 class="cat-heading">Neck</h2>
-      <ul class="tool-list">
-        <li><a class="tool-row" data-search="neck general program cervical" href="pdfs/neck-general-program.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Neck Home Exercise Program (USAF / MedBridge)</span>
-        </a></li>
-        <li><a class="tool-row" data-search="neck pain cervical general" href="pdfs/neck-pain-general.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Neck Pain Patient Guide</span>
-        </a></li>
-      </ul>
-    </div>
-
-    <div class="category-col">
-      <h2 class="cat-heading">Vestibular</h2>
-      <ul class="tool-list">
-        <li><a class="tool-row" data-search="epley maneuver bppv vertigo dizziness" href="pdfs/epley-maneuver-bppv.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Self-Treatment Epley Maneuver</span>
-        </a></li>
-        <li><a class="tool-row" data-search="epley foster method bppv vertigo dizziness" href="pdfs/epley-maneuver-foster-method-bppv.pdf" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Half Somersault (Foster Method) for BPPV</span>
-        </a></li>
-      </ul>
-    </div>
-
-    <div class="category-col">
-      <h2 class="cat-heading">Return to Activity</h2>
-      <ul class="tool-list">
-        <li><a class="tool-row" data-search="return to running run walk progression injury deconditioning hprc military" href="https://www.hprc-online.org/physical-fitness/training-performance/whats-safe-and-effective-way-begin-running-again" target="_blank" rel="noopener">
-          <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
-          <span class="tool-name">Return-to-Running Progression <span class="ext-badge">HPRC ↗</span></span>
-        </a></li>
-      </ul>
-    </div>
-
-    </div>
-
-    <p id="no-results">No documents match your search.</p>
-
-    <section id="ext-refs">
-    <h2 class="cat-heading">Screening &amp; Assessment Forms</h2>
-    <div class="ext-list">
-      <a class="ext-row" data-search="asthma control test act pulmonary adult age 12 printable pdf children's mercy" href="https://www.childrensmercy.org/contentassets/5cd01da6eead4dcd9e3c2333692501d8/act_adulteng.pdf" target="_blank" rel="noopener">
-        <span class="ext-icon"><i data-lucide="clipboard-check" class="icon-ext"></i></span>
-        <span class="ext-body">
-          <span class="ext-name">Asthma Control Test</span>
-          <span class="ext-desc">Printable English ACT for ages 12+ · Children’s Mercy PDF</span>
-        </span>
-      </a>
-      <a class="ext-row" data-search="phq-9 phq9 patient health questionnaire depression screening" href="https://www.phqscreeners.com/images/sites/g/files/g10060481/f/201412/PHQ-9_English.pdf" target="_blank" rel="noopener">
-        <span class="ext-icon"><i data-lucide="clipboard-check" class="icon-ext"></i></span>
-        <span class="ext-body">
-          <span class="ext-name">PHQ-9</span>
-          <span class="ext-desc">Depression screening</span>
-        </span>
-      </a>
-      <a class="ext-row" data-search="gad-7 gad7 generalized anxiety disorder screening printable pdf university washington aims" href="https://aims.uw.edu/wordpress/wp-content/uploads/2023/06/GAD-7_English_0.pdf" target="_blank" rel="noopener">
-        <span class="ext-icon"><i data-lucide="clipboard-check" class="icon-ext"></i></span>
-        <span class="ext-body">
-          <span class="ext-name">GAD-7</span>
-          <span class="ext-desc">Printable English GAD-7 · University of Washington AIMS PDF</span>
-        </span>
-      </a>
-      <a class="ext-row" data-search="stop-bang stop bang obstructive sleep apnea osa screening printable pdf faa" href="https://www.faa.gov/ame_guide/media/STOP_BANG_Questionnaire.pdf" target="_blank" rel="noopener">
-        <span class="ext-icon"><i data-lucide="clipboard-check" class="icon-ext"></i></span>
-        <span class="ext-body">
-          <span class="ext-name">STOP-BANG Questionnaire</span>
-          <span class="ext-desc">Obstructive sleep apnea risk screen · FAA-hosted PDF</span>
-        </span>
-      </a>
-      <a class="ext-row" data-search="epworth sleepiness scale ess daytime sleepiness screening printable pdf faa" href="https://www.faa.gov/ame_guide/media/Epworth_Sleepiness_Scale.pdf" target="_blank" rel="noopener">
-        <span class="ext-icon"><i data-lucide="clipboard-check" class="icon-ext"></i></span>
-        <span class="ext-body">
-          <span class="ext-name">Epworth Sleepiness Scale</span>
-          <span class="ext-desc">Daytime sleepiness assessment · FAA-hosted PDF</span>
-        </span>
-      </a>
-    </div>
-    </section>
+    <div class="doc-group">
+      <div class="doc-group-title">Shoulder</div>
+      <div class="doc-grid">
+        <a class="doc-row" data-search="shoulder general program" href="pdfs/shoulder-general-program.pdf" target="_blank" rel="noopener">Shoulder — General Program</a>
+        <a class="doc-row" data-search="shoulder impingement syndrome" href="pdfs/shoulder-impingement-syndrome.pdf" target="_blank" rel="noopener">Shoulder Impingement Syndrome</a>
+        <a class="doc-row" data-search="shoulder post op post-operative rehabilitation" href="pdfs/post-op-shoulder-rehabilitation.pdf" target="_blank" rel="noopener">Post-Op Shoulder Rehabilitation Protocol</a>
+        <a class="doc-row doc-external" data-search="shoulder rotator cuff conditioning aaos orthoinfo" href="https://www.orthoinfo.org/recovery/rotator-cuff-and-shoulder-conditioning-program/" target="_blank" rel="noopener">Rotator Cuff &amp; Shoulder Conditioning (OrthoInfo) <span class="ext-badge">external</span></a>
       </div>
-    </section>
-  </main>
+    </div>
 
-  <footer class="app-footer legacy-footer">
-    <p>Handouts for quick reference and printing during clinical visits. Military sports-medicine handouts are reproduced unchanged with attribution to <a href="https://www.hprc-online.org/patient-education-handouts" target="_blank" rel="noopener">HPRC / USU</a>. The hemorrhoid handout adapts <a href="https://www.niddk.nih.gov/health-information/digestive-diseases/hemorrhoids/treatment" target="_blank" rel="noopener">NIDDK guidance</a> with attribution and current AGA context. Other external links open the original publisher because of redistribution licensing. <strong>Not medical advice — verify appropriateness for each patient before use.</strong></p>
-    <p class="app-footer__meta">© <span data-current-year></span> Noah PA-C</p>
-</footer>
+    <div class="doc-group">
+      <div class="doc-group-title">Elbow, Wrist &amp; Hand</div>
+      <div class="doc-grid">
+        <a class="doc-row" data-search="cubital tunnel syndrome elbow ulnar nerve" href="pdfs/cubital-tunnel-syndrome.pdf" target="_blank" rel="noopener">Cubital Tunnel Syndrome</a>
+        <a class="doc-row" data-search="de quervains tenosynovitis wrist thumb" href="pdfs/dequervains-tenosynovitis.pdf" target="_blank" rel="noopener">De Quervain's Tenosynovitis</a>
+        <a class="doc-row" data-search="wrist tendinopathy" href="pdfs/wrist-tendinopathy.pdf" target="_blank" rel="noopener">Wrist Tendinopathy</a>
+        <a class="doc-row" data-search="carpal tunnel syndrome hand wrist" href="pdfs/carpal-tunnel-syndrome.pdf" target="_blank" rel="noopener">Carpal Tunnel Syndrome</a>
+        <a class="doc-row doc-external" data-search="epicondylitis tennis golfer elbow aaos orthoinfo" href="https://www.orthoinfo.org/globalassets/pdfs/2024-therapeutic-exercise-program-for-lateral-and-medial-epicondylitis.pdf" target="_blank" rel="noopener">Epicondylitis — Tennis/Golfer's Elbow (OrthoInfo) <span class="ext-badge">external</span></a>
+        <a class="doc-row doc-external" data-search="radial tunnel syndrome aaos orthoinfo" href="https://www.orthoinfo.org/globalassets/pdfs/2024-therapeutic-exercise-program-for-radial-tunnel-syndrome.pdf" target="_blank" rel="noopener">Radial Tunnel Syndrome (OrthoInfo) <span class="ext-badge">external</span></a>
+      </div>
+    </div>
+
+    <div class="doc-group">
+      <div class="doc-group-title">Low Back &amp; Sacroiliac</div>
+      <div class="doc-grid">
+        <a class="doc-row" data-search="low back general program" href="pdfs/low-back-general-program.pdf" target="_blank" rel="noopener">Low Back — General Program</a>
+        <a class="doc-row" data-search="lumbar core strengthening princeton" href="pdfs/lumbar-core-strengthening-princeton.pdf" target="_blank" rel="noopener">Lumbar Core Strengthening (Princeton)</a>
+        <a class="doc-row" data-search="sacroiliac joint pain si joint" href="pdfs/sacroiliac-joint-pain.pdf" target="_blank" rel="noopener">Sacroiliac Joint Pain</a>
+      </div>
+    </div>
+
+    <div class="doc-group">
+      <div class="doc-group-title">Hip &amp; Knee</div>
+      <div class="doc-grid">
+        <a class="doc-row" data-search="knee general program" href="pdfs/knee-general-program.pdf" target="_blank" rel="noopener">Knee — General Program</a>
+        <a class="doc-row" data-search="patellofemoral pain syndrome knee" href="pdfs/patellofemoral-pain-syndrome.pdf" target="_blank" rel="noopener">Patellofemoral Pain Syndrome</a>
+        <a class="doc-row" data-search="patellar tendinitis knee jumpers knee" href="pdfs/patellar-tendinitis.pdf" target="_blank" rel="noopener">Patellar Tendinitis</a>
+        <a class="doc-row" data-search="it band iliotibial band syndrome knee" href="pdfs/it-band-syndrome-knee.pdf" target="_blank" rel="noopener">IT Band Syndrome</a>
+      </div>
+    </div>
+
+    <div class="doc-group">
+      <div class="doc-group-title">Ankle, Foot &amp; Shin</div>
+      <div class="doc-grid">
+        <a class="doc-row" data-search="ankle general program" href="pdfs/ankle-general-program.pdf" target="_blank" rel="noopener">Ankle — General Program</a>
+        <a class="doc-row" data-search="ankle sprain rehab" href="pdfs/ankle-sprain-rehab.pdf" target="_blank" rel="noopener">Ankle Sprain Rehab</a>
+        <a class="doc-row" data-search="plantar fasciitis foot heel pain" href="pdfs/plantar-fasciitis-1.pdf" target="_blank" rel="noopener">Plantar Fasciitis — Option 1</a>
+        <a class="doc-row" data-search="plantar fasciitis foot heel pain" href="pdfs/plantar-fasciitis-2.pdf" target="_blank" rel="noopener">Plantar Fasciitis — Option 2</a>
+        <a class="doc-row" data-search="shin splints medial tibial stress syndrome mtss" href="pdfs/shin-splints-mtss.pdf" target="_blank" rel="noopener">Shin Splints (MTSS)</a>
+      </div>
+    </div>
+
+    <div class="doc-group">
+      <div class="doc-group-title">Neck</div>
+      <div class="doc-grid">
+        <a class="doc-row" data-search="neck general program cervical" href="pdfs/neck-general-program.pdf" target="_blank" rel="noopener">Neck — General Program</a>
+        <a class="doc-row" data-search="neck pain cervical general" href="pdfs/neck-pain-general.pdf" target="_blank" rel="noopener">Neck Pain — General</a>
+      </div>
+    </div>
+
+    <div class="doc-group">
+      <div class="doc-group-title">Other</div>
+      <div class="doc-grid">
+        <a class="doc-row" data-search="hamstring strain" href="pdfs/hamstring-strain.pdf" target="_blank" rel="noopener">Hamstring Strain</a>
+        <a class="doc-row" data-search="epley maneuver bppv vertigo dizziness" href="pdfs/epley-maneuver-bppv.pdf" target="_blank" rel="noopener">Epley Maneuver (BPPV)</a>
+        <a class="doc-row" data-search="epley foster method bppv vertigo dizziness" href="pdfs/epley-maneuver-foster-method-bppv.pdf" target="_blank" rel="noopener">Epley Maneuver — Foster Method (BPPV)</a>
+        <a class="doc-row" data-search="bodyweight cardio warmup kit general conditioning" href="pdfs/bodyweight-cardio-warmup-kit.pdf" target="_blank" rel="noopener">Bodyweight Cardio/Warmup Kit</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clinical Tools -->
+  <section class="card">
+    <div class="card-title">Clinical Tools</div>
+    <div class="doc-group">
+      <div class="doc-grid">
+        <a class="doc-row doc-external" data-search="asthma control test act pulmonary" href="https://www.asthmacontroltest.com/" target="_blank" rel="noopener">Asthma Control Test <span class="ext-badge">external</span></a>
+        <a class="doc-row doc-external" data-search="phq-9 phq9 patient health questionnaire depression screening" href="https://www.phqscreeners.com/images/sites/g/files/g10060481/f/201412/PHQ-9_English.pdf" target="_blank" rel="noopener">PHQ-9 — Depression Screening <span class="ext-badge">external</span></a>
+        <a class="doc-row doc-external" data-search="gad-7 gad7 generalized anxiety disorder screening" href="https://aims.uw.edu/keyword-tagging/gad-7" target="_blank" rel="noopener">GAD-7 — Anxiety Screening <span class="ext-badge">external</span></a>
+      </div>
+    </div>
+  </section>
 
 </div>
 
-<script src="app.js?v=16"></script>
+<footer>
+  <p>Home exercise program handouts for quick reference and printing during clinical visits. Entries marked <span class="ext-badge">external</span> link to the original publisher rather than a locally hosted copy, due to redistribution licensing. <strong>Not medical advice — verify appropriateness for each patient before use.</strong></p>
+</footer>
+
+<div id="doc-no-results" class="doc-no-results">No documents match your search.</div>
+<script src="app.js?v=2"></script>
 </body>
 </html>

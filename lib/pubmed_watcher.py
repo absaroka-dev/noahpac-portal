@@ -6,38 +6,18 @@ own SEARCHES list, app metadata, and notification strings. All HTTP, state
 I/O, and Pushover logic lives here.
 """
 import json
-import random
 import re
 import sys
 import time
-import urllib.error
 import urllib.request
 import urllib.parse
 import datetime
-from email.utils import parsedate_to_datetime
-import xml.etree.ElementTree as ET
 from pathlib import Path
-
-from diff_hunks import marker_hunk
 
 PUSHOVER_API  = "https://api.pushover.net/1/messages.json"
 EUTILS_BASE   = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 TEXTFILE_DIR  = Path("/var/lib/node_exporter/textfile_collector")
 WAYBACK_SAVE_BASE = "https://web.archive.org/save/"
-_LAST_SEARCH_METADATA: dict[str, dict] = {}
-PUBMED_MAX_ATTEMPTS = 3
-PUBMED_BACKOFF_SECONDS = 1.0
-PUBMED_MAX_RETRY_AFTER_SECONDS = 30.0
-PUBMED_RETRYABLE_HTTP_STATUS = {429, 500, 502, 503, 504}
-
-
-class PubMedSearchError(RuntimeError):
-    """Raised when one or more configured searches could not be completed."""
-
-    def __init__(self, failures: list[tuple[str, str]]):
-        self.failures = failures
-        detail = "; ".join(f"{search_id}: {message}" for search_id, message in failures)
-        super().__init__(f"PubMed surveillance incomplete ({detail})")
 
 # CDC's WCMS embeds machine-readable <meta name="cdc:last_published"
 # content="2026-03-10T16:57:04Z"/> and cdc:last_reviewed tags on every page
@@ -52,63 +32,6 @@ CDC_DATE_PATTERNS = [
 ]
 
 
-def _retry_after_seconds(headers, now: datetime.datetime | None = None) -> float | None:
-    """Return a bounded Retry-After delay from seconds or an HTTP date."""
-    if not headers:
-        return None
-    raw = headers.get('Retry-After')
-    if not raw:
-        return None
-    try:
-        delay = float(raw)
-    except (TypeError, ValueError):
-        try:
-            retry_at = parsedate_to_datetime(raw)
-            current = now or datetime.datetime.now(datetime.timezone.utc)
-            if retry_at.tzinfo is None:
-                retry_at = retry_at.replace(tzinfo=datetime.timezone.utc)
-            delay = (retry_at - current).total_seconds()
-        except (TypeError, ValueError, OverflowError):
-            return None
-    return min(max(delay, 0.0), PUBMED_MAX_RETRY_AFTER_SECONDS)
-
-
-def _read_pubmed(req: urllib.request.Request, timeout: int = 30) -> bytes:
-    """Read an NCBI E-utilities response with bounded transient retries.
-
-    A sustained outage still raises the final exception so a topic cannot be
-    recorded as clean when PubMed surveillance was incomplete.
-    """
-    for attempt in range(1, PUBMED_MAX_ATTEMPTS + 1):
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return resp.read()
-        except urllib.error.HTTPError as exc:
-            retryable = exc.code in PUBMED_RETRYABLE_HTTP_STATUS
-            retry_after = _retry_after_seconds(exc.headers)
-            detail = f"HTTP {exc.code}"
-            if not retryable or attempt == PUBMED_MAX_ATTEMPTS:
-                raise
-        except (urllib.error.URLError, TimeoutError) as exc:
-            retry_after = None
-            detail = str(getattr(exc, 'reason', exc))
-            if attempt == PUBMED_MAX_ATTEMPTS:
-                raise
-
-        delay = retry_after
-        if delay is None:
-            delay = PUBMED_BACKOFF_SECONDS * (2 ** (attempt - 1))
-            delay += random.uniform(0.0, 0.25)
-        print(
-            f"  PubMed request failed ({detail}); retrying in {delay:.1f}s "
-            f"(attempt {attempt + 1}/{PUBMED_MAX_ATTEMPTS})",
-            file=sys.stderr,
-        )
-        time.sleep(delay)
-
-    raise RuntimeError("unreachable PubMed retry state")
-
-
 def esearch(query: str, reldate: int,
             user_agent: str = 'noahpac-monitor/1.0') -> list[str]:
     params = urllib.parse.urlencode({
@@ -117,7 +40,8 @@ def esearch(query: str, reldate: int,
     })
     url = f"{EUTILS_BASE}/esearch.fcgi?{params}"
     req = urllib.request.Request(url, headers={'User-Agent': user_agent})
-    return json.loads(_read_pubmed(req)).get('esearchresult', {}).get('idlist', [])
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.loads(resp.read()).get('esearchresult', {}).get('idlist', [])
 
 
 def esummary(pmids: list[str],
@@ -129,7 +53,8 @@ def esummary(pmids: list[str],
     })
     url = f"{EUTILS_BASE}/esummary.fcgi?{params}"
     req = urllib.request.Request(url, headers={'User-Agent': user_agent})
-    data = json.loads(_read_pubmed(req))
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        data = json.loads(resp.read())
     result = {}
     for pmid, item in data.get('result', {}).items():
         if pmid == 'uids':
@@ -139,32 +64,6 @@ def esummary(pmids: list[str],
             'source':  item.get('source', ''),
             'pubdate': item.get('pubdate', ''),
         }
-    return result
-
-
-def eabstracts(pmids: list[str],
-               user_agent: str = 'noahpac-monitor/1.0') -> dict[str, str]:
-    """Return bounded PubMed abstracts for focused clinician review packets."""
-    if not pmids:
-        return {}
-    params = urllib.parse.urlencode({
-        'db': 'pubmed', 'id': ','.join(pmids), 'retmode': 'xml',
-    })
-    req = urllib.request.Request(
-        f"{EUTILS_BASE}/efetch.fcgi?{params}", headers={'User-Agent': user_agent}
-    )
-    root = ET.fromstring(_read_pubmed(req))
-    result = {}
-    for article in root.findall('.//PubmedArticle'):
-        pmid = article.findtext('.//PMID', '').strip()
-        parts = []
-        for abstract in article.findall('.//Abstract/AbstractText'):
-            text = ''.join(abstract.itertext()).strip()
-            label = abstract.attrib.get('Label')
-            if text:
-                parts.append(f"{label}: {text}" if label else text)
-        if pmid and parts:
-            result[pmid] = '\n'.join(parts)[:4000]
     return result
 
 
@@ -186,41 +85,14 @@ def write_heartbeat(job: str) -> None:
 
 
 def save_last_checked(app_dir: Path, status: str) -> None:
-    """Record a check without silently clearing an outstanding review.
-
-    A later clean surveillance run does not prove that a previously detected
-    source change was incorporated into the clinical content. Only the
-    explicit review-acknowledgement command may clear that state.
-    """
+    """Record that a check ran, for the frontend's 'last checked' tag."""
     f = app_dir / "last_checked.json"
     try:
-        previous = json.loads(f.read_text()) if f.exists() else {}
-        review_pending = bool(previous.get("review_pending")) or previous.get("status") in {
-            "changed", "held_for_review", "review_required"
-        }
-        if status in {"changed", "held_for_review", "review_required"}:
-            review_pending = True
-        if status in {"no_change", "refreshed"} and review_pending:
-            status = "review_required"
-        payload = {
+        f.write_text(json.dumps({
             "date": datetime.date.today().isoformat(),
             "status": status,
-        }
-        # Monitoring updates the surveillance state, not the audit evidence.
-        # Preserve the most recent documented review and any in-progress
-        # independent-review handoff until the review portal replaces it.
-        review_fields = {
-            key: value for key, value in previous.items()
-            if key.startswith(("review_", "primary_", "secondary_"))
-            or key in {"reviewer", "reviewed_at", "clinically_reviewed", "change_reference", "independent_review_pending"}
-        }
-        payload.update(review_fields)
-        if review_pending:
-            payload["review_pending"] = True
-        f.write_text(json.dumps(payload, indent=2))
-        # Group-write permits the dedicated, sandboxed review-portal service
-        # to record a clinician acknowledgement without running as root.
-        f.chmod(0o664)
+        }, indent=2))
+        f.chmod(0o644)
     except Exception as exc:
         print(f"WARNING: could not write last_checked.json: {exc}", file=sys.stderr)
 
@@ -239,50 +111,16 @@ def write_quarterly_result(app_id: str, app_name: str, app_url: str,
     write_heartbeat(app_id)
     report_file = Path(f"/tmp/quarterly-report-{datetime.date.today()}.json")
     try:
-        event_findings = [dict(item) for item in findings]
-        # Older topic scripts serialize only the human-readable search name.
-        # Reattach the configured source/claim route here so focused review
-        # packets remain exact without every caller duplicating this logic.
-        for item in event_findings:
-            route = _LAST_SEARCH_METADATA.get(str(item.get('search') or item.get('search_name') or ''))
-            if route:
-                for key, value in route.items():
-                    item.setdefault(key, value)
-        missing_abstracts = [
-            str(item['pmid']) for item in event_findings
-            if item.get('pmid') and not item.get('abstract')
-        ]
-        abstracts = {}
-        if missing_abstracts:
-            try:
-                abstracts = eabstracts(missing_abstracts)
-            except Exception as exc:
-                print(f"WARNING: could not retain PubMed abstracts: {exc}", file=sys.stderr)
-        for item in event_findings:
-            if item.get('pmid'):
-                pmid = str(item['pmid'])
-                item.setdefault('url', f'https://pubmed.ncbi.nlm.nih.gov/{pmid}/')
-                if abstracts.get(pmid):
-                    item.setdefault('abstract', abstracts[pmid])
         existing = json.loads(report_file.read_text()) if report_file.exists() else []
         existing.append({
             'app_id':   app_id,
             'app_name': app_name,
             'app_url':  app_url,
             'status':   status,
-            'findings': event_findings,
+            'findings': findings,
             'ran_at':   datetime.datetime.now().isoformat(timespec='minutes'),
         })
         report_file.write_text(json.dumps(existing, indent=2))
-        if status in {'changed', 'held_for_review', 'review_required'} and event_findings:
-            try:
-                import review_events
-                review_events.create_event(
-                    app_id, 'topic-monitor', event_findings,
-                    title=f'{app_name}: monitored evidence changed',
-                )
-            except Exception as event_exc:
-                print(f"WARNING: could not preserve focused review event: {event_exc}", file=sys.stderr)
     except Exception as exc:
         print(f"WARNING: could not write quarterly report: {exc}", file=sys.stderr)
 
@@ -327,22 +165,14 @@ def run_searches(
     positives when new search entries are added to an existing SEARCHES list).
     """
     findings: list[tuple[str, dict]] = []
-    failures: list[tuple[str, str]] = []
-    _LAST_SEARCH_METADATA.clear()
 
     for search in searches:
         sid = search['id']
-        route = {
-            key: search[key] for key in ('source_id', 'source_ids', 'claim_id', 'claim_ids')
-            if search.get(key)
-        }
-        _LAST_SEARCH_METADATA[search['name']] = route
         print(f"Querying PubMed: {search['name']} …")
         try:
             pmids = esearch(search['query'], search['reldate'], user_agent)
         except Exception as exc:
             print(f"  ERROR fetching {sid}: {exc}", file=sys.stderr)
-            failures.append((sid, str(exc)))
             continue
 
         known        = set(state.get(sid, []))
@@ -369,25 +199,12 @@ def run_searches(
                     'title':   m.get('title', ''),
                     'journal': m.get('source', ''),
                     'pubdate': m.get('pubdate', ''),
-                    'url': f'https://pubmed.ncbi.nlm.nih.gov/{pmid}/',
-                    **route,
                 }))
 
         state[sid] = sorted(set(known) | set(pmids))
         time.sleep(0.4)
 
-    if failures:
-        # A partial or total fetch failure must never be reported as a clean
-        # surveillance run. The topic exits nonzero, the systemd failure
-        # handler alerts, and successful state is not persisted by callers.
-        raise PubMedSearchError(failures)
-
     return state, findings
-
-
-def report_findings(findings: list[tuple[str, dict]]) -> list[dict]:
-    """Serialize findings without discarding claim/source routing metadata."""
-    return [{'search': name, **metadata} for name, metadata in findings]
 
 
 def fetch_page(url: str, user_agent: str = 'noahpac-monitor/1.0', timeout: int = 30) -> str:
@@ -395,16 +212,9 @@ def fetch_page(url: str, user_agent: str = 'noahpac-monitor/1.0', timeout: int =
     Fetch a page's HTML directly. If the direct fetch fails (e.g. blocked
     by the target's bot protection), fall back to an on-demand Wayback
     Machine capture — archive.org's crawler is often not blocked even when
-    this host's direct requests are (cdc.gov 403'd every request on
-    2026-07-09, and the Wayback capture can time out).
-
-    cdc.gov (Akamai) is picky about the User-Agent: on 2026-10-15 it
-    answered 403 to this monitor's custom UAs ("noahpac-*-monitor/1.0") and
-    to a browser-style UA, but 200 to the stock urllib/curl UAs, on the same
-    pages from the same host. So a 403 from a cdc.gov host is retried once
-    with no custom User-Agent (urllib's default) before the Wayback fallback.
-    The monitor still identifies itself everywhere else, and for cdc.gov
-    whenever the identified request is accepted.
+    this host's direct requests are (confirmed for cdc.gov, 2026-07-09:
+    every cdc.gov path 403s this host's outbound IP via Akamai regardless
+    of User-Agent, but web.archive.org/save/<url> can still reach it).
 
     Raises on total failure (both direct and Wayback fetch failed) — the
     original direct-fetch exception is chained via `from`.
@@ -422,18 +232,9 @@ def fetch_page(url: str, user_agent: str = 'noahpac-monitor/1.0', timeout: int =
     dropped outright, since a direct fetch would never produce one.
     """
     try:
-        try:
-            req = urllib.request.Request(url, headers={'User-Agent': user_agent})
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return resp.read().decode('utf-8', errors='replace')
-        except urllib.error.HTTPError as exc:
-            host = urllib.parse.urlparse(url).hostname or ''
-            if exc.code != 403 or not (host == 'cdc.gov' or host.endswith('.cdc.gov')):
-                raise
-            print(f"  (cdc.gov returned 403 to User-Agent {user_agent!r}; retrying with urllib's default)",
-                  file=sys.stderr)
-            with urllib.request.urlopen(urllib.request.Request(url), timeout=timeout) as resp:
-                return resp.read().decode('utf-8', errors='replace')
+        req = urllib.request.Request(url, headers={'User-Agent': user_agent})
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.read().decode('utf-8', errors='replace')
     except Exception as direct_exc:
         try:
             wb_req = urllib.request.Request(WAYBACK_SAVE_BASE + url, headers={'User-Agent': user_agent})
@@ -479,12 +280,7 @@ def check_page_source(name: str, url: str, date_patterns: list[str], known_value
         if m:
             current = m.group(1).strip()
             changed = bool(known_value) and current != known_value
-            result = {'value': current, 'changed': changed, 'error': None}
-            if changed:
-                result['diff_hunks'] = [marker_hunk(
-                    known_value, current, label=f'{name} version marker'
-                )]
-            return result
+            return {'value': current, 'changed': changed, 'error': None}
 
     return {'value': known_value, 'changed': False,
             'error': f'{name}: no date/version pattern matched (page structure may have changed)'}

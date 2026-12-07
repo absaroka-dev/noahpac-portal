@@ -11,15 +11,9 @@
     <meta property="og:title" content="Clinical Reference Tools — Noah PA-C" />
     <meta property="og:description" content="Free, open-access clinical decision-support tools for frontline healthcare providers. No login — all calculations run locally in your browser." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://www.noahpac.com/og-clinical-tools-20261014.jpg" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Noah PA-C Clinical Tools: free, open-access clinical decision-support tools" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Clinical Reference Tools — Noah PA-C" />
     <meta name="twitter:description" content="Free, open-access clinical decision-support tools for frontline healthcare providers. No login — all calculations run locally in your browser." />
-    <meta name="twitter:image" content="https://www.noahpac.com/og-clinical-tools-20261014.jpg" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -31,18 +25,14 @@
     <script src="/lib/lucide.min.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#tools-grid">Skip to clinical tools</a>
     <div class="page-wrap">
 
       <!-- Header -->
       <header class="site-header">
         <div class="header-lead">
           <div class="header-brand">
-            <span class="home-brand-mark" aria-hidden="true">PA</span>
-            <div class="home-brand-copy">
-              <span class="home-brand-eyebrow">Noah PA-C</span>
-              <h1 class="site-title">Clinical Tools</h1>
-            </div>
+            <i data-lucide="stethoscope" class="icon-header"></i>
+            <h1 class="site-title">Noah PA-C's Clinical Tools</h1>
           </div>
           <p class="site-tagline">
             A free, open-access suite of clinical decision-support tools built for frontline healthcare providers. Fast, no-login. All calculations run locally in your browser.
@@ -60,7 +50,6 @@
           <input
             id="search-input"
             type="text"
-            aria-label="Search clinical tools"
             placeholder="Search tools, drugs, calculators…"
             autocomplete="off"
           />
@@ -80,7 +69,7 @@
           <ul class="tool-list">
             <li><a href="/abx/" class="tool-row" data-search="antibiotics abx antibiotic selection guide">
               <span class="tool-icon"><i data-lucide="pill" class="icon-tool"></i></span>
-              <span><span class="tool-name">Antibiotics</span><span class="tool-desc">Selection guide</span></span>
+              <span><span class="tool-name">Antibiotics (abx)</span><span class="tool-desc">Selection guide</span></span>
             </a></li>
             <li><a href="/empiric/" class="tool-row" data-search="empiric therapy infection antibiotic">
               <span class="tool-icon"><i data-lucide="activity" class="icon-tool"></i></span>
@@ -89,10 +78,6 @@
             <li><a href="/antibiogram/" class="tool-row" data-search="antibiogram resistance patterns local">
               <span class="tool-icon"><i data-lucide="shield-alert" class="icon-tool"></i></span>
               <span><span class="tool-name">Antibiogram</span><span class="tool-desc">Local resistance patterns</span></span>
-            </a></li>
-            <li><a href="/allergy/" class="tool-row" data-search="antibiotic allergy cross-reactivity penicillin cephalosporin beta-lactam reference">
-              <span class="tool-icon"><i data-lucide="alert-triangle" class="icon-tool"></i></span>
-              <span><span class="tool-name">Antibiotic Allergy</span><span class="tool-desc">Cross-reactivity risk checker</span></span>
             </a></li>
             <li><a href="/sepsis/" class="tool-row" data-search="sepsis protocol management septic shock">
               <span class="tool-icon"><i data-lucide="heart-pulse" class="icon-tool"></i></span>
@@ -113,13 +98,13 @@
         <div class="category-col">
           <h2 class="cat-heading">Clinical Reference</h2>
           <ul class="tool-list">
-            <li><a href="/drugref/" class="tool-row" data-search="fda label search drug reference information medications recalls openfda">
+            <li><a href="/drugref/" class="tool-row" data-search="drug reference information dosing medications">
               <span class="tool-icon"><i data-lucide="book-open" class="icon-tool"></i></span>
-              <span><span class="tool-name">FDA Label Search</span><span class="tool-desc">Official label sections &amp; recalls</span></span>
+              <span><span class="tool-name">Drug Reference</span><span class="tool-desc">Information &amp; dosing</span></span>
             </a></li>
-            <li><a href="/lookup/" class="tool-row" data-search="code terminology lookup drug medications icd-10 loinc rxterms">
+            <li><a href="/lookup/" class="tool-row" data-search="drug lookup search medications quick">
               <span class="tool-icon"><i data-lucide="search" class="icon-tool"></i></span>
-              <span><span class="tool-name">Code &amp; Terminology Lookup</span><span class="tool-desc">ICD-10-CM, RxTerms &amp; LOINC</span></span>
+              <span><span class="tool-name">Drug Lookup</span><span class="tool-desc">Quick search</span></span>
             </a></li>
             <li><a href="/labs/" class="tool-row" data-search="lab reference laboratory values normal interpretation">
               <span class="tool-icon"><i data-lucide="flask-conical" class="icon-tool"></i></span>
@@ -129,17 +114,13 @@
               <span class="tool-icon"><i data-lucide="clipboard-list" class="icon-tool"></i></span>
               <span><span class="tool-name">Reportable Diseases</span><span class="tool-desc">State guidelines</span></span>
             </a></li>
+            <li><a href="/allergy/" class="tool-row" data-search="antibiotic allergy cross-reactivity penicillin cephalosporin beta-lactam reference">
+              <span class="tool-icon"><i data-lucide="alert-triangle" class="icon-tool"></i></span>
+              <span><span class="tool-name">Antibiotic Allergy</span><span class="tool-desc">Cross-reactivity risk checker</span></span>
+            </a></li>
             <li><a href="/documents/" class="tool-row" data-search="documents handouts home exercise program hep printable asthma control test">
               <span class="tool-icon"><i data-lucide="file-text" class="icon-tool"></i></span>
               <span><span class="tool-name">Clinical Documents</span><span class="tool-desc">HEPs &amp; printable handouts</span></span>
-            </a></li>
-            <li><a href="/clinical-assistant/" class="tool-row" data-search="clinical assistant chat rag question answer guideline">
-              <span class="tool-icon"><i data-lucide="message-circle-question" class="icon-tool"></i></span>
-              <span><span class="tool-name">Clinical Assistant</span><span class="tool-desc">Q&amp;A grounded in your reference docs</span></span>
-            </a></li>
-            <li><a href="/usaf-assistant/" class="tool-row" data-search="med standards assistant usaf air force medical standards directory msd narsum waiver afsc pcs deployment">
-              <span class="tool-icon"><i data-lucide="clipboard-check" class="icon-tool"></i></span>
-              <span><span class="tool-name">Med Standards Assistant</span><span class="tool-desc">USAF standards, NARSUMs &amp; waivers</span></span>
             </a></li>
           </ul>
         </div>
@@ -151,10 +132,6 @@
             <li><a href="/calculators/" class="tool-row" data-search="calculators bmi gfr egfr accutane dosing medical">
               <span class="tool-icon"><i data-lucide="calculator" class="icon-tool"></i></span>
               <span><span class="tool-name">Medical Calculators</span><span class="tool-desc"><span id="calc-count">19</span> calculators — BMI, GFR, Accutane &amp; more</span></span>
-            </a></li>
-            <li><a href="/readiness/" class="tool-row" data-search="active duty readiness prap pha imr sleep fatigue shift work profile functional limitations documentation military">
-              <span class="tool-icon"><i data-lucide="shield-check" class="icon-tool"></i></span>
-              <span><span class="tool-name">Active-Duty Care Support</span><span class="tool-desc">Visit, PHA, sleep &amp; function workflows</span></span>
             </a></li>
             <li><a href="/ddx/" class="tool-row" data-search="ddx lab value differential diagnosis">
               <span class="tool-icon"><i data-lucide="file-search" class="icon-tool"></i></span>
@@ -171,10 +148,6 @@
         <div class="category-col">
           <h2 class="cat-heading">Emergency &amp; Special</h2>
           <ul class="tool-list">
-            <li><a href="/triage/" class="tool-row" data-search="triage urgency disposition escalation emergency red flags adult acute care">
-              <span class="tool-icon"><i data-lucide="route" class="icon-tool"></i></span>
-              <span><span class="tool-name">Urgency &amp; Disposition</span><span class="tool-desc">Adult escalation &amp; safety-net guidance</span></span>
-            </a></li>
             <li><a href="/tccc/" class="tool-row" data-search="tccc tactical combat casualty care trauma">
               <span class="tool-icon"><i data-lucide="crosshair" class="icon-tool"></i></span>
               <span><span class="tool-name">TCCC</span><span class="tool-desc">Tactical Combat Casualty Care</span></span>
@@ -258,8 +231,6 @@
       <footer>
         <p>&copy; <span id="year"></span> Noah PA-C. All rights reserved.</p>
         <div class="footer-links">
-          <a href="/review/" class="footer-review-link"><i data-lucide="lock-keyhole" aria-hidden="true"></i><span>Clinical review</span></a>
-          <a href="/updates/">Clinical updates</a>
           <a href="#" id="aboutLink">About</a>
           <a href="#" id="disclaimerLink">Disclaimer</a>
           <a href="#" id="contactLink">Contact</a>
@@ -277,8 +248,8 @@
         <div class="dialog-body">
           <p><strong>Noah</strong> is a Physician Associate-Certified (PA-C) practicing in outpatient primary care. This site is a personal reference project — fast, offline-capable tools built for frontline providers who need guidelines, calculators, and drug references at the point of care, without logins or paywalls.</p>
           <p>All calculations run entirely in your browser. No data is collected or transmitted. Content reflects current published guidelines and validated clinical tools.</p>
-          <p>Authoritative sources are monitored on a schedule. Detected changes are reviewed before curated clinical content is updated; meaningful changes are recorded in <a href="/updates/">Clinical updates</a>.</p>
-          <a href="https://github.com/absaroka-dev/noahpac-portal" target="_blank" rel="noopener" class="dialog-gh-link"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>absaroka-dev/noahpac-portal</a>
+          <p>Guideline content is regularly updated through automated API integrations and scheduled data pulls from authoritative sources — so recommendations stay current without manual maintenance.</p>
+          <a href="https://github.com/jamjop/noahpac-portal" target="_blank" rel="noopener" class="dialog-gh-link"><svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>jamjop/noahpac-portal</a>
         </div>
       </div>
     </dialog>

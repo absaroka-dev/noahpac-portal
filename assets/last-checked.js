@@ -18,10 +18,9 @@
 // A page with no cadence tag keeps the green badge (no staleness check).
 (function () {
   var CADENCE_MAX_DAYS = { weekly: 8, monthly: 32, quarterly: 92, annually: 370 };
-  var REVIEW_REQUIRED_AFTER = { '/calculators/': '2026-10-22', '/readiness/': '2026-10-22' };
 
   function maxAgeDays() {
-    var el = document.querySelector('.update-cadence, .review-status');
+    var el = document.querySelector('.update-cadence');
     if (!el) return null;
     var m = el.textContent.toLowerCase().match(/weekly|monthly|quarterly|annually/);
     return m ? CADENCE_MAX_DAYS[m[0]] : null;
@@ -40,38 +39,9 @@
       var formatted = d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
       var limit = maxAgeDays();
       var stale = limit !== null && (Date.now() - d.getTime()) > limit * 86400000;
-      var requiredAfter = REVIEW_REQUIRED_AFTER[location.pathname];
-      var needsReview = Boolean(data.review_pending) || ['changed', 'held_for_review', 'review_required'].includes(data.status) || Boolean(requiredAfter && (!data.clinically_reviewed || data.date < requiredAfter));
-      var checkError = data.status === 'error';
       targets.forEach(function (target) {
-        var prefix = checkError
-          ? 'Update check failed'
-          : needsReview
-            ? 'Clinical update review pending'
-            : 'Last checked for updates';
-        target.innerHTML = '<span class="dot"></span>' + prefix + ': ' + formatted;
+        target.innerHTML = '<span class="dot"></span>Last checked for updates: ' + formatted;
         target.classList.toggle('stale', stale);
-        target.classList.toggle('needs-review', needsReview);
-        target.classList.toggle('check-error', checkError);
-      });
-      document.querySelectorAll('.review-status').forEach(function (status) {
-        var label = status.querySelector('span:last-child');
-        status.classList.remove('is-pending');
-        status.classList.toggle('stale', stale && !needsReview && !checkError);
-        status.classList.toggle('needs-review', needsReview);
-        status.classList.toggle('check-error', checkError);
-        if (label) {
-          label.textContent = checkError
-            ? 'Update check needs attention'
-            : needsReview
-              ? 'Clinical update review pending'
-              : status.dataset.cadence;
-        }
-        status.title = (checkError
-          ? 'The most recent update check failed'
-          : needsReview
-            ? 'A source change was detected and requires clinical review'
-            : 'Last checked for updates') + ': ' + formatted;
       });
     })
     .catch(function () {});

@@ -42,7 +42,7 @@ function ekgStrip(rows) {
         ${r.sub?`<span class="ekg-sub">${r.sub}</span>`:''}
       </div>
       <div class="ekg-svg-wrap">
-        <svg class="ekg-svg" viewBox="0 0 480 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <svg class="ekg-svg" viewBox="0 0 480 70" preserveAspectRatio="none">
           <line x1="0" y1="35" x2="480" y2="35" class="ekg-baseline"/>
           <path d="${r.path}" class="ekg-path${r.color?' '+r.color:''}"/>
         </svg>
@@ -77,7 +77,7 @@ const SECTIONS = [
         'Activate emergency response; send for defibrillator and crash cart',
         '<strong>Begin CPR immediately</strong>: rate 100–120/min; depth &ge;1/3 AP diameter (&asymp;1.5 in infant, 2 in child)',
         'Compressions to ventilations: <strong>30:2</strong> single rescuer; <strong>15:2</strong> two rescuers',
-        'Infant: use 1-hand or 2-thumb–encircling-hands compressions; the 2-finger technique is no longer recommended. Child: 1- or 2-hand heel technique',
+        'Infant: 2-finger or 2-thumb encircling technique; child: 1–2 hand heel technique',
         'Attach monitor/defibrillator as soon as available',
       ])}
 
@@ -85,10 +85,10 @@ const SECTIONS = [
         '<strong>1st shock: 2 J/kg</strong> (biphasic or monophasic)',
         'Resume CPR immediately for 2 minutes — do not check pulse immediately after shock',
         'Establish IV or IO access during CPR (IO preferred if IV access delayed)',
+        '<strong>Epinephrine 0.01 mg/kg IV/IO</strong> (0.1 mL/kg of 0.1 mg/mL concentration) after 1st shock; max 1 mg; repeat every 3–5 min',
         'Check rhythm at 2-min mark; if shockable → <strong>2nd shock: 4 J/kg</strong>',
-        'Resume CPR and give <strong>epinephrine 0.01 mg/kg IV/IO</strong> after the 2nd shock; max 1 mg; repeat every 3–5 min',
-        'If still shockable → 3rd shock, then amiodarone or lidocaine during CPR',
-        'Subsequent shocks: ≥4 J/kg, not to exceed 10 J/kg or the adult dose; continue epinephrine cycle',
+        'If VF/pVT persists after 2nd shock → amiodarone or lidocaine during CPR',
+        'Subsequent shocks: 4 J/kg (or higher, max 10 J/kg or adult dose); continue epinephrine cycle',
       ])}
 
       <div class="drug-grid">
@@ -122,7 +122,7 @@ const SECTIONS = [
         <ul>
           <li><strong>H</strong>ypoxia — most common in children; verify airway and ventilation first</li>
           <li><strong>H</strong>ypovolemia — IV/IO fluid bolus 20 mL/kg NS or LR</li>
-          <li><strong>H</strong>ydrogen ion (acidosis) — optimize CPR and ventilation; bicarbonate is not routine</li>
+          <li><strong>H</strong>ydrogen ion (acidosis) — sodium bicarbonate 1 mEq/kg IV/IO</li>
           <li><strong>H</strong>ypo/Hyperkalemia — calcium chloride 20 mg/kg IV/IO for hyperkalemia</li>
           <li><strong>H</strong>ypoglycemia — dextrose: D10W 5 mL/kg (infant/neonate); D25W 2 mL/kg (child)</li>
           <li><strong>H</strong>ypothermia — active rewarming; ECMO if available for severe cases</li>
@@ -179,7 +179,7 @@ const SECTIONS = [
       ${callout('warn', 'Sodium Bicarbonate', `
         <ul>
           <li>Dose: <strong>1 mEq/kg IV/IO</strong> slow push</li>
-          <li>Reserve for specific indications such as hyperkalemia or sodium-channel blocker toxicity; follow poison-center or specialist guidance</li>
+          <li>Indications: prolonged arrest, known or suspected metabolic acidosis, hyperkalemia, TCA overdose</li>
           <li>Not recommended for routine use — may cause hyperosmolarity, paradoxical intracellular acidosis</li>
           <li>Flush line before and after with NS — incompatible with calcium and epinephrine</li>
         </ul>`
@@ -340,12 +340,12 @@ const SECTIONS = [
         'If not following commands or inadequate respirations → advanced airway (ETT preferred in children post-arrest)',
         'Confirm ETT placement: waveform capnography, bilateral breath sounds, symmetric chest rise',
         'Titrate FiO₂ to <strong>SpO₂ 94–99%</strong> — avoid hyperoxia and hypoxia',
-        'Target a clinically appropriate PaCO₂, generally <strong>35–45 mmHg</strong>, unless a condition-specific target is indicated',
+        'Target <strong>PaCO₂ 35–45 mmHg</strong> (ETCO₂ ~35–40 mmHg) — hyperventilation worsens neurologic outcome',
         'Rate: weight-appropriate (infant 30/min; child 20/min; adolescent 10–12/min)',
       ])}
 
       ${phase('Circulation & Hemodynamics', [
-        'Maintain systolic and mean arterial pressure above the 10th percentile for age and sex; use continuous arterial monitoring when available',
+        'Target age-appropriate MAP; vasopressors if hypotensive after fluid resuscitation',
         'IV/IO fluid: 10–20 mL/kg NS bolus; reassess after each bolus',
         'Vasopressors: norepinephrine 0.1–2 mcg/kg/min; epinephrine 0.1–1 mcg/kg/min; dopamine 2–20 mcg/kg/min',
         '12-lead ECG to identify underlying arrhythmia or structural heart disease',
@@ -353,8 +353,9 @@ const SECTIONS = [
       ])}
 
       ${phase('Targeted Temperature Management', [
-        'For comatose patients age 24 hours to 18 years, use a 5-day protocol: either 32–34°C followed by 36–37.5°C, or 36–37.5°C throughout',
-        '<strong>Avoid central temperature &gt;37.5°C</strong> with continuous central temperature monitoring',
+        'Comatose infants and children post-cardiac arrest: TTM <strong>32–34°C × 48 hours</strong>, then normothermia 36–37.5°C × 72 hours',
+        'Alternatively: normothermia (36–37.5°C) for 5 days if TTM 32–34°C not feasible',
+        '<strong>Prevent fever (&gt;38°C) for at least 72 hours</strong> post-ROSC regardless of TTM strategy',
         'Rewarming: no faster than 0.5°C per hour',
         'Neuromuscular blockade to prevent shivering if needed during cooling',
       ])}
@@ -371,7 +372,7 @@ const SECTIONS = [
         <ul>
           <li><strong>SpO₂ 94–99%</strong> — avoid hyperoxia</li>
           <li><strong>PaCO₂ 35–45 mmHg</strong> — avoid hyperventilation</li>
-          <li><strong>Five-day temperature-control protocol</strong>; avoid central temperature &gt;37.5°C</li>
+          <li><strong>Temperature 32–34°C × 48 h</strong> (comatose) or normothermia × 5 days</li>
           <li><strong>Glucose 70–180 mg/dL</strong></li>
           <li>Age-appropriate MAP; vasopressors as needed</li>
           <li>PICU admission; continuous cardiac and EEG monitoring</li>
@@ -547,7 +548,7 @@ const SECTIONS = [
             <td class="note-cell">Max 1 mg. Use <strong>0.1 mg/mL (1:10,000)</strong> concentration. Repeat every 3–5 min. Flush with 5–10 mL NS.</td>
           </tr>
           <tr>
-            <td class="drug-name-cell">Epinephrine<br><em>(anaphylaxis)</em></td>
+            <td class="drug-name-cell">Epinephrine<br><em>(anaphylaxis / bradycardia)</em></td>
             <td class="dose-cell">0.01 mg/kg IM<br>(0.01 mL/kg of 1 mg/mL)</td>
             <td class="note-cell">Max 0.5 mg. Use <strong>1 mg/mL (1:1,000)</strong> for IM. Anterolateral thigh. Repeat q5–15 min for anaphylaxis.</td>
           </tr>
@@ -574,7 +575,7 @@ const SECTIONS = [
           <tr>
             <td class="drug-name-cell">Sodium bicarbonate</td>
             <td class="dose-cell">1 mEq/kg IV/IO slow push</td>
-            <td class="note-cell">Not routine in arrest. Reserve for selected causes such as hyperkalemia or sodium-channel blocker toxicity. Flush before and after; incompatible with calcium and epinephrine.</td>
+            <td class="note-cell">For metabolic acidosis, TCA OD, hyperkalemia. Flush with NS before and after — incompatible with calcium and epi.</td>
           </tr>
         </tbody>
       </table>
@@ -609,69 +610,22 @@ let current = SECTIONS[0].id;
 function buildTabs() {
   const nav = document.getElementById('tabNav');
   nav.innerHTML = SECTIONS.map(s =>
-    `<button class="protocol-tab tab-btn${s.id===current?' active':''}" type="button" role="tab" id="protocol-tab-${esc(s.id)}" aria-controls="content" aria-selected="${s.id===current}" tabindex="${s.id===current?'0':'-1'}" data-id="${esc(s.id)}">${esc(s.label)}</button>`
+    `<button class="tab-btn${s.id===current?' active':''}" data-id="${esc(s.id)}">${esc(s.label)}</button>`
   ).join('');
   nav.addEventListener('click', e => {
     const btn = e.target.closest('.tab-btn');
     if (!btn) return;
-    activateSection(btn.dataset.id, true);
+    current = btn.dataset.id;
+    nav.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderSection();
+    window.scrollTo({top:0,behavior:'smooth'});
   });
-  nav.addEventListener('keydown', e => {
-    if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key)) return;
-    e.preventDefault();
-    const tabs = [...nav.querySelectorAll('[role="tab"]')];
-    const selected = tabs.findIndex(tab => tab.getAttribute('aria-selected') === 'true');
-    const focused = tabs.indexOf(document.activeElement);
-    const index = focused >= 0 ? focused : selected;
-    let next = index;
-    if (e.key === 'Home') next = 0;
-    else if (e.key === 'End') next = tabs.length - 1;
-    else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (index + 1) % tabs.length;
-    else next = (index - 1 + tabs.length) % tabs.length;
-    tabs[next].focus();
-    activateSection(tabs[next].dataset.id, false);
-  });
-}
-
-function activateSection(id, scrollToContent) {
-  if (!SECTIONS.some(section => section.id === id)) return;
-  current = id;
-  document.querySelectorAll('#tabNav [role="tab"]').forEach(tab => {
-    const active = tab.dataset.id === current;
-    tab.classList.toggle('active', active);
-    tab.setAttribute('aria-selected', String(active));
-    tab.tabIndex = active ? 0 : -1;
-  });
-  renderSection();
-  if (scrollToContent) {
-    document.getElementById('content').scrollIntoView({
-      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-      block: 'start',
-    });
-  }
 }
 
 function renderSection() {
   const sec = SECTIONS.find(s => s.id === current);
-  const pane = document.getElementById('content');
-  pane.innerHTML = sec ? sec.render() : '';
-  pane.setAttribute('aria-labelledby', `protocol-tab-${current}`);
-  pane.dataset.section = current;
-  const title = pane.querySelector('.sec-title');
-  if (title) {
-    title.id = 'protocol-section-title';
-    title.setAttribute('role', 'heading');
-    title.setAttribute('aria-level', '2');
-  }
-  pane.querySelectorAll('.drug-table').forEach(table => {
-    const wrapper = document.createElement('div');
-    wrapper.className = 'protocol-table-wrap';
-    wrapper.tabIndex = 0;
-    wrapper.setAttribute('role', 'region');
-    wrapper.setAttribute('aria-label', 'Scrollable PALS medication reference table');
-    table.before(wrapper);
-    wrapper.appendChild(table);
-  });
+  document.getElementById('content').innerHTML = sec ? sec.render() : '';
 }
 
 buildTabs();
@@ -679,4 +633,7 @@ renderSection();
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('/pals/sw.js').catch(() => {});
+  window.addEventListener('offline', () => { document.getElementById('offlineBadge').hidden = false; });
+  window.addEventListener('online',  () => { document.getElementById('offlineBadge').hidden = true; });
+  if (!navigator.onLine) document.getElementById('offlineBadge').hidden = false;
 }

@@ -1,6 +1,21 @@
 'use strict';
 
-// ── Weight reference band ─────────────────────────────────────────────────────
+// ── Weight estimation ─────────────────────────────────────────────────────────
+
+function estimateWeight(ageNum, unit) {
+  if (unit === 'mo') {
+    if (ageNum < 3)  return 4;
+    if (ageNum <= 12) return Math.round(((ageNum + 9) / 2) * 10) / 10;
+    ageNum = ageNum / 12;
+  }
+  // years
+  if (ageNum < 1)  return 4 + Math.round(ageNum * 12) * 0.5;
+  if (ageNum <= 9) return 2 * (ageNum + 8);
+  if (ageNum <= 14) return 3 * ageNum + 7;
+  return null;
+}
+
+// ── Broselow band ─────────────────────────────────────────────────────────────
 
 const BROSE_BANDS = [
   {max:3,   color:'#9CA3AF', name:'Grey',   label:'< 3 kg — not on tape'},
@@ -32,8 +47,6 @@ function round5(n) { return Math.round(n / 5) * 5; }
 
 // nearest 0.5
 function roundHalf(n) { return Math.round(n * 2) / 2; }
-function slug(value) { return String(value).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
-function escAttr(value) { return String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
 
 // ── ETT sizing ────────────────────────────────────────────────────────────────
 
@@ -48,54 +61,32 @@ function ettSize(ageYr) {
 
 function card(name, val, unit, note, variant, rangeText) {
   const cls = variant ? ` ${variant}` : '';
-  const id = `dose-${slug(name)}`;
-  return `<article class="dose-card${cls}" id="${id}" data-dose-search="${escAttr(String(name + ' ' + unit + ' ' + note + ' ' + (rangeText || '')).toLowerCase())}">
-    <h3 class="dose-name"><a href="#${id}">${name}</a></h3>
+  return `<div class="dose-card${cls}">
+    <div class="dose-name">${name}</div>
     <div><span class="dose-val">${val}</span><span class="dose-unit">${unit}</span></div>
     ${rangeText ? `<div class="dose-range">${rangeText}</div>` : ''}
     ${note ? `<div class="dose-note">${note}</div>` : ''}
-  </article>`;
-}
-
-function sectionHeading(id, label) {
-  return `<h2 class="sec-head" id="${id}">${label}</h2>`;
-}
-
-function applyDoseSearch() {
-  const query = document.getElementById('doseSearch').value.trim().toLowerCase();
-  let visible = 0;
-  document.querySelectorAll('#content .dose-card').forEach(card => {
-    const match = !query || card.dataset.doseSearch.includes(query);
-    card.hidden = !match;
-    if (match) visible += 1;
-  });
-  document.querySelectorAll('#content .dose-grid').forEach(grid => {
-    const hasVisibleCards = [...grid.querySelectorAll('.dose-card')].some(card => !card.hidden);
-    grid.hidden = !hasVisibleCards;
-    const heading = grid.previousElementSibling;
-    if (heading?.classList.contains('sec-head')) heading.hidden = !hasVisibleCards;
-  });
-  document.getElementById('doseResultSummary').textContent = query ? `${visible} matching result${visible === 1 ? '' : 's'}` : `${visible} results`;
+  </div>`;
 }
 
 // ── Main render ───────────────────────────────────────────────────────────────
 
-function render(wt, ageYr = null) {
-  const ett = ageYr !== null && ageYr >= 1 ? ettSize(ageYr) : null;
+function render(wt) {
+  const ageEst = wt <= 4 ? 0 : wt <= 9 ? (wt*2-9) : (wt/2-8);
+  const ageYr  = Math.max(0, ageEst);
+  const ett    = ageYr >= 1 ? ettSize(ageYr) : null;
   const infant = wt < 10;
 
   let html = '';
 
   // ── Equipment ──────────────────────────────────────────────────────────────
-  html += `${sectionHeading('airway', 'Airway & Equipment')}<div class="equip-row dose-grid">`;
+  html += `<div class="sec-head">Airway & Equipment</div><div class="equip-row dose-grid">`;
 
   // ETT
   if (ett) {
     html += card('ETT (cuffed)', fmt(ett.cuffed,1), 'mm ID', `Uncuffed: ${fmt(ett.uncuffed,1)} mm · Depth: ${fmt(ett.depth,1)} cm at lip`, 'highlight');
-  } else if (ageYr !== null) {
-    html += card('ETT', '3.5', 'mm uncuffed', 'Infant estimate — verify with a length-based tape and clinical assessment', 'highlight');
   } else {
-    html += card('ETT sizing', 'Age needed', '', 'Enter age above or use a length-based tape; ETT size is not inferred from weight', 'highlight');
+    html += card('ETT', 'Uncuffed', '3.5 mm', 'Newborn / infant — verify with tape', 'highlight');
   }
 
   // Laryngoscope blade
@@ -121,7 +112,7 @@ function render(wt, ageYr = null) {
   html += `</div>`;
 
   // ── Fluids ────────────────────────────────────────────────────────────────
-  html += `${sectionHeading('fluids', 'IV Fluids')}<div class="dose-grid">`;
+  html += `<div class="sec-head">IV Fluids</div><div class="dose-grid">`;
 
   const bolus = round5(wt * 20);
   html += card('NS Bolus 20 mL/kg', fmt(bolus, 0), 'mL', 'Reassess after each bolus; max 3×', 'highlight');
@@ -142,7 +133,7 @@ function render(wt, ageYr = null) {
   html += `</div>`;
 
   // ── Resuscitation drugs ────────────────────────────────────────────────────
-  html += `${sectionHeading('resuscitation', 'Resuscitation')}<div class="dose-grid">`;
+  html += `<div class="sec-head">Resuscitation</div><div class="dose-grid">`;
 
   const epi = clamp(wt * 0.01, 0.01, 1);
   html += card('Epinephrine (cardiac arrest)', fmt(epi, 2), 'mg IV/IO', '0.01 mg/kg (1:10,000) — q3–5 min');
@@ -166,7 +157,7 @@ function render(wt, ageYr = null) {
   html += `</div>`;
 
   // ── Intubation / sedation ─────────────────────────────────────────────────
-  html += `${sectionHeading('rsi', 'RSI / Procedural Sedation')}<div class="dose-grid">`;
+  html += `<div class="sec-head">RSI / Procedural Sedation</div><div class="dose-grid">`;
 
   const sux = clamp(infant ? wt*2 : wt*1.5, 5, 150);
   html += card('Succinylcholine', fmt(sux, 0), 'mg IV', infant ? '2 mg/kg (infant)' : '1.5 mg/kg', 'risk');
@@ -189,7 +180,7 @@ function render(wt, ageYr = null) {
   html += `</div>`;
 
   // ── Seizures ──────────────────────────────────────────────────────────────
-  html += `${sectionHeading('seizures', 'Seizures')}<div class="dose-grid">`;
+  html += `<div class="sec-head">Seizures</div><div class="dose-grid">`;
 
   const lz = clamp(wt * 0.1, 0.5, 4);
   html += card('Lorazepam', fmt(lz, 1), 'mg IV/IO', '0.1 mg/kg — may repeat ×1; rectal 0.1 mg/kg');
@@ -209,7 +200,7 @@ function render(wt, ageYr = null) {
   html += `</div>`;
 
   // ── Pain & fever ──────────────────────────────────────────────────────────
-  html += `${sectionHeading('pain-fever', 'Pain & Fever')}<div class="dose-grid">`;
+  html += `<div class="sec-head">Pain & Fever</div><div class="dose-grid">`;
 
   const apap = clamp(wt * 15, 30, 1000);
   html += card('Acetaminophen (PO/PR)', fmt(round5(apap), 0), 'mg q6h', '15 mg/kg — max 1 g/dose, 4 g/day');
@@ -226,7 +217,7 @@ function render(wt, ageYr = null) {
   html += `</div>`;
 
   // ── Antibiotics ───────────────────────────────────────────────────────────
-  html += `${sectionHeading('antibiotics', 'Antibiotics')}<div class="dose-grid">`;
+  html += `<div class="sec-head">Antibiotics</div><div class="dose-grid">`;
 
   const amox = clamp(wt * 90, 250, 4000);
   html += card('Amoxicillin (AOM)', fmt(round5(amox), 0), 'mg/day ÷ bid', '90 mg/kg/day — high-dose for AOM');
@@ -254,7 +245,6 @@ function render(wt, ageYr = null) {
   </div>`;
 
   document.getElementById('content').innerHTML = html;
-  applyDoseSearch();
 }
 
 // ── Placeholder skeleton (shown before weight is entered) ──────────────────────
@@ -262,8 +252,8 @@ function render(wt, ageYr = null) {
 function renderPlaceholder() {
   let html = '';
 
-  html += `${sectionHeading('airway', 'Airway &amp; Equipment')}<div class="equip-row dose-grid">`;
-  html += card('ETT (cuffed)', '—', 'mm ID', 'Enter age above for an age-based size estimate', 'highlight');
+  html += `<div class="sec-head">Airway &amp; Equipment</div><div class="equip-row dose-grid">`;
+  html += card('ETT (cuffed)', '—', 'mm ID', 'Enter weight above to calculate', 'highlight');
   html += card('Laryngoscope', '—', '', '');
   html += card('LMA size', '—', '', '');
   html += card('BVM', '—', '', '');
@@ -271,14 +261,14 @@ function renderPlaceholder() {
   html += card('NG tube', '—', '', '');
   html += `</div>`;
 
-  html += `${sectionHeading('fluids', 'IV Fluids')}<div class="dose-grid">`;
+  html += `<div class="sec-head">IV Fluids</div><div class="dose-grid">`;
   html += card('NS Bolus 20 mL/kg', '—', 'mL', '', 'highlight');
   html += card('D10W Bolus (hypoglycemia)', '—', 'mL', '');
   html += card('Maintenance fluids', '—', 'mL/hr', '');
   html += card('pRBC transfusion', '—', 'mL', '');
   html += `</div>`;
 
-  html += `${sectionHeading('resuscitation', 'Resuscitation')}<div class="dose-grid">`;
+  html += `<div class="sec-head">Resuscitation</div><div class="dose-grid">`;
   html += card('Epinephrine (cardiac arrest)', '—', 'mg IV/IO', '');
   html += card('Epinephrine (anaphylaxis)', '—', 'mg IM', '', 'warn');
   html += card('Atropine', '—', 'mg IV', '');
@@ -287,7 +277,7 @@ function renderPlaceholder() {
   html += card('Defibrillation', '—', 'J', '');
   html += `</div>`;
 
-  html += `${sectionHeading('rsi', 'RSI / Procedural Sedation')}<div class="dose-grid">`;
+  html += `<div class="sec-head">RSI / Procedural Sedation</div><div class="dose-grid">`;
   html += card('Succinylcholine', '—', 'mg IV', '', 'risk');
   html += card('Rocuronium', '—', 'mg IV', '');
   html += card('Ketamine (induction)', '—', 'mg IV', '');
@@ -296,7 +286,7 @@ function renderPlaceholder() {
   html += card('Fentanyl (analgesia)', '—', 'mcg IV', '');
   html += `</div>`;
 
-  html += `${sectionHeading('seizures', 'Seizures')}<div class="dose-grid">`;
+  html += `<div class="sec-head">Seizures</div><div class="dose-grid">`;
   html += card('Lorazepam', '—', 'mg IV/IO', '');
   html += card('Diazepam', '—', 'mg IV', '');
   html += card('Midazolam (status)', '—', 'mg IM/IN', '');
@@ -304,14 +294,14 @@ function renderPlaceholder() {
   html += card('Fosphenytoin', '—', 'PE IV', '');
   html += `</div>`;
 
-  html += `${sectionHeading('pain-fever', 'Pain &amp; Fever')}<div class="dose-grid">`;
+  html += `<div class="sec-head">Pain &amp; Fever</div><div class="dose-grid">`;
   html += card('Acetaminophen (PO/PR)', '—', 'mg q6h', '');
   html += card('Ibuprofen (PO)', '—', 'mg q6–8h', '');
   html += card('Morphine (IV)', '—', 'mg q2–4h PRN', '');
   html += card('Naloxone (reversal)', '—', 'mg IV/IM', '');
   html += `</div>`;
 
-  html += `${sectionHeading('antibiotics', 'Antibiotics')}<div class="dose-grid">`;
+  html += `<div class="sec-head">Antibiotics</div><div class="dose-grid">`;
   html += card('Amoxicillin (AOM)', '—', 'mg/day ÷ bid', '');
   html += card('Ampicillin-Sulbactam', '—', 'mg q6h', '');
   html += card('Ceftriaxone', '—', 'mg IV q24h', '');
@@ -321,7 +311,6 @@ function renderPlaceholder() {
   html += `</div>`;
 
   document.getElementById('content').innerHTML = html;
-  applyDoseSearch();
 }
 
 // ── UI logic ──────────────────────────────────────────────────────────────────
@@ -331,24 +320,28 @@ function go() {
   const ageNum   = parseFloat(document.getElementById('ageNum').value);
   const ageUnit  = document.getElementById('ageUnit').value;
 
-  if (isNaN(wtInput) || wtInput <= 0) {
-    document.getElementById('content').innerHTML = '<div class="err" role="alert">Enter a measured weight in kilograms to calculate medication and fluid doses.</div>';
-    return;
-  }
-
-  const wt = wtInput;
-  if (wt < 1 || wt > 150) {
-    document.getElementById('content').innerHTML = '<div class="err" role="alert">Weight must be between 1 and 150 kg.</div>';
-    return;
-  }
-
-  let ageYr = null;
-  if (!isNaN(ageNum)) {
-    ageYr = ageUnit === 'mo' ? ageNum / 12 : ageNum;
-    if (ageNum < 0 || ageYr > 18) {
-      document.getElementById('content').innerHTML = '<div class="err" role="alert">Age must be between birth and 18 years.</div>';
+  let wt;
+  if (!isNaN(wtInput) && wtInput > 0) {
+    wt = wtInput;
+  } else if (!isNaN(ageNum) && ageNum >= 0) {
+    wt = estimateWeight(ageNum, ageUnit);
+    if (!wt) {
+      document.getElementById('content').innerHTML = '<div class="err">Could not estimate weight. Enter weight directly or use age 0–14 years.</div>';
       return;
     }
+    if (wt < 1 || wt > 150) {
+      document.getElementById('content').innerHTML = `<div class="err">Age-estimated weight (${fmt(wt, 1)} kg) is outside the supported range (1–150 kg). Enter weight directly.</div>`;
+      return;
+    }
+    document.getElementById('wtKg').value = '';
+  } else {
+    document.getElementById('content').innerHTML = '<div class="err">Enter a weight (kg) or age to calculate.</div>';
+    return;
+  }
+
+  if (wt < 1 || wt > 150) {
+    document.getElementById('content').innerHTML = '<div class="err">Weight must be between 1 and 150 kg.</div>';
+    return;
   }
 
   const band = getBroseBand(wt);
@@ -358,17 +351,12 @@ function go() {
   document.getElementById('broseWeight').textContent = `${fmt(wt,1)} kg`;
   barEl.hidden = false;
 
-  render(wt, ageYr);
+  render(wt);
 }
 
 document.getElementById('calcBtn').addEventListener('click', go);
 ['wtKg','ageNum','ageUnit'].forEach(id => {
   document.getElementById(id).addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
-});
-document.getElementById('doseSearch').addEventListener('input', applyDoseSearch);
-document.getElementById('editPatient').addEventListener('click', () => {
-  document.getElementById('wtKg').focus();
-  document.getElementById('patient-weight-title').scrollIntoView({behavior:'smooth', block:'center'});
 });
 
 // Show skeleton on load so users see all categories immediately

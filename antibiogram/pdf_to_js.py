@@ -122,11 +122,6 @@ Extraction rules:
 - Ignore any %SDD or "Susceptible Dose Dependent" columns.
 - If two carbapenem columns exist (e.g. Ertapenem + Meropenem), use meropenem value.
 - If combined values appear (e.g. "98/93" or "100/98"), use the lower (more conservative) value.
-- CRITICAL: if a column's drug has NO match in the ID list above (e.g. Amoxicillin/Clavulanate,
-  Ceftaroline, Imipenem), DROP that column's value entirely — do not place it under a different
-  key, and do not let it shift any other column's value out of position. Read each column's value
-  by its own header, independent of neighboring columns; never infer a value's key from its
-  position relative to a dropped column.
 - Identify gram stain from table section headers (blue/purple = gram-positive, red/pink = gram-negative),
   or from organism names (Staph/Strep/Enterococcus = positive; E.coli/Klebsiella etc = negative).
 - If the page has NO antibiogram table (e.g. cost comparison, text only), return {"organisms": []}.
@@ -155,7 +150,7 @@ def extract_page(client: anthropic.Anthropic, img, model: str, page_num: int) ->
 
     message = client.messages.create(
         model=model,
-        max_tokens=20000,
+        max_tokens=4096,
         messages=[{
             "role": "user",
             "content": [
@@ -175,12 +170,7 @@ def extract_page(client: anthropic.Anthropic, img, model: str, page_num: int) ->
         }],
     )
 
-    # Find the actual text block -- with extended-thinking-capable models,
-    # content[0] may be a ThinkingBlock instead of the text response.
-    text_blocks = [b for b in message.content if getattr(b, "type", None) == "text"]
-    if not text_blocks:
-        raise RuntimeError(f"No text block in response (got: {[getattr(b, 'type', '?') for b in message.content]})")
-    raw = text_blocks[0].text.strip()
+    raw = message.content[0].text.strip()
 
     # Strip markdown code fences if model added them
     raw = re.sub(r"^```(?:json)?\s*", "", raw)

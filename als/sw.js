@@ -1,25 +1,14 @@
-const CACHE = 'als-v23';
+const CACHE = 'als-v8';
 const ASSETS = [
   '/als/',
   '/als/index.html',
-  '/als/style.css?v=4',
-  '/als/app.js?v=4',
+  '/als/style.css',
+  '/als/app.js',
   '/shared.css',
-  '/assets/app-shell.js',
-  '/assets/fonts.css',
-  '/assets/last-checked.js',
-  '/assets/resuscitation-workflow.css?v=3',
-  '/assets/resuscitation-workflow.js?v=2',
 ];
 
 self.addEventListener('install', e => {
-  // Cache assets independently so one transient failure does not prevent the
-  // rest of the offline reference from installing.
-  e.waitUntil(
-    caches.open(CACHE).then(c =>
-      Promise.allSettled(ASSETS.map(url => c.add(url)))
-    )
-  );
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
   self.skipWaiting();
 });
 

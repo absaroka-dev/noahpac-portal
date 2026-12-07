@@ -1,31 +1,14 @@
-const CACHE = 'tccc-v15';
-// Exact URLs as requested by index.html, including cache-busting query
-// strings -- caches.match() keys on the full request URL, so a precached
-// entry without "?v=2" is a silent miss against the real page request and
-// falls through to a runtime fetch instead of serving offline.
+const CACHE = 'tccc-__DEPLOY_HASH__';
 const ASSETS = [
   '/tccc/',
   '/tccc/index.html',
-  '/tccc/app.js?v=4',
-  '/tccc/style.css?v=5',
+  '/tccc/app.js',
   '/tccc/manifest.json',
   '/tccc/icon.svg',
-  '/tccc/last_checked.json',
-  '/shared.css',
-  '/assets/app-shell.js',
-  '/assets/fonts.css',
-  '/assets/last-checked.js',
 ];
 
 self.addEventListener('install', e => {
-  // Individual cache.add() calls via allSettled, not addAll(): addAll() is
-  // all-or-nothing, so one bad URL in ASSETS would silently fail the whole
-  // install forever and leave the page with zero offline capability.
-  e.waitUntil(
-    caches.open(CACHE).then(c =>
-      Promise.allSettled(ASSETS.map(url => c.add(url)))
-    )
-  );
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
   self.skipWaiting();
 });
 

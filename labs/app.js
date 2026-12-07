@@ -237,60 +237,27 @@ const LABS = [
 let activeCat = 'all';
 let searchQuery = '';
 
-function slug(value) {
-  return String(value).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-}
-
-function syncUrl(openLab) {
-  const url = new URL(window.location.href);
-  searchQuery ? url.searchParams.set('q', searchQuery) : url.searchParams.delete('q');
-  activeCat !== 'all' ? url.searchParams.set('cat', activeCat) : url.searchParams.delete('cat');
-  openLab ? url.searchParams.set('lab', openLab) : url.searchParams.delete('lab');
-  history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
-}
-
 function buildCatFilters() {
   const wrap = document.getElementById('catFilters');
-  wrap.innerHTML = '';
   const allBtn = document.createElement('button');
-  allBtn.className = `tab-btn${activeCat === 'all' ? ' active' : ''}`;
+  allBtn.className = 'tab-btn active';
   allBtn.textContent = 'All';
   allBtn.dataset.cat = 'all';
-  allBtn.type = 'button';
-  allBtn.setAttribute('aria-pressed', String(activeCat === 'all'));
   wrap.appendChild(allBtn);
   for (const c of CATS) {
     const btn = document.createElement('button');
-    btn.className = `tab-btn${activeCat === c.id ? ' active' : ''}`;
+    btn.className = 'tab-btn';
     btn.textContent = c.label;
     btn.dataset.cat = c.id;
-    btn.type = 'button';
-    btn.setAttribute('aria-pressed', String(activeCat === c.id));
     wrap.appendChild(btn);
   }
   wrap.addEventListener('click', e => {
     const btn = e.target.closest('.tab-btn');
     if (!btn) return;
+    wrap.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
     activeCat = btn.dataset.cat;
-    wrap.querySelectorAll('.tab-btn').forEach(b => {
-      const active = b === btn;
-      b.classList.toggle('active', active);
-      b.setAttribute('aria-pressed', String(active));
-    });
     render();
-    syncUrl();
-  });
-  wrap.addEventListener('keydown', e => {
-    if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key)) return;
-    e.preventDefault();
-    const buttons = [...wrap.querySelectorAll('.tab-btn')];
-    const current = buttons.indexOf(document.activeElement);
-    let next = current;
-    if (e.key === 'Home') next = 0;
-    else if (e.key === 'End') next = buttons.length - 1;
-    else if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (current + 1 + buttons.length) % buttons.length;
-    else next = (current - 1 + buttons.length) % buttons.length;
-    buttons[next].focus();
   });
 }
 
@@ -305,8 +272,6 @@ function matches(lab) {
 
 function render() {
   const content = document.getElementById('labContent');
-  const summary = document.getElementById('labResultSummary');
-  content.setAttribute('aria-busy', 'true');
   const catsToShow = activeCat === 'all' ? CATS : CATS.filter(c => c.id === activeCat);
   let html = '';
   let totalCount = 0;
@@ -321,30 +286,26 @@ function render() {
       const rangeHtml = hasSexDiff
         ? `<div class="td-range">${esc(l.male)}</div><div class="td-range-f">F: ${esc(l.female)}</div>`
         : `<div class="td-range">${esc(l.male)}</div>`;
-      const itemId = `lab-${slug(l.name)}`;
-      return `<tr id="${itemId}" data-lab-card>
-        <td class="td-name" data-label="Test"><a class="lab-anchor" href="#${itemId}">${esc(l.name)}</a><button class="lab-detail-toggle" type="button" aria-expanded="false" aria-controls="${itemId}-note">Details</button></td>
-        <td data-label="Range">${rangeHtml}</td>
-        <td class="td-units" data-label="Units">${esc(l.units)}</td>
-        <td class="td-note" id="${itemId}-note" data-label="Clinical notes">${esc(l.note)}</td>
+      return `<tr>
+        <td class="td-name">${esc(l.name)}</td>
+        <td>${rangeHtml}</td>
+        <td class="td-units">${esc(l.units)}</td>
+        <td class="td-note">${esc(l.note)}</td>
       </tr>`;
     }).join('');
 
-    const headingId = `lab-section-${cat.id}`;
-    html += `<section class="lab-section" aria-labelledby="${headingId}">
-      <h2 class="lab-section-title" id="${headingId}">${esc(cat.label)}</h2>
-      <div class="lab-table-wrap">
+    html += `<div class="lab-section">
+      <div class="lab-section-title">${esc(cat.label)}</div>
       <table class="lab-table">
-        <thead><tr>
+        <tr>
           <th>Test</th>
           <th>Reference Range</th>
           <th>Units</th>
           <th>Clinical Notes</th>
-        </tr></thead>
-        <tbody>${rows}</tbody>
+        </tr>
+        ${rows}
       </table>
-      </div>
-    </section>`;
+    </div>`;
   }
 
   if (!totalCount) {
@@ -352,60 +313,12 @@ function render() {
   }
 
   content.innerHTML = html;
-  content.setAttribute('aria-busy', 'false');
-  const category = activeCat === 'all' ? 'all categories' : CATS.find(c => c.id === activeCat)?.label || 'selected category';
-  summary.textContent = `${totalCount} test${totalCount === 1 ? '' : 's'} · ${category}`;
-  const state = document.getElementById('labFilterState');
-  const description = document.getElementById('labFilterDescription');
-  state.hidden = !searchQuery && activeCat === 'all';
-  description.textContent = [searchQuery && `Search: “${searchQuery}”`, activeCat !== 'all' && `Category: ${category}`].filter(Boolean).join(' · ');
 }
 
 document.getElementById('labSearch').addEventListener('input', e => {
   searchQuery = e.target.value.trim().toLowerCase();
   render();
-  syncUrl();
 });
-
-document.getElementById('clearLabFilters').addEventListener('click', () => {
-  searchQuery = '';
-  activeCat = 'all';
-  document.getElementById('labSearch').value = '';
-  document.querySelectorAll('#catFilters .tab-btn').forEach(button => {
-    const active = button.dataset.cat === 'all';
-    button.classList.toggle('active', active);
-    button.setAttribute('aria-pressed', String(active));
-  });
-  render();
-  syncUrl();
-  document.getElementById('labSearch').focus();
-});
-
-document.getElementById('labContent').addEventListener('click', event => {
-  const button = event.target.closest('.lab-detail-toggle');
-  if (!button) return;
-  const row = button.closest('[data-lab-card]');
-  const expanded = button.getAttribute('aria-expanded') !== 'true';
-  button.setAttribute('aria-expanded', String(expanded));
-  row.classList.toggle('is-expanded', expanded);
-  syncUrl(expanded ? row.id.replace(/^lab-/, '') : '');
-});
-
-const initialParams = new URLSearchParams(location.search);
-searchQuery = (initialParams.get('q') || '').trim().toLowerCase();
-activeCat = CATS.some(cat => cat.id === initialParams.get('cat')) ? initialParams.get('cat') : 'all';
-document.getElementById('labSearch').value = searchQuery;
 
 buildCatFilters();
 render();
-
-const initialLab = initialParams.get('lab');
-if (initialLab) {
-  const row = document.getElementById(`lab-${initialLab}`);
-  const button = row?.querySelector('.lab-detail-toggle');
-  if (row && button) {
-    row.classList.add('is-expanded');
-    button.setAttribute('aria-expanded', 'true');
-    row.scrollIntoView({block:'center'});
-  }
-}

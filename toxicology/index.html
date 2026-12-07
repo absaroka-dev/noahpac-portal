@@ -4,33 +4,20 @@
 <meta charset="UTF-8">
     <link rel="stylesheet" href="/assets/fonts.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Toxicology / Antidote Reference — Noah PA-C</title>
-<script src="/assets/app-shell.js"></script><link rel="stylesheet" href="/shared.css">
+<title>Toxicology / Antidote Reference</title><link rel="stylesheet" href="/shared.css">
 <link rel="stylesheet" href="style.css?v=1">
-<link rel="stylesheet" href="/assets/acute-reference.css?v=1">
 </head>
-<body class="clinical-app legacy-app reference-app acute-reference toxicology-app">
-<a class="skip-link" href="#main-content">Skip to Toxicology / Antidote Reference</a>
-<header class="app-header app-header--unified">
-  <div class="app-header__inner">
-    <div class="app-header__bar">
-      <a class="app-brand" href="/" target="_top" aria-label="Noah PA-C Clinical Tools home">
-        <span class="app-brand__mark" aria-hidden="true">PA</span>
-        <span class="app-brand__copy"><span class="app-brand__name">Noah PA-C</span><span class="app-brand__product">Clinical Tools</span></span>
-      </a>
-      <div class="app-header__actions">
-        <label class="theme-field"><span class="theme-field__label">Theme</span><select class="theme-select" data-theme-select aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-      </div>
-    </div>
-    <div class="app-header__title">
-      <p class="app-header__eyebrow">Emergency medication reference</p>
-      <h1>Toxicology / Antidote Reference</h1>
-      <p class="app-header__lede">Rapid antidote dosing, toxidrome, decontamination, and poison-control reference.</p>
-    </div>
+<body>
+<header class="app-header">
+  <div class="header-inner">
+    <div class="eyebrow">Toxicology · Antidote Quick Reference</div>
+    <h1>Toxicology / Antidote Reference</h1>
+    <a href="/" class="back" target="_top">← noahpac</a>
+    <div class="update-cadence">↻ Reviewed quarterly</div>
   </div>
 </header>
 
-<div class="wrap legacy-main" id="main-content" role="main" tabindex="-1">
+<div class="wrap">
 
   <div class="alert-box alert-urgent">
     <strong>Poison Control: 1-800-222-1222</strong> — available 24/7 nationwide. Call early, especially for unfamiliar ingestions, pediatric exposures, or when the antidote/dosing below doesn't clearly fit the clinical picture. Supportive care (airway, breathing, circulation) always takes priority over antidote administration.
@@ -133,7 +120,7 @@
         <div class="dose-route">Methemoglobinemia</div>
         <div class="dose-product">Local anesthetics, dapsone, nitrates</div>
         <div class="dose-amount">Methylene blue 1–2 mg/kg IV</div>
-        <div class="dose-repeat">Over 5 min, may repeat in 1h if needed. Discuss with Poison Control/toxicology: risk of hemolysis or reduced efficacy in G6PD deficiency, serotonin toxicity with serotonergic drugs, and paradoxical methemoglobinemia at excessive cumulative doses</div>
+        <div class="dose-repeat">Over 5 min, may repeat in 1h if needed. Caution: can precipitate hemolysis in G6PD deficiency</div>
         <div class="dose-badge dose-warn">Check G6PD if possible</div>
       </div>
 
@@ -189,7 +176,7 @@
     <div class="legal-grid">
       <div class="legal-item">
         <div class="legal-head">GI decontamination</div>
-        <div class="legal-body">Activated charcoal (1 g/kg) is most useful early—generally within 1 hour—for selected toxins when the airway is intact or protected. Later use may be considered for delayed-absorption ingestions with Poison Control guidance. Iron, lithium, and alcohols do not bind well. Whole-bowel irrigation is reserved for selected cases such as body packers or some sustained-release, iron, or lithium ingestions.</div>
+        <div class="legal-body">Activated charcoal (1 g/kg) is most beneficial within 1–2h of ingestion for appropriate toxins — not all toxins bind charcoal (e.g. iron, lithium, alcohols). Whole bowel irrigation for iron, sustained-release products, or body packers. Gastric lavage is rarely indicated today.</div>
       </div>
       <div class="legal-item">
         <div class="legal-head">Delayed presentations</div>
@@ -211,23 +198,21 @@
     <div class="card-title">Resources</div>
     <div class="resource-list">
       <a class="resource-link" href="tel:18002221222">Poison Control — 1-800-222-1222</a>
-      <a class="resource-link" href="https://www.poisoncenters.org/" target="_blank" rel="noopener">America's Poison Centers</a>
+      <a class="resource-link" href="https://www.aapcc.org/" target="_blank" rel="noopener">America's Poison Centers (AAPCC)</a>
       <a class="resource-link" href="https://www.acmt.net/" target="_blank" rel="noopener">American College of Medical Toxicology</a>
     </div>
   </section>
 
 </div>
 
-<footer class="app-footer legacy-footer">
+<footer>
   <p class="last-checked"></p>
   <p class="page-footer">
     Based on American College of Medical Toxicology (ACMT) guidance, FDA product labeling for listed antidotes, and standard emergency medicine toxicology references (Goldfrank's, UpToDate). Antidote selection and dosing should account for clinical severity, co-ingestants, and local poison control/toxicology input. <strong>Not medical advice.</strong>
   </p>
-  <p class="app-footer__meta">© <span data-current-year></span> Noah PA-C</p>
 </footer>
 
 <script src="app.js?v=1"></script>
-<script src="/assets/acute-reference.js?v=1"></script>
 <script src="/assets/last-checked.js" defer></script>
 </body>
 </html>
