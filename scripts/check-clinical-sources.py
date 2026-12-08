@@ -7,6 +7,7 @@ import datetime
 import json
 import os
 import tempfile
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -20,6 +21,8 @@ DEFAULT_OUTPUT = Path(os.environ.get(
     "NOAHPAC_SOURCE_STATUS", "/var/lib/noahpac-monitor/source-links.json"
 ))
 SOFT_HTTP_CODES = {401, 403, 405, 406, 429}
+# Waits before re-trying a connection error or 5xx, so one dropped connection does not page.
+RETRY_DELAYS = (10, 30)
 MONITORING_STRATEGIES = {
     "auto_extract", "document_fingerprint", "live_api", "literature_search",
     "official_alert_feed", "official_document_index", "official_page_monitor",
@@ -141,6 +144,16 @@ def validate_manifest(path: Path, claims_path: Path = DEFAULT_CLAIMS) -> tuple[d
 
 
 def check_source(item: tuple[str, dict], timeout: int) -> dict:
+    for delay in RETRY_DELAYS:
+        result = check_source_once(item, timeout)
+        code = result["http_status"]
+        if result["status"] != "failed" or (code is not None and code < 500):
+            return result
+        time.sleep(delay)
+    return check_source_once(item, timeout)
+
+
+def check_source_once(item: tuple[str, dict], timeout: int) -> dict:
     source_id, source = item
     request = urllib.request.Request(
         source["url"],
