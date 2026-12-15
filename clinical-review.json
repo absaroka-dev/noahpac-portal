@@ -15,7 +15,7 @@
     "cdc_sti": {"title": "CDC STI Treatment Guidelines", "url": "https://www.cdc.gov/std/treatment-guidelines/", "fingerprint": true, "monitoring_strategy": "document_fingerprint"},
     "cdc_doxy_pep": {"title": "CDC Doxy-PEP Clinical Guidelines", "url": "https://www.cdc.gov/mmwr/volumes/73/rr/rr7302a1.htm", "fingerprint": true, "monitoring_strategy": "document_fingerprint"},
     "cdc_vaccines": {"title": "CDC Immunization Schedules", "url": "https://www.cdc.gov/vaccines/hcp/imz-schedules/", "monitoring_strategy": "official_document_index"},
-    "aap_vaccines": {"title": "AAP Immunization Schedule", "url": "https://www.aap.org/en/patient-care/immunizations/immunization-schedule-and-resources/", "monitoring_strategy": "official_page_monitor"},
+    "aap_vaccines": {"title": "AAP Immunization Schedule", "url": "https://www.aap.org/en/patient-care/immunizations/", "monitoring_strategy": "official_page_monitor"},
     "uspstf_api": {"title": "USPSTF Prevention TaskForce API", "url": "https://www.uspreventiveservicestaskforce.org/apps/api.jsp", "monitoring_strategy": "live_api"},
     "ssc_2026": {"title": "Surviving Sepsis Campaign 2026", "url": "https://sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026", "monitoring_strategy": "official_page_monitor"},
     "endocrine_gc_2024": {"title": "Endocrine Society/ESE Glucocorticoid-induced Adrenal Insufficiency Guideline", "url": "https://academic.oup.com/jcem/article/109/7/1657/7667842", "monitoring_strategy": "literature_search"},

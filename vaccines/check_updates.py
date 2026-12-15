@@ -45,7 +45,7 @@ STATE_FILE    = APP_DIR / 'known_pmids.json'
 USER_AGENT    = 'noahpac-vaccines-monitor/1.0'
 ALERT_TITLE   = 'ACIP/AAP/ACOG Vaccine Schedule Update'
 CDC_SCHED_URL = 'https://www.cdc.gov/vaccines/schedules/'
-AAP_SCHED_URL = 'https://www.aap.org/en/patient-care/immunizations/immunization-schedule-and-resources/'
+AAP_SCHED_URL = 'https://www.aap.org/en/patient-care/immunizations/'
 ACOG_IMMU_URL = 'https://www.acog.org/womens-health/infographics/maternal-immunization-schedule'
 
 SEARCHES = [
