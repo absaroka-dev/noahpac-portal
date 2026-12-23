@@ -1,37 +1,30 @@
-# Working on noahpac-portal (humans, Codex, Claude Code)
+# Working on noahpac-portal
 
-Read this before changing anything. Two AI assistants and the owner work in this repository; these rules keep them from stepping on each other.
+Read this before changing anything. Claude Code maintains this repository for the owner; no other agent works on it on any host any more (owner, 2026-12-23).
 `CLAUDE.md` points here. Server-wide documentation lives in the separate `noahflix-server` repo (`SERVER_README.md` there); this file covers only this project.
 
 ## The one thing to remember
 `/var/www/noahpac-portal` is **the live web root and the working checkout at the same time**. Nginx serves it directly. Whatever is saved in a tracked
 file there is public immediately, and `scripts/deploy-production.sh` refuses to deploy while tracked files have uncommitted edits.
 
-## Change flow (same for everyone)
-1. Work on a branch (a `git worktree` in `/tmp` keeps the live checkout untouched), open a pull request, wait for both CI checks (CSS tokens, static integrity and browser regression).
+## Change flow
+1. Commit straight to `main`; no feature branches and no pull requests (owner's decision, 2026-12-23). Do not edit the live checkout: make the change in a detached `git worktree` under `/tmp`
+   (`git worktree add --detach /tmp/<name> origin/main`), run the relevant checks there, commit, then `git push origin HEAD:main`. A push does not change the live site.
 2. A substantive clinical, safety or governance change needs an entry in `clinical-changelog.json` (newest first). The updates page renders every entry and needs all fields,
    including `"source_ids": []` when there are none; a missing field breaks the page and its Playwright test.
-3. Merge to `main`, then deploy that exact commit once: `/opt/scripts/deploy-noahpac.sh <full-sha>` (wraps `./scripts/deploy-production.sh`). Whoever merges deploys, and says so.
+3. Wait for both CI checks on the pushed commit (CSS tokens; static integrity and browser regression). If one fails, fix it with another commit before deploying. Then deploy that exact commit once:
+   `/opt/scripts/deploy-noahpac.sh <full-sha>` (wraps `./scripts/deploy-production.sh`), and say so.
 4. Never leave half-finished edits to tracked files in the live checkout. Never run `git checkout`, `git stash` or `git clean` on it: runtime files (`*/last_checked.json`, screener data,
    `clinical-assistant/` state, `replit.md`) are rewritten by monitors and must be preserved (see `docs/RELEASE_RUNBOOK.md`).
 5. Git commit author name is currently the old GitHub name `jamjop` in this checkout's config; new work should use `absaroka-dev` (pass `-c user.name=absaroka-dev`).
 
-Files several people edit often (pull first, keep changes small, expect conflicts): `index.html`, `clinical-changelog.json`, `scripts/check-site-health.mjs`, `shared.css`.
 A new tool or private route needs: an entry in `ROUTES` (and `PRIVATE_ROUTES` if behind Authelia) and, if its page is not at `<route>/index.html`, a case in `localPathForUrl`/`checkLocal` in
 `scripts/check-site-health.mjs`.
 
-## Who owns what (to avoid stepping on each other)
-Agreed 2026-11-08. "Owner" means: makes the changes in that area and reviews others' changes to it. Anyone may report a problem anywhere; to change the other side's area, ask them or put the request in the PR description.
+## Med Standards Assistant: page and server contract
+Everything outside the repo (nginx vhost, Authelia rules, systemd units, env files, `/var/lib` state, Cloudflare, firewall) and the Clinical Assistant backend (`clinical-assistant/*.py`) change only with the owner's say-so.
 
-| Area | Owner |
-|---|---|
-| Public site and its tools (calculators, references, landing page, `shared.css`, site-wide UI tests, `clinical-changelog.json` entries for them) | **Codex** |
-| Page and interface of the Med Standards Assistant: everything in `usaf-assistant/web/` and `tests/usaf-assistant-ui.spec.ts` | **Codex** |
-| Med Standards Assistant server side: `usaf-assistant/*.py`, `glossary.json`, `modes/`, `ops/`, tests `tests/test_usaf_assistant*.py`, the document library and `manifest.json`, ingestion | **Claude Code** |
-| Everything outside the repo (nginx vhost, Authelia rules, systemd units, env files, `/var/lib` state, Cloudflare, firewall) and the Clinical Assistant backend (`clinical-assistant/*.py`) | **Claude Code** (change only with the owner's say-so; Codex: do not edit these) |
-| Deploy of an already merged commit | whoever merged it |
-
-The two sides meet at a **contract** that neither may change alone. If you need it changed, say so in a PR (or a note to the owner) and update both sides and the tests in the same release:
+The page (`usaf-assistant/web/`) and the server (`usaf-assistant/*.py`) meet at a **contract**. If it changes, update both sides and the tests in the same release:
 - `POST /usaf-assistant/api/ask` with `{mode, question, conversation_history, identifiers_removed: true}` answers `202 {job}` at once (never wait for the model in one request: Cloudflare cuts requests after about 5 s). `GET /usaf-assistant/api/result/<job>` returns `{pending: true}` or `{http_status, result}`; `result` has `answer`, `citations[]` (`tag`, `cite`, `doc`, `title`, `section`, `pages`, `pub_date`, `date_basis`), `warnings[]`, `disclaimer`, `mode`. Errors come as `{error}`. If the server had to replace identifiers it sends nothing on and answers **`409 {needs_confirmation: true, clean_question, findings: [{label, placeholder, count}], message}`** (no job is started): the page shows `clean_question` in the input for the person to check and send again, and never shows or re-sends the original text.
 - `GET /usaf-assistant/api/library` lists the loaded publications (`short`, `title`, `version`, `pub_date`, `date_basis`, `category`, `file`, `chunks`/`msd_rows`, `note`, `older_than_limit`, `changed_since_index`, `currency` = `{status, message}` with status `current`, `update_available`, `verified`, `verify_due` or `unreachable`) plus the index build time and `currency_checked`.
 - What the page must keep doing: require the "identifiers removed" confirmation before sending, poll for results, show the citations, warnings, disclaimer and the publication list with their versions, render model text with `textContent` (never `innerHTML`), load no scripts or styles from other sites (the CSP is `'self'` only, no inline scripts), and keep working when a request returns the HTML sign-in page (show "session expired").

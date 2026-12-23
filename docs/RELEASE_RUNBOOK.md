@@ -1,24 +1,24 @@
 # Release and deployment runbook
 
-The public site is served directly from `/var/www/noahpac-portal`. GitHub `main` is the source of truth; production should only move by fast-forwarding to a reviewed commit.
+The public site is served directly from `/var/www/noahpac-portal`. GitHub `main` is the source of truth; production should only move by fast-forwarding to a commit that passed CI.
 
 ## Release flow
 
-1. Create a feature branch and open a pull request.
+1. Make the change in a detached worktree outside the live checkout and review the public-facing diff. No feature branch or pull request is needed.
 2. Add an entry to `clinical-changelog.json` when the release changes clinical content, a safety control, or clinical governance. Do not add entries for cosmetic-only changes.
-3. Require the CSS token check and Clinical Site Quality Gate to pass.
-4. Review the public-facing diff and merge to `main`.
-5. Deploy the exact merged commit:
+3. Commit and push straight to `main` (`git push origin HEAD:main`).
+4. Require the CSS token check and Clinical Site Quality Gate to pass on that commit before deploying it.
+5. Deploy that exact commit:
 
    ```bash
    cd /var/www/noahpac-portal
-   ./scripts/deploy-production.sh <full-merged-commit-sha>
+   ./scripts/deploy-production.sh <full-commit-sha>
    ```
 
 6. Run the production health workflow or `node scripts/check-site-health.mjs --remote`.
 7. Tag significant releases only after production verification.
 
-Set `RUN_BROWSER_TESTS=1` when the production host should rerun the complete Playwright suite during deployment. CI normally supplies this gate before merge.
+Set `RUN_BROWSER_TESTS=1` when the production host should rerun the complete Playwright suite during deployment. CI normally supplies this gate before deployment.
 
 ## Rollback
 
